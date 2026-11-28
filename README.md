@@ -38,10 +38,12 @@ outputs/                runs/, compare.json, preread.{md,html}, llm_cost.json, c
 
 ```bash
 maritime login
-maritime deploy counterplay --source github --repo https://github.com/<you>/counterplay -w
-maritime env set counterplay OPENROUTER_API_KEY=... PROVIDER=openrouter MODEL_ACTOR=anthropic/claude-haiku-5.5 MODEL_SYNTH=anthropic/claude-sonnet-5.5 BUDGET_USD=2
-maritime triggers create counterplay --type cron --cron "0 7 * * *" --prompt "daily watch"
+# create (secrets as env; state, cache and cost ledger on the persistent /data disk)
+maritime create counterplay --repo https://github.com/<you>/counterplay -b main --disk 5   -e OPENROUTER_API_KEY=... -e PROVIDER=openrouter -e MODEL_ACTOR=anthropic/claude-haiku-5.5   -e MODEL_SYNTH=anthropic/claude-sonnet-5.5 -e BUDGET_USD=2 -e COUNTERPLAY_STATE=/data/counterplay   -e CACHE_DIR=/data/counterplay/cache -e COST_FILE=/data/counterplay/llm_cost.json
+maritime triggers create counterplay --type cron --cron "0 5 * * *" --prompt "daily watch"   # 07:00 Helsinki
 maritime triggers create counterplay --type webhook
+# redeploy after a push: rebuild from GitHub (plain `maritime deploy counterplay` restarts the old image)
+maritime deploy counterplay --source github --repo https://github.com/<you>/counterplay --branch main -w
 maritime chat counterplay "replay start 2026-11-01"
 maritime logs counterplay -f
 ```
