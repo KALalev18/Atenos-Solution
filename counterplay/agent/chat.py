@@ -36,8 +36,8 @@ class Variation(BaseModel):
 PARSE = """Turn the leadership team's question into JSON for the Counterplay simulator. Moves:
 M1 SEA spearhead (€6M SEA, 12% separator surcharge); M2 US spearhead; M3 split 3/3; M4 = M1 + fixes.
 Fields: base_move (M1-M4), surcharge_pct (0-40, US separator surcharge), tariff_response (hold|surcharge|us_assembly),
-alloc_sea and alloc_us (€M, sum 6), fixes (subset of %s), force_tariff_deal (bool), summary (<=15 words).
-Only set fields the question changes. JSON only.""" % list(FIXES)
+alloc_sea and alloc_us (€M, sum 6), fixes (subset of FIXLIST), force_tariff_deal (bool), summary (<=15 words).
+Only set fields the question changes. JSON only.""".replace("FIXLIST", str(list(FIXES)))
 
 
 async def parse(question: str) -> Variation:

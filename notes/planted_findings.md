@@ -40,7 +40,7 @@ Notably, the **sales director who wrote the SEA proposal is paid 60% on US growt
 
 The next 31-day reading is around 2026-11-19 at the earliest, and none is recorded. The breach has run for 2+ weeks.
 
-**Stronger than the brief:** `us_separator_orders_open.csv` needs **8,120 assembly hours** by 2027-03-26 (17.6 weeks). At 376 h/week that's ~6,600 h. Even at the 400-hour threshold it's ~7,000 h. **The threshold itself is too low for the backlog.**
+**Stronger than the brief:** `us_separator_orders_open.csv` needs **8,120 planned assembly hours** by 2027-03-26 (17.6 weeks, including two Christmas weeks at ~57% capacity). At 376 h/week Brno supplies ~6,300 h. How much is already built is not in the data; with our flagged assumption (orders "in final assembly" 75% done, "in assembly" 35% done) ~6,700 h remain, so **the backlog is short at today's hours and only just fits at the 400-hour threshold**. One more fitter leaving (29% chance per quarter at Brno's leaver rate) makes orders late even at 400. The economics test `test_backlog_slips_at_376_but_not_on_the_dashboard` shows this.
 
 Why it matters: lead time is a top US loss reason (≥20 lost deals in the last 12 months, `us_pipeline_deals.csv`). `events_log.csv` 2026-05-14 says **Tallgrass Pump Works opened a second US plant with 8-week lead times**.
 

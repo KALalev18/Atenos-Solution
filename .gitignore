@@ -4,5 +4,5 @@
 __pycache__/
 *.pyc
 .venv/
-outputs/cache/
+outputs/agent*/
 .claude/settings.local.json

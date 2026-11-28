@@ -1,13 +1,13 @@
 {
-  "total_usd": 0.915585,
-  "calls": 3065,
-  "cache_hits": 5351,
+  "total_usd": 0.962253,
+  "calls": 3228,
+  "cache_hits": 5359,
   "by_model": {
     "anthropic/claude-haiku-5.5": {
-      "usd": 0.881498,
-      "calls": 3062,
-      "in": 4665081,
-      "out": 830029
+      "usd": 0.928161,
+      "calls": 3225,
+      "in": 4910571,
+      "out": 874263
     },
     "anthropic/claude-sonnet-5.5": {
       "usd": 0.034088,
