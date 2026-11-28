@@ -1,0 +1,25 @@
+id: brno_plant
+side: inside
+who: Brno plant management and separator fitters
+goals:
+- ship US orders
+- keep the team
+incentives:
+- text: Committed to at least 400 assembly hours a week on US orders
+  evidence: assumptions.csv:brno-hours
+- text: Two fitters left in November; US hours 372 and 368, 376 planned
+  evidence: brno_assembly_hours_weekly.csv:2026-11-16
+- text: 11 open US orders need 8,120 assembly hours by 26 March 2027
+  evidence: us_separator_orders_open.csv:assembly_hours_planned
+- text: The leadership instrument still reads 410 hours (31-day cadence)
+  evidence: instrument_readings.csv:Two fitters leave Brno in November
+sees:
+- brno_hours
+- open_orders
+- late_orders
+levers:
+- run_overtime
+- request_temp_fitters
+- ask_tampere_help
+- accept_slippage
+- do_nothing

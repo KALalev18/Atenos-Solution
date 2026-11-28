@@ -1,0 +1,34 @@
+id: harbor_ridge
+side: outside
+who: Harbor Ridge, Vireon's exclusive US distributor
+goals:
+- protect commission income
+- keep the 3% growth rebate
+- stay the only route to US customers
+incentives:
+- text: Earns a 23% commission on list value, so it also earns 23% of any surcharge
+  evidence: company_profile.csv:Harbor Ridge commercial model
+- text: Gets a 3% rebate on year-on-year US volume growth; mostly zero since the tariffs
+  evidence: harbor_ridge_monthly.csv:quarterly_growth_rebate_eur
+- text: The rebate is paid from Vireon's international growth budget
+  evidence: incentive_plan_2027.csv:Distributor rebate
+- text: Four of the eleven open separator customers asked it for price protection
+  evidence: events_log.csv:four of the eleven open separator customers ask for price
+    protection
+- text: Vireon's sales director gets a bonus for opening Vireon's own US sales office
+    in 2027, a rival channel
+  evidence: incentive_plan_2027.csv:US entry bonus
+sees:
+- us_tariff
+- us_prices
+- us_volume
+- open_orders
+- spearhead_allocation
+- us_office_plan
+- price_protection
+levers:
+- push_competitor_lines
+- pass_price_protection_requests
+- demand_rebate_on_backlog
+- support_vireon_push
+- do_nothing

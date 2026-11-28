@@ -1,0 +1,19 @@
+id: regional_sales
+side: inside
+who: Vireon's regional sales teams (account managers who can sell into several regions)
+goals:
+- maximise commission
+- hit quota
+incentives:
+- text: 1.5x commission accelerator applies only to bookings in North America
+  evidence: incentive_plan_2027.csv:New-market accelerator
+- text: Southeast Asia teams have flat quotas with standard commission and no accelerator
+  evidence: incentive_plan_2027.csv:Southeast Asia quotas
+sees:
+- incentive_plan
+- us_volume
+- spearhead_allocation
+levers:
+- chase_na_accelerator
+- support_sea_deals
+- do_nothing

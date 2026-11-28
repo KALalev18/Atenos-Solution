@@ -1,0 +1,2793 @@
+{
+ "move": "M1",
+ "seed": 1,
+ "inside_on": true,
+ "kpis": {
+  "revenue_2027_eur_m": 539.2713464478614,
+  "revenue_growth_pct": 2.3892401170885202,
+  "us_equipment_margin_pct": 22.275260011178915,
+  "orders_slipped": 0,
+  "orders_cancelled": 0,
+  "renewal_rate_pct": 78.75,
+  "budget_left_eur_m": 5.911655257029104,
+  "sea_uplift_eur_m": 2.766291189580564,
+  "sea_uplift_vs_plan_pct": 47.694675682423515,
+  "us_revenue_eur_m": 75.21442823970979,
+  "sea_revenue_eur_m": 37.29825366463502,
+  "one_off_cost_eur_m": 0.0
+ },
+ "trace": [
+  {
+   "id": 0,
+   "round": 0,
+   "var": "fitters_us",
+   "before": 10,
+   "after": 10,
+   "reason": "Two Brno separator fitters left (2026-11-06, 2026-11-20); 10 fitters on US orders",
+   "cause_type": "mechanic",
+   "actor": null,
+   "lever": null,
+   "evidence": [
+    "events_log.csv:Second Brno fitter leaves",
+    "brno_assembly_hours_weekly.csv:2026-11-23"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 1,
+   "round": 0,
+   "var": "brno_breach",
+   "before": null,
+   "after": null,
+   "reason": "Brno US hours 372 (wk 2026-11-09), 368 (wk 2026-11-16), 376 planned (wk 2026-11-23) < 400 tripwire; official instrument still says 410 (read 2026-10-19, cadence every 31 days)",
+   "cause_type": "mechanic",
+   "actor": null,
+   "lever": null,
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-09",
+    "instrument_readings.csv:410",
+    "decisions.csv:brno-assembly"
+   ],
+   "parents": [
+    0
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 2,
+   "round": 0,
+   "var": "alloc",
+   "before": "{'sea': 6.0, 'us': 0.0}",
+   "after": "{'sea': 6.0, 'us': 0.0}",
+   "reason": "MOVE: spearhead €6M -> SEA €6.0M / US €0.0M",
+   "cause_type": "move",
+   "actor": "move",
+   "lever": null,
+   "evidence": [
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 3,
+   "round": 0,
+   "var": "surcharge_sep_pct",
+   "before": 0.0,
+   "after": 12.0,
+   "reason": "MOVE: tariff response = 12% surcharge on US separator invoices",
+   "cause_type": "move",
+   "actor": "move",
+   "lever": null,
+   "evidence": [
+    "decisions.csv:hold-us-prices"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 4,
+   "round": 1,
+   "var": "fitters_us",
+   "before": 10,
+   "after": 9,
+   "reason": "SURPRISE: another Brno fitter on US orders leaves",
+   "cause_type": "surprise",
+   "actor": "surprise:fitter_leaves",
+   "lever": null,
+   "evidence": [
+    "headcount_monthly.csv:Brno"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 5,
+   "round": 1,
+   "var": "local_service_pressure",
+   "before": 0.0,
+   "after": 0.1,
+   "reason": "bramwell: incumbent_lockin (intensity 0.5): Vireon's US service renewals sit at 84%, below its 90% tripwire, with no renewal discount and no local-service competition yet. Locking wavering accounts into multi-year supply and service deals protects incumbent share while Vireon is weakened, without triggering a price war.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 6,
+   "round": 1,
+   "var": "us_volume_mult",
+   "before": 1.0,
+   "after": 0.99,
+   "reason": "bramwell: incumbent_lockin (intensity 0.5): Vireon's US service renewals sit at 84%, below its 90% tripwire, with no renewal discount and no local-service competition yet. Locking wavering accounts into multi-year supply and service deals protects incumbent share while Vireon is weakened, without triggering a price war.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 7,
+   "round": 1,
+   "var": "temp_fitters",
+   "before": null,
+   "after": null,
+   "reason": "brno_plant: 2 temporary fitters from 2026-12-21: Hours fell to 368 vs 400 commitment after two departures and a third leaving; 8,120 hours owed by March. Temps take about 4 weeks, so requesting now is needed to protect the 400-hour commitment and the Nov-Dec orders.",
+   "cause_type": "lever",
+   "actor": "brno_plant",
+   "lever": "request_temp_fitters",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-16",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "assumptions.csv:brno-hours",
+    "instruments.csv:brno-assembly-hours"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 8,
+   "round": 1,
+   "var": "pp_pressure",
+   "before": 0.0,
+   "after": 0.25,
+   "reason": "harbor_ridge: pass_price_protection_requests (intensity 0.5): Four open separator customers ask for price protection; backing these keeps customers and my volume, and a 23% commission on list value means a surcharge-driven volume loss hurts me more than a modest price concession. Pushing Vireon to grant it protects my commission base.",
+   "cause_type": "lever",
+   "actor": "harbor_ridge",
+   "lever": "pass_price_protection_requests",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "events_log.csv:four of the eleven open separator customers ask for price protection",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "company_profile.csv:Harbor Ridge commercial model"
+   ],
+   "parents": [
+    3
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 9,
+   "round": 1,
+   "var": "local_service_pressure",
+   "before": 0.1,
+   "after": 0.25,
+   "reason": "keelson: offer_local_service (intensity 0.5): Vireon's US service renewal is 84%, below its 90% tripwire, with no renewal discount and zero local-service competition. Offering local service contracts targets that gap and grows our service attach while price cuts would erode margin we already protect under the tariff umbrella.",
+   "cause_type": "lever",
+   "actor": "keelson",
+   "lever": "offer_local_service",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 10,
+   "round": 1,
+   "var": "pp_pressure",
+   "before": 0.25,
+   "after": 0.57,
+   "reason": "order_customers: demand_price_protection (intensity 0.8): Four of eleven customers already requested protection and none has been granted. Insisting now, with Brindlemoor and Rushholt renewals pending, protects margin while keeping equipment on schedule and avoiding a switch to 8-week Tallgrass.",
+   "cause_type": "lever",
+   "actor": "order_customers",
+   "lever": "demand_price_protection",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "us_service_contract_renewals.csv:Brindlemoor Regional Water Utility",
+    "events_log.csv:offers 8-week lead times",
+    "us_pipeline_deals.csv:Lead time"
+   ],
+   "parents": [
+    3
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 11,
+   "round": 1,
+   "var": "sea_effort",
+   "before": 1.0,
+   "after": 0.88,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): My commission accelerator pays 1.5x only on North American bookings, and SEA has flat quotas with no accelerator. Harbor Ridge is down YoY, so I should push NA deals hard while the accelerator is the best payoff available to me.",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 12,
+   "round": 1,
+   "var": "us_effort",
+   "before": 1.0,
+   "after": 1.12,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): My commission accelerator pays 1.5x only on North American bookings, and SEA has flat quotas with no accelerator. Harbor Ridge is down YoY, so I should push NA deals hard while the accelerator is the best payoff available to me.",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 13,
+   "round": 1,
+   "var": "sea_effort",
+   "before": 0.88,
+   "after": 0.94,
+   "reason": "sales_director: champion_sea_plan (intensity 0.6): SEA market grows 10.4%/yr with no rival response and hiring on plan, while Harbor Ridge US volume is down and bonus is tied to it. Champion SEA to protect the spearhead I proposed and my credibility, while lobbying the December review for US-independent incentives later.",
+   "cause_type": "lever",
+   "actor": "sales_director",
+   "lever": "champion_sea_plan",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total",
+    "decisions.csv:spearhead-southeast-asia"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 14,
+   "round": 1,
+   "var": "sea_competition",
+   "before": 0.0,
+   "after": 0.15,
+   "reason": "sea_rival: sea_expand_service (intensity 0.5): Vireon is pushing SEA sales hard with €6M and priced at par; I should defend home-region share by expanding service beyond the HCMC centre, where service reliability wins customers without triggering a price war.",
+   "cause_type": "lever",
+   "actor": "sea_rival",
+   "lever": "sea_expand_service",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 15,
+   "round": 1,
+   "var": "sea_effort",
+   "before": 0.94,
+   "after": 0.99,
+   "reason": "sea_team: push_sea_pipeline (intensity 0.5): SEA market growing 10.4%/yr, rival opened Ho Chi Minh City service centre, and our team is at 100% of plan. Working the pipeline hard protects commission and our share of the spearhead budget before the flat-quota plan is revised.",
+   "cause_type": "lever",
+   "actor": "sea_team",
+   "lever": "push_sea_pipeline",
+   "evidence": [
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:No commission in the first six months",
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "events_log.csv:Ho Chi Minh City",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 16,
+   "round": 1,
+   "var": "sea_growth",
+   "before": 0.104,
+   "after": 0.114,
+   "reason": "sea_utilities: accelerate_tenders (intensity 0.5): Market growing 10.4%/yr and a regional rival now offers Ho Chi Minh City service. Pulling tenders forward secures reliable local supply and cost before the rival locks in buyers.",
+   "cause_type": "lever",
+   "actor": "sea_utilities",
+   "lever": "accelerate_tenders",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "spearhead_budget.csv:Application engineering"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 17,
+   "round": 1,
+   "var": "local_service_pressure",
+   "before": 0.25,
+   "after": 0.475,
+   "reason": "service_customers: switch_local_provider (intensity 0.5): Vireon's 12% surcharge pushes separator and pump prices to 113.4 and 110.0 versus par, while Tallgrass offers 8-week lead times and local competition is listed. Moving some contracts to a local provider cuts costs and keeps service reliable.",
+   "cause_type": "lever",
+   "actor": "service_customers",
+   "lever": "switch_local_provider",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "events_log.csv:offers 8-week lead times",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "parents": [
+    9
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 18,
+   "round": 1,
+   "var": "lead_time_penalty",
+   "before": 0.0,
+   "after": 0.032,
+   "reason": "tallgrass: lead_time_campaign (intensity 0.8): Vireon has no late US orders but a 12% surcharge and 113.4 price index; lost deals skew to price and lead time. Targeting at-risk Vireon accounts with 8-week lead times fills our new plant without price cuts or raising list prices.",
+   "cause_type": "lever",
+   "actor": "tallgrass",
+   "lever": "lead_time_campaign",
+   "evidence": [
+    "us_separator_orders_open.csv:planned_ship_date",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_pipeline_deals.csv:Lead time",
+    "price_position_monthly.csv:surcharge demo-env",
+    "events_log.csv:Tallgrass Pump Works opens a second US plant"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 19,
+   "round": 1,
+   "var": "tariff_end_prob",
+   "before": 27.0,
+   "after": 24.5,
+   "reason": "us_trade_policy: hold_tariff (intensity 0.5): Prediction market gives only 27% odds tariffs end within 12 months, so holding the 15% rate preserves leverage while talks remain uncertain. Moderate intensity avoids escalation costs.",
+   "cause_type": "lever",
+   "actor": "us_trade_policy",
+   "lever": "hold_tariff",
+   "evidence": [
+    "tariff_schedule.csv:Carve-out ends",
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "us_duty_rate_eu_dosing_pumps_monthly.csv:2026-11"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 20,
+   "round": 1,
+   "var": "renewal_rate",
+   "before": 0.842,
+   "after": 0.85,
+   "reason": "17 of 20 US service contracts renew (R1 Dec26-Mar27)",
+   "cause_type": "mechanic",
+   "actor": null,
+   "lever": null,
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3"
+   ],
+   "parents": [
+    17
+   ],
+   "eur_impact": -372000
+  },
+  {
+   "id": 21,
+   "round": 1,
+   "var": "budget_diverted",
+   "before": 0.0,
+   "after": 0.0883,
+   "reason": "Harbor Ridge 3% growth rebate €88k paid from the international growth budget (R1 Dec26-Mar27)",
+   "cause_type": "mechanic",
+   "actor": "harbor_ridge",
+   "lever": null,
+   "evidence": [
+    "incentive_plan_2027.csv:Distributor rebate",
+    "harbor_ridge_monthly.csv:quarterly_growth_rebate_eur"
+   ],
+   "parents": [],
+   "eur_impact": -88344.7429708961
+  },
+  {
+   "id": 22,
+   "round": 2,
+   "var": "local_service_pressure",
+   "before": 0.475,
+   "after": 0.675,
+   "reason": "SURPRISE: a large US service customer switches to a local provider",
+   "cause_type": "surprise",
+   "actor": "surprise:customer_switch",
+   "lever": null,
+   "evidence": [
+    "us_service_contract_renewals.csv:Switched to a local service provider"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 23,
+   "round": 2,
+   "var": "renewal_pressure",
+   "before": 0.0,
+   "after": 0.1,
+   "reason": "SURPRISE: others ask the same",
+   "cause_type": "surprise",
+   "actor": "surprise:customer_switch",
+   "lever": null,
+   "evidence": [
+    "us_service_contract_renewals.csv:Switched to a local service provider"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 24,
+   "round": 2,
+   "var": "local_service_pressure",
+   "before": 0.675,
+   "after": 0.775,
+   "reason": "bramwell: incumbent_lockin (intensity 0.5): Vireon's surcharge leaves its separators and pumps priced above par and service renewals are slipping, so locking wavering accounts into multi-year supply and service deals protects our incumbent base without eroding margin under the tariff umbrella.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider"
+   ],
+   "parents": [
+    20
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 25,
+   "round": 2,
+   "var": "us_volume_mult",
+   "before": 0.99,
+   "after": 0.98,
+   "reason": "bramwell: incumbent_lockin (intensity 0.5): Vireon's surcharge leaves its separators and pumps priced above par and service renewals are slipping, so locking wavering accounts into multi-year supply and service deals protects our incumbent base without eroding margin under the tariff umbrella.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider"
+   ],
+   "parents": [
+    20
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 26,
+   "round": 2,
+   "var": "temp_fitters",
+   "before": null,
+   "after": null,
+   "reason": "brno_plant: 2 temporary fitters from 2027-04-29: Two fitters left; 9 fitters at 416 h/wk versus 8,120 hours needed by March 2027 and only ~400 h/wk committed. Temps take 4 weeks to productive, so hiring now protects the remaining open US orders and the team's workload without pushing overtime further.",
+   "cause_type": "lever",
+   "actor": "brno_plant",
+   "lever": "request_temp_fitters",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-23",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "assumptions.csv:brno-hours",
+    "instruments.csv:brno-assembly-hours"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 27,
+   "round": 2,
+   "var": "rebate_in_growth_budget",
+   "before": true,
+   "after": false,
+   "reason": "cfo_finance: moves the Harbor Ridge rebate out of the growth budget",
+   "cause_type": "lever",
+   "actor": "cfo_finance",
+   "lever": "ring_fence_budget",
+   "evidence": [
+    "us_separator_orders_open.csv:margin_pct_at_15pct",
+    "incentive_plan_2027.csv:paid from the international growth budget",
+    "incentive_plan_2027.csv:Distributor rebate",
+    "assumptions.csv:us-tariff"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 28,
+   "round": 2,
+   "var": "pp_pressure",
+   "before": 0.57,
+   "after": 0.97,
+   "reason": "harbor_ridge: pass_price_protection_requests (intensity 0.8): Four customers requested protection and none granted; I earn 23% of any surcharge, so back their requests to keep the US backlog on schedule and my commission intact, avoiding a switch to Tallgrass.",
+   "cause_type": "lever",
+   "actor": "harbor_ridge",
+   "lever": "pass_price_protection_requests",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "company_profile.csv:Harbor Ridge commercial model",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "parents": [
+    3
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 29,
+   "round": 2,
+   "var": "local_service_pressure",
+   "before": 0.775,
+   "after": 0.925,
+   "reason": "keelson: offer_local_service (intensity 0.5): Vireon's renewals are 85% against a 90% tripwire, with no renewal discount and local competition at 0.7. Offering local service contracts targets its weakest point without a price cut that would erode margin.",
+   "cause_type": "lever",
+   "actor": "keelson",
+   "lever": "offer_local_service",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct"
+   ],
+   "parents": [
+    20
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 30,
+   "round": 2,
+   "var": "pp_pressure",
+   "before": 0.97,
+   "after": 1.0,
+   "reason": "order_customers: demand_price_protection (intensity 0.5): Four open separator orders are surcharged at 12% with no protection granted. Demanding protection secures on-time delivery and avoids the tariff cost, without cancelling orders that deliver equipment on schedule.",
+   "cause_type": "lever",
+   "actor": "order_customers",
+   "lever": "demand_price_protection",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "parents": [
+    3
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 31,
+   "round": 2,
+   "var": "sea_effort",
+   "before": 0.99,
+   "after": 0.87,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): The 1.5x accelerator applies only to North American bookings, and the 60% US Harbor Ridge bonus and LTI both reward Americas revenue. SEA quotas are flat with no accelerator and new hires get no commission for six months, so prioritising NA maximises my commission and",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 32,
+   "round": 2,
+   "var": "us_effort",
+   "before": 1.12,
+   "after": 1.24,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): The 1.5x accelerator applies only to North American bookings, and the 60% US Harbor Ridge bonus and LTI both reward Americas revenue. SEA quotas are flat with no accelerator and new hires get no commission for six months, so prioritising NA maximises my commission and",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 33,
+   "round": 2,
+   "var": "sea_effort",
+   "before": 0.87,
+   "after": 0.745,
+   "reason": "sales_director: focus_effort_us (intensity 0.5): US bookings drive 60% of my 2027 bonus and an office bonus is on offer; Harbor Ridge is declining, so I must concentrate effort there while SEA plan remains funded and my spearhead proposal is already in motion.",
+   "cause_type": "lever",
+   "actor": "sales_director",
+   "lever": "focus_effort_us",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "incentive_plan_2027.csv:US entry bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [
+    2
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 34,
+   "round": 2,
+   "var": "us_effort",
+   "before": 1.24,
+   "after": 1.34,
+   "reason": "sales_director: focus_effort_us (intensity 0.5): US bookings drive 60% of my 2027 bonus and an office bonus is on offer; Harbor Ridge is declining, so I must concentrate effort there while SEA plan remains funded and my spearhead proposal is already in motion.",
+   "cause_type": "lever",
+   "actor": "sales_director",
+   "lever": "focus_effort_us",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "incentive_plan_2027.csv:US entry bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [
+    2
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 35,
+   "round": 2,
+   "var": "sea_competition",
+   "before": 0.15,
+   "after": 0.33,
+   "reason": "sea_rival: sea_expand_service (intensity 0.6): Vireon is at par on price with a €6.0M SEA push and sales teams in Singapore, Jakarta and HCMC. Defending home-region share means building our service footprint beyond the HCMC centre while the market grows 11.4%/yr.",
+   "cause_type": "lever",
+   "actor": "sea_rival",
+   "lever": "sea_expand_service",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 36,
+   "round": 2,
+   "var": "sea_effort",
+   "before": 0.745,
+   "after": 0.825,
+   "reason": "sea_team: push_sea_pipeline (intensity 0.8): SEA market grows 11.4%/yr, hiring on plan and sales effort at 99%. Our team's commission is flat with no accelerator, so the only way to earn and build the region is to work the SEA pipeline hard before the rival's HCMC service locks buyers in.",
+   "cause_type": "lever",
+   "actor": "sea_team",
+   "lever": "push_sea_pipeline",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:New-market accelerator",
+    "events_log.csv:Ho Chi Minh City",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 37,
+   "round": 2,
+   "var": "sea_growth",
+   "before": 0.114,
+   "after": 0.124,
+   "reason": "sea_utilities: accelerate_tenders (intensity 0.5): SEA dosing-pump market growing 11.4%/yr with a regional rival showing low response; as a buyer I should pull forward tenders to lock in pricing and capacity while Vireon's €6M push is strong, and before the rival's HCMC service centre matures.",
+   "cause_type": "lever",
+   "actor": "sea_utilities",
+   "lever": "accelerate_tenders",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "spearhead_budget.csv:Application engineering"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 38,
+   "round": 2,
+   "var": "renewal_pressure",
+   "before": 0.1,
+   "after": 0.35,
+   "reason": "service_customers: request_discount_or_lapse (intensity 0.5): Vireon's list-price, no-discount policy and 12% surcharge keep pushing customers toward lapse and local providers. Asking for a discount with a credible lapse threat is my best lever to cut costs while keeping reliable service.",
+   "cause_type": "lever",
+   "actor": "service_customers",
+   "lever": "request_discount_or_lapse",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary",
+    "decisions.csv:renew-service-contracts",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 39,
+   "round": 2,
+   "var": "lead_time_penalty",
+   "before": 0.032,
+   "after": 0.06,
+   "reason": "tallgrass: lead_time_campaign (intensity 0.7): Vireon has no late US separator orders visible, yet US lost deals show lead time ~18% and price 43%. A targeted campaign on at-risk Vireon accounts, using our 8-week lead time, captures share while the tariff gap persists. Price cuts would erode our margin under",
+   "cause_type": "lever",
+   "actor": "tallgrass",
+   "lever": "lead_time_campaign",
+   "evidence": [
+    "us_separator_orders_open.csv:planned_ship_date",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_pipeline_deals.csv:Lead time",
+    "events_log.csv:Tallgrass Pump Works opens a second US plant"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 40,
+   "round": 2,
+   "var": "tariff_end_prob",
+   "before": 24.5,
+   "after": 32.0,
+   "reason": "us_trade_policy: signal_negotiations (intensity 0.5): Prediction market shows only 24% odds tariffs end within 12 months, and EU equipment duties sit at 15%. Last round's US service customer defections suggest tariff pain is spreading to US buyers; signalling talks offers leverage without conceding the rate.",
+   "cause_type": "lever",
+   "actor": "us_trade_policy",
+   "lever": "signal_negotiations",
+   "evidence": [
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "tariff_schedule.csv:Carve-out ends",
+    "us_duty_rate_eu_dosing_pumps_monthly.csv:2026-11",
+    "events_log.csv:US-EU framework announced"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 41,
+   "round": 2,
+   "var": "renewal_rate",
+   "before": 0.85,
+   "after": 0.75,
+   "reason": "15 of 20 US service contracts renew (R2 Q2-2027)",
+   "cause_type": "mechanic",
+   "actor": null,
+   "lever": null,
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3"
+   ],
+   "parents": [
+    38
+   ],
+   "eur_impact": -620000
+  },
+  {
+   "id": 42,
+   "round": 2,
+   "var": "renewal_discount_offered",
+   "before": false,
+   "after": true,
+   "reason": "COMPANY: offers 10% renewal discounts (tripwire fired)",
+   "cause_type": "company",
+   "actor": "company",
+   "lever": null,
+   "evidence": [],
+   "parents": [
+    41
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 43,
+   "round": 3,
+   "var": "local_service_pressure",
+   "before": 0.925,
+   "after": 1.0,
+   "reason": "bramwell: incumbent_lockin (intensity 0.6): Vireon's 12% surcharge and wavering US service accounts make multi-year supply and service bundles the best way to convert accounts while protecting our lead-time and relationship edge, without a price war.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "parents": [
+    41
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 44,
+   "round": 3,
+   "var": "us_volume_mult",
+   "before": 0.98,
+   "after": 0.968,
+   "reason": "bramwell: incumbent_lockin (intensity 0.6): Vireon's 12% surcharge and wavering US service accounts make multi-year supply and service bundles the best way to convert accounts while protecting our lead-time and relationship edge, without a price war.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "parents": [
+    41
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 45,
+   "round": 3,
+   "var": "temp_fitters",
+   "before": null,
+   "after": null,
+   "reason": "brno_plant: 2 temporary fitters from 2027-07-29: Two fitters left; 9 fitters on US orders deliver 416 h/wk against a 400 h commitment with 16 h/wk overtime, but 8,120 hours are still needed by March 2027. Temps take about 4 weeks to become productive, so hiring now protects on-time delivery and the",
+   "cause_type": "lever",
+   "actor": "brno_plant",
+   "lever": "request_temp_fitters",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-23",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "instrument_readings.csv:Two fitters leave Brno in November",
+    "assumptions.csv:brno-hours"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 46,
+   "round": 3,
+   "var": "price_gap_sep",
+   "before": 101.4,
+   "after": 100.65,
+   "reason": "keelson: raise_prices_us (intensity 0.5): Vireon's US pumps sit at price index 110 with a 12% surcharge and 15% duty; with its price-led losses, Keelson can raise modestly under the tariff umbrella, capturing margin while Vireon stays expensive, without a price war.",
+   "cause_type": "lever",
+   "actor": "keelson",
+   "lever": "raise_prices_us",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "tariff_schedule.csv:Carve-out ends",
+    "events_log.csv:Tallgrass Pump Works, Keelson Metering"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 47,
+   "round": 3,
+   "var": "price_gap_pump",
+   "before": 110.0,
+   "after": 109.25,
+   "reason": "keelson: raise_prices_us (intensity 0.5): Vireon's US pumps sit at price index 110 with a 12% surcharge and 15% duty; with its price-led losses, Keelson can raise modestly under the tariff umbrella, capturing margin while Vireon stays expensive, without a price war.",
+   "cause_type": "lever",
+   "actor": "keelson",
+   "lever": "raise_prices_us",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "tariff_schedule.csv:Carve-out ends",
+    "events_log.csv:Tallgrass Pump Works, Keelson Metering"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 48,
+   "round": 3,
+   "var": "sea_effort",
+   "before": 0.825,
+   "after": 0.705,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): My commission gets 1.5x only on North American bookings, and SEA flat quotas carry no accelerator. Concentrating on NA deals maximises my payout and quota attainment this quarter.",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 49,
+   "round": 3,
+   "var": "us_effort",
+   "before": 1.34,
+   "after": 1.46,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): My commission gets 1.5x only on North American bookings, and SEA flat quotas carry no accelerator. Concentrating on NA deals maximises my payout and quota attainment this quarter.",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 50,
+   "round": 3,
+   "var": "sea_effort",
+   "before": 0.705,
+   "after": 0.53,
+   "reason": "sales_director: focus_effort_us (intensity 0.7): My bonus is 60% on US Harbor Ridge bookings and a US office bonus pays out, yet Harbor Ridge volume is down YoY and last-quarter revenue is only €16.3M. I'll concentrate effort where my commission actually sits while the SEA spearhead is funded regardless.",
+   "cause_type": "lever",
+   "actor": "sales_director",
+   "lever": "focus_effort_us",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "incentive_plan_2027.csv:US entry bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [
+    2
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 51,
+   "round": 3,
+   "var": "us_effort",
+   "before": 1.46,
+   "after": 1.5,
+   "reason": "sales_director: focus_effort_us (intensity 0.7): My bonus is 60% on US Harbor Ridge bookings and a US office bonus pays out, yet Harbor Ridge volume is down YoY and last-quarter revenue is only €16.3M. I'll concentrate effort where my commission actually sits while the SEA spearhead is funded regardless.",
+   "cause_type": "lever",
+   "actor": "sales_director",
+   "lever": "focus_effort_us",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "incentive_plan_2027.csv:US entry bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [
+    2
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 52,
+   "round": 3,
+   "var": "sea_competition",
+   "before": 0.33,
+   "after": 0.54,
+   "reason": "sea_rival: sea_expand_service (intensity 0.7): Vireon is at par on price and funding SEA sales expansion; my HCMC centre is new. Expanding service footprint builds lock-in and defends home-region share without a price war that erodes margin.",
+   "cause_type": "lever",
+   "actor": "sea_rival",
+   "lever": "sea_expand_service",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 53,
+   "round": 3,
+   "var": "sea_effort",
+   "before": 0.53,
+   "after": 0.61,
+   "reason": "sea_team: push_sea_pipeline (intensity 0.8): SEA market grows 12.4%/yr and the €6.0M spearhead is funded, but SEA effort is at 82% of plan and rivals are moving. Working the pipeline hard protects my region's growth and my commission base despite flat quotas.",
+   "cause_type": "lever",
+   "actor": "sea_team",
+   "lever": "push_sea_pipeline",
+   "evidence": [
+    "spearhead_budget.csv:Total",
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "events_log.csv:Ho Chi Minh City"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 54,
+   "round": 3,
+   "var": "sea_competition",
+   "before": 0.54,
+   "after": 0.615,
+   "reason": "sea_utilities: demand_local_references (intensity 0.5): A regional rival now offers local service from HCMC and Vireon's SEA push is still underway. Requiring local references and local service before awarding keeps our leverage and protects reliable service, while the market grows 12.4%/yr.",
+   "cause_type": "lever",
+   "actor": "sea_utilities",
+   "lever": "demand_local_references",
+   "evidence": [
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "spearhead_budget.csv:Application engineering"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 55,
+   "round": 3,
+   "var": "renewal_pressure",
+   "before": 0.35,
+   "after": 0.75,
+   "reason": "service_customers: request_discount_or_lapse (intensity 0.8): Vireon now offers 10% renewal discounts after its tripwire fired, so my lapse-or-discount threat has real leverage. Local competition is 0.9 and I can switch. Pressing for the discount at high intensity cuts costs while keeping service options open.",
+   "cause_type": "lever",
+   "actor": "service_customers",
+   "lever": "request_discount_or_lapse",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "decisions.csv:renew-service-contracts",
+    "us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary"
+   ],
+   "parents": [
+    42
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 56,
+   "round": 3,
+   "var": "lead_time_penalty",
+   "before": 0.06,
+   "after": 0.08,
+   "reason": "tallgrass: lead_time_campaign (intensity 0.5): Vireon has no late US separator orders yet, but lead time already wins ~18% of lost deals. Targeting at-risk Vireon accounts with 8-week delivery uses our second plant capacity without cutting price under the tariff umbrella.",
+   "cause_type": "lever",
+   "actor": "tallgrass",
+   "lever": "lead_time_campaign",
+   "evidence": [
+    "us_separator_orders_open.csv:planned_ship_date",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_pipeline_deals.csv:Lead time",
+    "events_log.csv:Tallgrass Pump Works opens a second US plant"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 57,
+   "round": 3,
+   "var": "tariff_end_prob",
+   "before": 32.0,
+   "after": 39.5,
+   "reason": "us_trade_policy: signal_negotiations (intensity 0.5): Prediction market at 32% for tariffs ending and rising US customer defections suggest moderate signalling of a deal path reduces pressure on US buyers while keeping leverage intact.",
+   "cause_type": "lever",
+   "actor": "us_trade_policy",
+   "lever": "signal_negotiations",
+   "evidence": [
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "tariff_schedule.csv:Carve-out ends"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 58,
+   "round": 3,
+   "var": "renewal_rate",
+   "before": 0.75,
+   "after": 0.8,
+   "reason": "16 of 20 US service contracts renew (R3 Q3-2027)",
+   "cause_type": "mechanic",
+   "actor": null,
+   "lever": null,
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3"
+   ],
+   "parents": [
+    55
+   ],
+   "eur_impact": -496000
+  },
+  {
+   "id": 59,
+   "round": 4,
+   "var": "fitters_us",
+   "before": 9,
+   "after": 8,
+   "reason": "SURPRISE: another Brno fitter on US orders leaves",
+   "cause_type": "surprise",
+   "actor": "surprise:fitter_leaves",
+   "lever": null,
+   "evidence": [
+    "headcount_monthly.csv:Brno"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 60,
+   "round": 4,
+   "var": "us_volume_mult",
+   "before": 0.968,
+   "after": 0.956,
+   "reason": "bramwell: incumbent_lockin (intensity 0.6): Vireon's US surcharge and tripwire-driven service discounts leave its accounts wavering. Locking them into multi-year supply and service deals protects our incumbent base without starting a price war that erodes margin.",
+   "cause_type": "lever",
+   "actor": "bramwell",
+   "lever": "incumbent_lockin",
+   "evidence": [
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "parents": [
+    58
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 61,
+   "round": 4,
+   "var": "temp_fitters",
+   "before": null,
+   "after": null,
+   "reason": "brno_plant: 2 temporary fitters from 2027-10-29: Fitter attrition cut hours to ~416/wk against 8,120 hours needed by 26 March 2027. Temps take ~4 weeks to productive, so requesting now protects the remaining US deliveries and the team's 400-hour commitment.",
+   "cause_type": "lever",
+   "actor": "brno_plant",
+   "lever": "request_temp_fitters",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-23",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "assumptions.csv:brno-hours",
+    "instruments.csv:brno-assembly-hours"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 62,
+   "round": 4,
+   "var": "price_gap_pump",
+   "before": 109.25,
+   "after": 110.5,
+   "reason": "keelson: keelson_price_cut (intensity 0.5): Vireon pumps sit 9% above local competitors under a 12% surcharge and win only on price share lost to us; a moderate cut targets pump deals we already lose to Vireon's pricing while we keep margin under the 15% duty umbrella.",
+   "cause_type": "lever",
+   "actor": "keelson",
+   "lever": "keelson_price_cut",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_pipeline_deals.csv:Keelson Metering",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "tariff_schedule.csv:Carve-out ends"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 63,
+   "round": 4,
+   "var": "sea_effort",
+   "before": 0.61,
+   "after": 0.49,
+   "reason": "regional_sales: chase_na_accelerator (intensity 0.8): My commission gets 1.5x only on North American bookings, while SEA is flat with no accelerator and new hires earn nothing for six months. Prioritising NA deals maximises my payout and quota attainment.",
+   "cause_type": "lever",
+   "actor": "regional_sales",
+   "lever": "chase_na_accelerator",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 64,
+   "round": 4,
+   "var": "sea_effort",
+   "before": 0.49,
+   "after": 0.365,
+   "reason": "sales_director: focus_effort_us (intensity 0.5): My 2027 bonus is 60% tied to US bookings via Harbor Ridge, which is declining, and the US office bonus is my payout lever; shifting effort to US accounts defends my bonus while the SEA plan stays funded and proceeds without my personal push.",
+   "cause_type": "lever",
+   "actor": "sales_director",
+   "lever": "focus_effort_us",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "parents": [
+    2
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 65,
+   "round": 4,
+   "var": "sea_competition",
+   "before": 0.615,
+   "after": 0.825,
+   "reason": "sea_rival: sea_expand_service (intensity 0.7): Vireon is priced at par and its SEA sales push is only 61% of plan, so a rival with no price edge should win on local service. Expanding beyond HCMC locks in customers before Vireon's €2.5M sales build lands.",
+   "cause_type": "lever",
+   "actor": "sea_rival",
+   "lever": "sea_expand_service",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 66,
+   "round": 4,
+   "var": "sea_effort",
+   "before": 0.365,
+   "after": 0.415,
+   "reason": "sea_team: push_sea_pipeline (intensity 0.5): SEA market grows 12.4%/yr and the spearhead budget is funded, but our effort is only 61% of plan while the rival is expanding in HCMC. Working the pipeline builds my own pipeline and region without relying on the NA-only accelerator.",
+   "cause_type": "lever",
+   "actor": "sea_team",
+   "lever": "push_sea_pipeline",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "decisions.csv:spearhead-southeast-asia",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "events_log.csv:Ho Chi Minh City"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 67,
+   "round": 4,
+   "var": "sea_competition",
+   "before": 0.825,
+   "after": 0.9,
+   "reason": "sea_utilities: demand_local_references (intensity 0.5): Regional rival now offers HCMC service and Vireon's SEA effort lags at 61% of plan. Requiring local references and local service before awarding protects our reliable-service and cost needs while Vireon's application engineering ramps up.",
+   "cause_type": "lever",
+   "actor": "sea_utilities",
+   "lever": "demand_local_references",
+   "evidence": [
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "spearhead_budget.csv:Application engineering",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 68,
+   "round": 4,
+   "var": "renewal_pressure",
+   "before": 0.75,
+   "after": 1.0,
+   "reason": "service_customers: request_discount_or_lapse (intensity 0.6): Renewal rate fell to 80% and surcharge keeps prices 9-13% above par. Pressing for a discount while threatening lapse leverages Vireon's wavering renewals and Tallgrass's lead-time pressure to cut costs.",
+   "cause_type": "lever",
+   "actor": "service_customers",
+   "lever": "request_discount_or_lapse",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary",
+    "events_log.csv:offers 8-week lead times"
+   ],
+   "parents": [
+    42
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 69,
+   "round": 4,
+   "var": "lead_time_penalty",
+   "before": 0.08,
+   "after": 0.108,
+   "reason": "tallgrass: lead_time_campaign (intensity 0.7): Vireon has no late US separator orders yet, but lost deals on lead time are 18% and a Brno fitter just left US orders. Targeting at-risk Vireon customers with 8-week lead times fills the new plant without a price war.",
+   "cause_type": "lever",
+   "actor": "tallgrass",
+   "lever": "lead_time_campaign",
+   "evidence": [
+    "events_log.csv:Tallgrass Pump Works opens a second US plant",
+    "us_pipeline_deals.csv:Tallgrass Pump Works",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "parents": [
+    1
+   ],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 70,
+   "round": 4,
+   "var": "tariff_end_prob",
+   "before": 39.5,
+   "after": 37.0,
+   "reason": "us_trade_policy: hold_tariff (intensity 0.5): Prediction market odds of tariff end rose from 27% to 40%, signalling leverage is weakening. Holding the 15% rate while signalling no near-term deal preserves bargaining position without escalating costs.",
+   "cause_type": "lever",
+   "actor": "us_trade_policy",
+   "lever": "hold_tariff",
+   "evidence": [
+    "tariff_schedule.csv:Carve-out ends",
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "us_duty_rate_eu_dosing_pumps_monthly.csv:2026-11"
+   ],
+   "parents": [],
+   "eur_impact": 0.0
+  },
+  {
+   "id": 71,
+   "round": 4,
+   "var": "renewal_rate",
+   "before": 0.8,
+   "after": 0.75,
+   "reason": "15 of 20 US service contracts renew (R4 Q4-2027)",
+   "cause_type": "mechanic",
+   "actor": null,
+   "lever": null,
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3"
+   ],
+   "parents": [
+    68
+   ],
+   "eur_impact": -620000
+  }
+ ],
+ "actors": [
+  {
+   "round": 1,
+   "actor": "bramwell",
+   "side": "outside",
+   "lever": "incumbent_lockin",
+   "intensity": 0.5,
+   "rationale": "Vireon's US service renewals sit at 84%, below its 90% tripwire, with no renewal discount and no local-service competition yet. Locking wavering accounts into multi-year supply and service deals protects incumbent share while Vireon is weakened, without triggering a price war.",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon offers renewal discounts or local-service competition rises sharply, making price response or cuts necessary.",
+   "deltas": [
+    5,
+    6
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "brno_plant",
+   "side": "inside",
+   "lever": "request_temp_fitters",
+   "intensity": 0.8,
+   "rationale": "Hours fell to 368 vs 400 commitment after two departures and a third leaving; 8,120 hours owed by March. Temps take about 4 weeks, so requesting now is needed to protect the 400-hour commitment and the Nov-Dec orders.",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-16",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "assumptions.csv:brno-hours",
+    "instruments.csv:brno-assembly-hours"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "Temp fitter pipeline is unavailable or the surprise departure is reversed and weekly hours recover above 400 without added headcount.",
+   "deltas": [
+    7
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "cfo_finance",
+   "side": "inside",
+   "lever": "block_discounts",
+   "intensity": 0.5,
+   "rationale": "US separator margin is 24.7% at 15% duty, down from 31%. Renewal rate 84% is below the 90% tripwire, but blanket discounts would erode margin further. Hold list-price policy while we assess the retention gap with local-service competition at 0.0.",
+   "evidence": [
+    "us_separator_orders_open.csv:margin_pct_at_15pct",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "decisions.csv:Renew US lifecycle service contracts at list price"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Renewal rate falls further toward the 90% tripwire with confirmed local competitor pricing, or US margin recovers above ~28% after surcharge changes.",
+   "deltas": []
+  },
+  {
+   "round": 1,
+   "actor": "harbor_ridge",
+   "side": "outside",
+   "lever": "pass_price_protection_requests",
+   "intensity": 0.5,
+   "rationale": "Four open separator customers ask for price protection; backing these keeps customers and my volume, and a 23% commission on list value means a surcharge-driven volume loss hurts me more than a modest price concession. Pushing Vireon to grant it protects my commission base.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "events_log.csv:four of the eleven open separator customers ask for price protection",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "company_profile.csv:Harbor Ridge commercial model"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's surcharge is cut or dropped (removing the need for protection), or the rebate is restructured so growth no longer depends on US volume.",
+   "deltas": [
+    8
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "keelson",
+   "side": "outside",
+   "lever": "offer_local_service",
+   "intensity": 0.5,
+   "rationale": "Vireon's US service renewal is 84%, below its 90% tripwire, with no renewal discount and zero local-service competition. Offering local service contracts targets that gap and grows our service attach while price cuts would erode margin we already protect under the tariff umbrella.",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon offers a renewal discount or local-service competitors appear, making a price cut on dosing pumps more attractive to win deals.",
+   "deltas": [
+    9
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "order_customers",
+   "side": "outside",
+   "lever": "demand_price_protection",
+   "intensity": 0.8,
+   "rationale": "Four of eleven customers already requested protection and none has been granted. Insisting now, with Brindlemoor and Rushholt renewals pending, protects margin while keeping equipment on schedule and avoiding a switch to 8-week Tallgrass.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "us_service_contract_renewals.csv:Brindlemoor Regional Water Utility",
+    "events_log.csv:offers 8-week lead times",
+    "us_pipeline_deals.csv:Lead time"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "Vireon refuses protection outright while offering a credible delivery date that beats Tallgrass's 8 weeks, or a competitor undercuts the 12% surcharge pricing.",
+   "deltas": [
+    10
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "regional_sales",
+   "side": "inside",
+   "lever": "chase_na_accelerator",
+   "intensity": 0.8,
+   "rationale": "My commission accelerator pays 1.5x only on North American bookings, and SEA has flat quotas with no accelerator. Harbor Ridge is down YoY, so I should push NA deals hard while the accelerator is the best payoff available to me.",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "The accelerator is extended to Southeast Asia bookings, or the 12% US surcharge makes NA deals unwinnable and SEA becomes the better commission path.",
+   "deltas": [
+    11,
+    12
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "sales_director",
+   "side": "inside",
+   "lever": "champion_sea_plan",
+   "intensity": 0.6,
+   "rationale": "SEA market grows 10.4%/yr with no rival response and hiring on plan, while Harbor Ridge US volume is down and bonus is tied to it. Champion SEA to protect the spearhead I proposed and my credibility, while lobbying the December review for US-independent incentives later.",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total",
+    "decisions.csv:spearhead-southeast-asia"
+   ],
+   "confidence": 0.55,
+   "would_change_if": "Harbor Ridge US volume recovers above prior year for two consecutive months, or SEA pipeline conversion falls below plan.",
+   "deltas": [
+    13
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "sea_rival",
+   "side": "outside",
+   "lever": "sea_expand_service",
+   "intensity": 0.5,
+   "rationale": "Vireon is pushing SEA sales hard with €6M and priced at par; I should defend home-region share by expanding service beyond the HCMC centre, where service reliability wins customers without triggering a price war.",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's SEA sales effort or hiring falls well behind plan, or a rival price cut shows Vireon matching it, making a price response more urgent.",
+   "deltas": [
+    14
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "sea_team",
+   "side": "inside",
+   "lever": "push_sea_pipeline",
+   "intensity": 0.5,
+   "rationale": "SEA market growing 10.4%/yr, rival opened Ho Chi Minh City service centre, and our team is at 100% of plan. Working the pipeline hard protects commission and our share of the spearhead budget before the flat-quota plan is revised.",
+   "evidence": [
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:No commission in the first six months",
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "events_log.csv:Ho Chi Minh City",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Leadership adds an SEA accelerator or commission-protection for new hires, making hiring or attrition levers more attractive than pipeline push.",
+   "deltas": [
+    15
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "sea_utilities",
+   "side": "outside",
+   "lever": "accelerate_tenders",
+   "intensity": 0.5,
+   "rationale": "Market growing 10.4%/yr and a regional rival now offers Ho Chi Minh City service. Pulling tenders forward secures reliable local supply and cost before the rival locks in buyers.",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "spearhead_budget.csv:Application engineering"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's SEA hiring or local service capacity falls short of plan, making accelerated tenders unable to deliver reliable service.",
+   "deltas": [
+    16
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "service_customers",
+   "side": "outside",
+   "lever": "switch_local_provider",
+   "intensity": 0.5,
+   "rationale": "Vireon's 12% surcharge pushes separator and pump prices to 113.4 and 110.0 versus par, while Tallgrass offers 8-week lead times and local competition is listed. Moving some contracts to a local provider cuts costs and keeps service reliable.",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "events_log.csv:offers 8-week lead times",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon offers a renewal discount or drops the surcharge, or local providers cannot match reliability and lead times.",
+   "deltas": [
+    17
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "tallgrass",
+   "side": "outside",
+   "lever": "lead_time_campaign",
+   "intensity": 0.8,
+   "rationale": "Vireon has no late US orders but a 12% surcharge and 113.4 price index; lost deals skew to price and lead time. Targeting at-risk Vireon accounts with 8-week lead times fills our new plant without price cuts or raising list prices.",
+   "evidence": [
+    "us_separator_orders_open.csv:planned_ship_date",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_pipeline_deals.csv:Lead time",
+    "price_position_monthly.csv:surcharge demo-env",
+    "events_log.csv:Tallgrass Pump Works opens a second US plant"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon drops its US surcharge or starts shipping US orders late, making price cuts or a list-price move more attractive.",
+   "deltas": [
+    18
+   ]
+  },
+  {
+   "round": 1,
+   "actor": "us_trade_policy",
+   "side": "outside",
+   "lever": "hold_tariff",
+   "intensity": 0.5,
+   "rationale": "Prediction market gives only 27% odds tariffs end within 12 months, so holding the 15% rate preserves leverage while talks remain uncertain. Moderate intensity avoids escalation costs.",
+   "evidence": [
+    "tariff_schedule.csv:Carve-out ends",
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "us_duty_rate_eu_dosing_pumps_monthly.csv:2026-11"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Prediction market odds of tariffs ending within 12 months rise above 50%, or EU retaliation materially raises US input costs.",
+   "deltas": [
+    19
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "bramwell",
+   "side": "outside",
+   "lever": "incumbent_lockin",
+   "intensity": 0.5,
+   "rationale": "Vireon's surcharge leaves its separators and pumps priced above par and service renewals are slipping, so locking wavering accounts into multi-year supply and service deals protects our incumbent base without eroding margin under the tariff umbrella.",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon drops its surcharge or offers renewal discounts, making price competition or a price cut more attractive.",
+   "deltas": [
+    24,
+    25
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "brno_plant",
+   "side": "inside",
+   "lever": "request_temp_fitters",
+   "intensity": 0.8,
+   "rationale": "Two fitters left; 9 fitters at 416 h/wk versus 8,120 hours needed by March 2027 and only ~400 h/wk committed. Temps take 4 weeks to productive, so hiring now protects the remaining open US orders and the team's workload without pushing overtime further.",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-23",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "assumptions.csv:brno-hours",
+    "instruments.csv:brno-assembly-hours"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Temp fitters cannot be onboarded before late Q2 2027, or the remaining open order backlog drops enough that current headcount covers 8,120 hours.",
+   "deltas": [
+    26
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "cfo_finance",
+   "side": "inside",
+   "lever": "ring_fence_budget",
+   "intensity": 0.5,
+   "rationale": "US margin falls to 24.7% at 15% duty and the Harbor Ridge rebate is drawn from the international growth budget, distorting the spend picture. Separating the rebate keeps the budget honest and makes true US economics visible.",
+   "evidence": [
+    "us_separator_orders_open.csv:margin_pct_at_15pct",
+    "incentive_plan_2027.csv:paid from the international growth budget",
+    "incentive_plan_2027.csv:Distributor rebate",
+    "assumptions.csv:us-tariff"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "Harbor Ridge rebate is contractually tied to growth targets that would be breached, or tariff relief to below 10% is confirmed, restoring the original assumption.",
+   "deltas": [
+    27
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "harbor_ridge",
+   "side": "outside",
+   "lever": "pass_price_protection_requests",
+   "intensity": 0.8,
+   "rationale": "Four customers requested protection and none granted; I earn 23% of any surcharge, so back their requests to keep the US backlog on schedule and my commission intact, avoiding a switch to Tallgrass.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "company_profile.csv:Harbor Ridge commercial model",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon refuses price protection outright, or Tallgrass offers an 8-week lead time that wins the pending Brindlemoor and Rushholt renewals regardless.",
+   "deltas": [
+    28
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "keelson",
+   "side": "outside",
+   "lever": "offer_local_service",
+   "intensity": 0.5,
+   "rationale": "Vireon's renewals are 85% against a 90% tripwire, with no renewal discount and local competition at 0.7. Offering local service contracts targets its weakest point without a price cut that would erode margin.",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon offers a renewal discount or its surcharge is removed, making price competition or a broader price move more attractive.",
+   "deltas": [
+    29
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "order_customers",
+   "side": "outside",
+   "lever": "demand_price_protection",
+   "intensity": 0.5,
+   "rationale": "Four open separator orders are surcharged at 12% with no protection granted. Demanding protection secures on-time delivery and avoids the tariff cost, without cancelling orders that deliver equipment on schedule.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon refuses protection and planned ship dates slip, making cancellation or switching to Tallgrass's 8-week lead times the better option.",
+   "deltas": [
+    30
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "regional_sales",
+   "side": "inside",
+   "lever": "chase_na_accelerator",
+   "intensity": 0.8,
+   "rationale": "The 1.5x accelerator applies only to North American bookings, and the 60% US Harbor Ridge bonus and LTI both reward Americas revenue. SEA quotas are flat with no accelerator and new hires get no commission for six months, so prioritising NA maximises my commission and",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "Accelerator or LTI scope is extended to Southeast Asia bookings, or US Harbor Ridge volume recovery stalls and NA deals stop closing.",
+   "deltas": [
+    31,
+    32
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "sales_director",
+   "side": "inside",
+   "lever": "focus_effort_us",
+   "intensity": 0.5,
+   "rationale": "US bookings drive 60% of my 2027 bonus and an office bonus is on offer; Harbor Ridge is declining, so I must concentrate effort there while SEA plan remains funded and my spearhead proposal is already in motion.",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "incentive_plan_2027.csv:US entry bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.55,
+   "would_change_if": "Leadership moves the 2027 incentive plan to weight SEA bookings or adds an SEA accelerator at the December review, making champioing the SEA plan the higher-payoff lever.",
+   "deltas": [
+    33,
+    34
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "sea_rival",
+   "side": "outside",
+   "lever": "sea_expand_service",
+   "intensity": 0.6,
+   "rationale": "Vireon is at par on price with a €6.0M SEA push and sales teams in Singapore, Jakarta and HCMC. Defending home-region share means building our service footprint beyond the HCMC centre while the market grows 11.4%/yr.",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's SEA service coverage or pricing moves materially below ours, making a price cut to hold share more urgent than service build-out.",
+   "deltas": [
+    35
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "sea_team",
+   "side": "inside",
+   "lever": "push_sea_pipeline",
+   "intensity": 0.8,
+   "rationale": "SEA market grows 11.4%/yr, hiring on plan and sales effort at 99%. Our team's commission is flat with no accelerator, so the only way to earn and build the region is to work the SEA pipeline hard before the rival's HCMC service locks buyers in.",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "incentive_plan_2027.csv:New-market accelerator",
+    "events_log.csv:Ho Chi Minh City",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "A 2027 incentive revision adds a SEA accelerator or new-hire commission from month one, or the regional rival's response level rises sharply.",
+   "deltas": [
+    36
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "sea_utilities",
+   "side": "outside",
+   "lever": "accelerate_tenders",
+   "intensity": 0.5,
+   "rationale": "SEA dosing-pump market growing 11.4%/yr with a regional rival showing low response; as a buyer I should pull forward tenders to lock in pricing and capacity while Vireon's €6M push is strong, and before the rival's HCMC service centre matures.",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "spearhead_budget.csv:Application engineering"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's local service reliability or quoted delivery times deteriorate, or the regional rival's response level rises sharply, making demand_local_references more attractive.",
+   "deltas": [
+    37
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "service_customers",
+   "side": "outside",
+   "lever": "request_discount_or_lapse",
+   "intensity": 0.5,
+   "rationale": "Vireon's list-price, no-discount policy and 12% surcharge keep pushing customers toward lapse and local providers. Asking for a discount with a credible lapse threat is my best lever to cut costs while keeping reliable service.",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary",
+    "decisions.csv:renew-service-contracts",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon offers a renewal discount or drops the surcharge, making quiet renewal at lower cost viable; or local providers prove unreliable on service.",
+   "deltas": [
+    38
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "tallgrass",
+   "side": "outside",
+   "lever": "lead_time_campaign",
+   "intensity": 0.7,
+   "rationale": "Vireon has no late US separator orders visible, yet US lost deals show lead time ~18% and price 43%. A targeted campaign on at-risk Vireon accounts, using our 8-week lead time, captures share while the tariff gap persists. Price cuts would erode our margin under",
+   "evidence": [
+    "us_separator_orders_open.csv:planned_ship_date",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_pipeline_deals.csv:Lead time",
+    "events_log.csv:Tallgrass Pump Works opens a second US plant"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon cuts its US surcharge or prices converge to par, making price the dominant loss driver again, or if our second plant utilisation falls below target.",
+   "deltas": [
+    39
+   ]
+  },
+  {
+   "round": 2,
+   "actor": "us_trade_policy",
+   "side": "outside",
+   "lever": "signal_negotiations",
+   "intensity": 0.5,
+   "rationale": "Prediction market shows only 24% odds tariffs end within 12 months, and EU equipment duties sit at 15%. Last round's US service customer defections suggest tariff pain is spreading to US buyers; signalling talks offers leverage without conceding the rate.",
+   "evidence": [
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "tariff_schedule.csv:Carve-out ends",
+    "us_duty_rate_eu_dosing_pumps_monthly.csv:2026-11",
+    "events_log.csv:US-EU framework announced"
+   ],
+   "confidence": 0.55,
+   "would_change_if": "Prediction market odds of tariffs ending within 12 months rise above 40%, or EU signals refusal to negotiate, which would favour hold_tariff.",
+   "deltas": [
+    40
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "bramwell",
+   "side": "outside",
+   "lever": "incumbent_lockin",
+   "intensity": 0.6,
+   "rationale": "Vireon's 12% surcharge and wavering US service accounts make multi-year supply and service bundles the best way to convert accounts while protecting our lead-time and relationship edge, without a price war.",
+   "evidence": [
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon drops its surcharge or late orders appear, shifting buyers back toward price competition or making lock-in less decisive.",
+   "deltas": [
+    43,
+    44
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "brno_plant",
+   "side": "inside",
+   "lever": "request_temp_fitters",
+   "intensity": 0.8,
+   "rationale": "Two fitters left; 9 fitters on US orders deliver 416 h/wk against a 400 h commitment with 16 h/wk overtime, but 8,120 hours are still needed by March 2027. Temps take about 4 weeks to become productive, so hiring now protects on-time delivery and the",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-23",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "instrument_readings.csv:Two fitters leave Brno in November",
+    "assumptions.csv:brno-hours"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Temporary fitter availability or onboarding time proves materially worse than 4 weeks, or the 416 h/wk rate falls below 400.",
+   "deltas": [
+    45
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "cfo_finance",
+   "side": "inside",
+   "lever": "ring_fence_budget",
+   "intensity": 0.7,
+   "rationale": "Harbor Ridge rebate (€0.09M) is draining the international growth budget while US margin falls to 24.7% at 15% duty. Ring-fencing it protects the budget's honesty and stops rebate costs from hiding margin erosion.",
+   "evidence": [
+    "incentive_plan_2027.csv:paid from the international growth budget",
+    "us_separator_orders_open.csv:margin_pct_at_15pct",
+    "incentive_plan_2027.csv:Distributor rebate",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "US duty falls back below 10% or the Harbor Ridge rebate is contractually reclassified as a sales cost with its own budget line.",
+   "deltas": []
+  },
+  {
+   "round": 3,
+   "actor": "harbor_ridge",
+   "side": "outside",
+   "lever": "pass_price_protection_requests",
+   "intensity": 0.5,
+   "rationale": "Four open separator customers ask for price protection; backing them protects the orders I earn 23% commission on and keeps my US channel relevant before rivals or Vireon's own office take share.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "company_profile.csv:Harbor Ridge commercial model",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon grants price protection itself, or the 12% surcharge falls, or the four requesting customers cancel their orders.",
+   "deltas": []
+  },
+  {
+   "round": 3,
+   "actor": "keelson",
+   "side": "outside",
+   "lever": "raise_prices_us",
+   "intensity": 0.5,
+   "rationale": "Vireon's US pumps sit at price index 110 with a 12% surcharge and 15% duty; with its price-led losses, Keelson can raise modestly under the tariff umbrella, capturing margin while Vireon stays expensive, without a price war.",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "tariff_schedule.csv:Carve-out ends",
+    "events_log.csv:Tallgrass Pump Works, Keelson Metering"
+   ],
+   "confidence": 0.5,
+   "would_change_if": "Vireon drops its surcharge or the carve-out extends, making Vireon price-competitive and Keelson's pricing room shrink; or if Vireon's US pump price index falls toward par, favouring a price cut to win deals.",
+   "deltas": [
+    46,
+    47
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "order_customers",
+   "side": "outside",
+   "lever": "demand_price_protection",
+   "intensity": 0.7,
+   "rationale": "Four of eleven accounts already asked for protection and none was granted; surcharge is 12% on all open separator orders. Pressing protection while orders still ship on schedule keeps equipment on time and avoids the tariff cost, with Tallgrass 8-week lead time as credible alternative.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "us_separator_orders_open.csv:planned_ship_date",
+    "price_position_monthly.csv:surcharge demo-env",
+    "events_log.csv:offers 8-week lead times",
+    "us_pipeline_deals.csv:Lead time"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon grants price protection to the requesting customers or offers a firm delivery date that beats Tallgrass's 8-week lead time with no surcharge.",
+   "deltas": []
+  },
+  {
+   "round": 3,
+   "actor": "regional_sales",
+   "side": "inside",
+   "lever": "chase_na_accelerator",
+   "intensity": 0.8,
+   "rationale": "My commission gets 1.5x only on North American bookings, and SEA flat quotas carry no accelerator. Concentrating on NA deals maximises my payout and quota attainment this quarter.",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "SEA quotas gain an accelerator or the NA accelerator is removed or capped.",
+   "deltas": [
+    48,
+    49
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "sales_director",
+   "side": "inside",
+   "lever": "focus_effort_us",
+   "intensity": 0.7,
+   "rationale": "My bonus is 60% on US Harbor Ridge bookings and a US office bonus pays out, yet Harbor Ridge volume is down YoY and last-quarter revenue is only €16.3M. I'll concentrate effort where my commission actually sits while the SEA spearhead is funded regardless.",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "incentive_plan_2027.csv:US entry bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "The December review moves the bonus weighting toward SEA bookings, or Harbor Ridge volume recovers strongly for two consecutive months.",
+   "deltas": [
+    50,
+    51
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "sea_rival",
+   "side": "outside",
+   "lever": "sea_expand_service",
+   "intensity": 0.7,
+   "rationale": "Vireon is at par on price and funding SEA sales expansion; my HCMC centre is new. Expanding service footprint builds lock-in and defends home-region share without a price war that erodes margin.",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's SEA sales effort jumps well above plan or its service centres mature and start winning renewals, in which case I would shift toward price cuts or staff poaching.",
+   "deltas": [
+    52
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "sea_team",
+   "side": "inside",
+   "lever": "push_sea_pipeline",
+   "intensity": 0.8,
+   "rationale": "SEA market grows 12.4%/yr and the €6.0M spearhead is funded, but SEA effort is at 82% of plan and rivals are moving. Working the pipeline hard protects my region's growth and my commission base despite flat quotas.",
+   "evidence": [
+    "spearhead_budget.csv:Total",
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "events_log.csv:Ho Chi Minh City"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "A 1.5x accelerator or commission exemption for SEA new hires is added to the 2027 plan, or the spearhead budget is diverted away from Southeast Asia.",
+   "deltas": [
+    53
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "sea_utilities",
+   "side": "outside",
+   "lever": "demand_local_references",
+   "intensity": 0.5,
+   "rationale": "A regional rival now offers local service from HCMC and Vireon's SEA push is still underway. Requiring local references and local service before awarding keeps our leverage and protects reliable service, while the market grows 12.4%/yr.",
+   "evidence": [
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "spearhead_budget.csv:Application engineering"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's SEA service footprint or application engineering support lags its committed plan, or the local rival fails to match reliability; then I would switch to accelerate_tenders or delay_capex.",
+   "deltas": [
+    54
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "service_customers",
+   "side": "outside",
+   "lever": "request_discount_or_lapse",
+   "intensity": 0.8,
+   "rationale": "Vireon now offers 10% renewal discounts after its tripwire fired, so my lapse-or-discount threat has real leverage. Local competition is 0.9 and I can switch. Pressing for the discount at high intensity cuts costs while keeping service options open.",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "decisions.csv:renew-service-contracts",
+    "us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "Vireon refuses any discount again, or local providers show weaker reliability or higher prices than Vireon's list rate.",
+   "deltas": [
+    55
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "tallgrass",
+   "side": "outside",
+   "lever": "lead_time_campaign",
+   "intensity": 0.5,
+   "rationale": "Vireon has no late US separator orders yet, but lead time already wins ~18% of lost deals. Targeting at-risk Vireon accounts with 8-week delivery uses our second plant capacity without cutting price under the tariff umbrella.",
+   "evidence": [
+    "us_separator_orders_open.csv:planned_ship_date",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_pipeline_deals.csv:Lead time",
+    "events_log.csv:Tallgrass Pump Works opens a second US plant"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon closes its price gap via surcharge removal or the tariff carve-out ends, making price share rise above lead-time share, which would favour a price cut instead.",
+   "deltas": [
+    56
+   ]
+  },
+  {
+   "round": 3,
+   "actor": "us_trade_policy",
+   "side": "outside",
+   "lever": "signal_negotiations",
+   "intensity": 0.5,
+   "rationale": "Prediction market at 32% for tariffs ending and rising US customer defections suggest moderate signalling of a deal path reduces pressure on US buyers while keeping leverage intact.",
+   "evidence": [
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "tariff_schedule.csv:Carve-out ends"
+   ],
+   "confidence": 0.55,
+   "would_change_if": "Evidence shows EU retaliation escalating or US service customer losses reversing, which would favour hold_tariff or escalate_tariff.",
+   "deltas": [
+    57
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "bramwell",
+   "side": "outside",
+   "lever": "incumbent_lockin",
+   "intensity": 0.6,
+   "rationale": "Vireon's US surcharge and tripwire-driven service discounts leave its accounts wavering. Locking them into multi-year supply and service deals protects our incumbent base without starting a price war that erodes margin.",
+   "evidence": [
+    "us_pipeline_deals.csv:Bramwell Fluid Controls",
+    "us_service_contract_renewals.csv:Switched to a local service provider",
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon drops its US surcharge or restores renewal rates above 90%, making price competition or a price cut more attractive.",
+   "deltas": [
+    60
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "brno_plant",
+   "side": "inside",
+   "lever": "request_temp_fitters",
+   "intensity": 0.8,
+   "rationale": "Fitter attrition cut hours to ~416/wk against 8,120 hours needed by 26 March 2027. Temps take ~4 weeks to productive, so requesting now protects the remaining US deliveries and the team's 400-hour commitment.",
+   "evidence": [
+    "brno_assembly_hours_weekly.csv:2026-11-23",
+    "us_separator_orders_open.csv:assembly_hours_planned",
+    "assumptions.csv:brno-hours",
+    "instruments.csv:brno-assembly-hours"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Tampere confirms it can lend fitters within two weeks, or the hours gap closes without new hires.",
+   "deltas": [
+    61
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "cfo_finance",
+   "side": "inside",
+   "lever": "ring_fence_budget",
+   "intensity": 0.7,
+   "rationale": "Rebate is draining the international growth budget (€0.09M diverted) while US margin falls toward 18% at 15% duty. Ring-fencing keeps the budget honest and stops silent leakage from growth spend.",
+   "evidence": [
+    "incentive_plan_2027.csv:Distributor rebate",
+    "incentive_plan_2027.csv:paid from the international growth budget",
+    "us_separator_orders_open.csv:margin_pct_at_15pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "US duty relief or a signed trade deal restores margin above 24.7%, or the Harbor Ridge rebate is formally approved as a growth line item.",
+   "deltas": []
+  },
+  {
+   "round": 4,
+   "actor": "harbor_ridge",
+   "side": "outside",
+   "lever": "pass_price_protection_requests",
+   "intensity": 0.7,
+   "rationale": "Four open separator customers requested price protection and none granted; backing them keeps my US channel alive, and my 23% commission on list value means I need these orders to ship and stay with me.",
+   "evidence": [
+    "events_log.csv:four of the eleven open separator customers ask for price protection",
+    "us_separator_orders_open.csv:price_protection_requested",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "company_profile.csv:Harbor Ridge commercial model"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon refuses price protection outright and signals a US sales office, in which case I would shift toward demand_rebate_on_backlog or push_competitor_lines to protect commission on remaining volume.",
+   "deltas": []
+  },
+  {
+   "round": 4,
+   "actor": "keelson",
+   "side": "outside",
+   "lever": "keelson_price_cut",
+   "intensity": 0.5,
+   "rationale": "Vireon pumps sit 9% above local competitors under a 12% surcharge and win only on price share lost to us; a moderate cut targets pump deals we already lose to Vireon's pricing while we keep margin under the 15% duty umbrella.",
+   "evidence": [
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_pipeline_deals.csv:Keelson Metering",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "tariff_schedule.csv:Carve-out ends"
+   ],
+   "confidence": 0.5,
+   "would_change_if": "Vireon's surcharge is removed or the 15% duty carve-out ends, shifting price competition and making a cut unnecessary or a price war too costly.",
+   "deltas": [
+    62
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "order_customers",
+   "side": "outside",
+   "lever": "demand_price_protection",
+   "intensity": 0.8,
+   "rationale": "Four customers already requested protection and none has been granted; with 12% surcharges on all open separator orders and Tallgrass offering 8-week lead times, insisting on protection secures our delivery and avoids paying the tariff.",
+   "evidence": [
+    "us_separator_orders_open.csv:price_protection_requested",
+    "events_log.csv:offers 8-week lead times",
+    "us_pipeline_deals.csv:Lead time",
+    "price_position_monthly.csv:surcharge demo-env"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon confirms a surcharge waiver for open orders, or Tallgrass cannot actually deliver faster than Vireon's planned ship dates.",
+   "deltas": []
+  },
+  {
+   "round": 4,
+   "actor": "regional_sales",
+   "side": "inside",
+   "lever": "chase_na_accelerator",
+   "intensity": 0.8,
+   "rationale": "My commission gets 1.5x only on North American bookings, while SEA is flat with no accelerator and new hires earn nothing for six months. Prioritising NA deals maximises my payout and quota attainment.",
+   "evidence": [
+    "incentive_plan_2027.csv:New-market accelerator",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "SEA deals were given an accelerator or NA accelerator was removed, or Harbor Ridge US volume recovered clearly so NA deals became harder to close.",
+   "deltas": [
+    63
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "sales_director",
+   "side": "inside",
+   "lever": "focus_effort_us",
+   "intensity": 0.5,
+   "rationale": "My 2027 bonus is 60% tied to US bookings via Harbor Ridge, which is declining, and the US office bonus is my payout lever; shifting effort to US accounts defends my bonus while the SEA plan stays funded and proceeds without my personal push.",
+   "evidence": [
+    "incentive_plan_2027.csv:Sales leadership bonus",
+    "harbor_ridge_monthly.csv:volume_growth_yoy_pct",
+    "spearhead_budget.csv:Total"
+   ],
+   "confidence": 0.55,
+   "would_change_if": "If the 2027 incentive plan is revised at the December review to weight SEA bookings or SEA counts toward the LTI, I would shift effort back to Southeast Asia.",
+   "deltas": [
+    64
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "sea_rival",
+   "side": "outside",
+   "lever": "sea_expand_service",
+   "intensity": 0.7,
+   "rationale": "Vireon is priced at par and its SEA sales push is only 61% of plan, so a rival with no price edge should win on local service. Expanding beyond HCMC locks in customers before Vireon's €2.5M sales build lands.",
+   "evidence": [
+    "events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City",
+    "spearhead_market_comparison.csv:At par",
+    "spearhead_budget.csv:Sales team expansion",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "confidence": 0.7,
+   "would_change_if": "Vireon cuts its SEA price below ours or its SEA sales effort recovers toward full plan, making price defense more urgent than service build-out.",
+   "deltas": [
+    65
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "sea_team",
+   "side": "inside",
+   "lever": "push_sea_pipeline",
+   "intensity": 0.5,
+   "rationale": "SEA market grows 12.4%/yr and the spearhead budget is funded, but our effort is only 61% of plan while the rival is expanding in HCMC. Working the pipeline builds my own pipeline and region without relying on the NA-only accelerator.",
+   "evidence": [
+    "dosing_pump_market_annual.csv:Southeast Asia",
+    "decisions.csv:spearhead-southeast-asia",
+    "incentive_plan_2027.csv:Southeast Asia quotas",
+    "events_log.csv:Ho Chi Minh City"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "SEA quotas gain an accelerator or new-hire commission is brought forward, making attrition or hiring-stall risk less costly to bear.",
+   "deltas": [
+    66
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "sea_utilities",
+   "side": "outside",
+   "lever": "demand_local_references",
+   "intensity": 0.5,
+   "rationale": "Regional rival now offers HCMC service and Vireon's SEA effort lags at 61% of plan. Requiring local references and local service before awarding protects our reliable-service and cost needs while Vireon's application engineering ramps up.",
+   "evidence": [
+    "events_log.csv:service centre in Ho Chi Minh City",
+    "spearhead_budget.csv:Application engineering",
+    "dosing_pump_market_annual.csv:Southeast Asia"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon's SEA sales effort recovers toward plan and it commits local service staffing in HCMC, making accelerated tenders more attractive than gating suppliers.",
+   "deltas": [
+    67
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "service_customers",
+   "side": "outside",
+   "lever": "request_discount_or_lapse",
+   "intensity": 0.6,
+   "rationale": "Renewal rate fell to 80% and surcharge keeps prices 9-13% above par. Pressing for a discount while threatening lapse leverages Vireon's wavering renewals and Tallgrass's lead-time pressure to cut costs.",
+   "evidence": [
+    "us_service_renewals_quarterly.csv:2026-Q3",
+    "price_position_monthly.csv:surcharge demo-env",
+    "us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary",
+    "events_log.csv:offers 8-week lead times"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon publicly commits to discounted renewals or a local provider offers equivalent reliable service at lower cost.",
+   "deltas": [
+    68
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "tallgrass",
+   "side": "outside",
+   "lever": "lead_time_campaign",
+   "intensity": 0.7,
+   "rationale": "Vireon has no late US separator orders yet, but lost deals on lead time are 18% and a Brno fitter just left US orders. Targeting at-risk Vireon customers with 8-week lead times fills the new plant without a price war.",
+   "evidence": [
+    "events_log.csv:Tallgrass Pump Works opens a second US plant",
+    "us_pipeline_deals.csv:Tallgrass Pump Works",
+    "us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct",
+    "us_separator_orders_open.csv:planned_ship_date"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Vireon cuts its US surcharge or prices so that price, not lead time, becomes the main reason for lost deals, or if our own second-plant utilisation is already full.",
+   "deltas": [
+    69
+   ]
+  },
+  {
+   "round": 4,
+   "actor": "us_trade_policy",
+   "side": "outside",
+   "lever": "hold_tariff",
+   "intensity": 0.5,
+   "rationale": "Prediction market odds of tariff end rose from 27% to 40%, signalling leverage is weakening. Holding the 15% rate while signalling no near-term deal preserves bargaining position without escalating costs.",
+   "evidence": [
+    "tariff_schedule.csv:Carve-out ends",
+    "us_tariffs_end_probability_daily.csv:2026-11-23",
+    "us_duty_rate_eu_dosing_pumps_monthly.csv:2026-11"
+   ],
+   "confidence": 0.6,
+   "would_change_if": "Prediction-market odds of tariffs ending exceed 60%, or EU counterparts signal concrete concessions that make a deal more valuable than holding leverage.",
+   "deltas": [
+    70
+   ]
+  }
+ ],
+ "company": [
+  {
+   "round": 1,
+   "issue": "renewals",
+   "picked": "renewal_hold",
+   "desc": "Keep renewing at list price",
+   "alternatives": [
+    {
+     "id": "renewal_discount",
+     "projected_value_eur": 87606548
+    },
+    {
+     "id": "renewal_hold",
+     "projected_value_eur": 87610051
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "issue": "renewals",
+   "picked": "renewal_discount",
+   "desc": "Offer a 10% renewal discount to at-risk service accounts",
+   "alternatives": [
+    {
+     "id": "renewal_discount",
+     "projected_value_eur": 131257357
+    },
+    {
+     "id": "renewal_hold",
+     "projected_value_eur": 131249663
+    }
+   ]
+  }
+ ],
+ "surprises": [
+  [
+   1,
+   "fitter_leaves"
+  ],
+  [
+   2,
+   "customer_switch"
+  ],
+  [
+   4,
+   "fitter_leaves"
+  ]
+ ],
+ "rejections": [],
+ "flags": {
+  "competitor_targets_late_orders": true
+ },
+ "orders": [
+  {
+   "order_id": "US-SEP-2601",
+   "customer_id": "C0045",
+   "customer": "Juniper Reach Poultry Processing",
+   "segment": "Food processor",
+   "list_eur": 606000.0,
+   "hours_planned": 820.0,
+   "hours_left": 0.0,
+   "planned_ship": "2026-11-30",
+   "status": "in final assembly",
+   "price_protection_requested": true,
+   "has_service_contract": true,
+   "service_due": null,
+   "surcharge_pct": 0.0,
+   "price_protected": false,
+   "shipped_on": "2026-11-30",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2602",
+   "customer_id": "C0058",
+   "customer": "Jessamine Bend Municipal Water District",
+   "segment": "Water utility",
+   "list_eur": 506000.0,
+   "hours_planned": 870.0,
+   "hours_left": 0.0,
+   "planned_ship": "2026-12-11",
+   "status": "in assembly",
+   "price_protection_requested": false,
+   "has_service_contract": true,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2026-12-11",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2603",
+   "customer_id": "C0006",
+   "customer": "Brindlemoor Regional Water Utility",
+   "segment": "Water utility",
+   "list_eur": 619000.0,
+   "hours_planned": 620.0,
+   "hours_left": 0.0,
+   "planned_ship": "2026-12-18",
+   "status": "in assembly",
+   "price_protection_requested": true,
+   "has_service_contract": true,
+   "service_due": "2026-12-04",
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2026-12-18",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2604",
+   "customer_id": "C0059",
+   "customer": "Juniper Reach Wastewater Commission",
+   "segment": "Water utility",
+   "list_eur": 496000.0,
+   "hours_planned": 780.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-01-15",
+   "status": "in assembly",
+   "price_protection_requested": true,
+   "has_service_contract": true,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-01-15",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2605",
+   "customer_id": "C0017",
+   "customer": "Rushholt Produce Packers",
+   "segment": "Food processor",
+   "list_eur": 530000.0,
+   "hours_planned": 740.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-01-29",
+   "status": "scheduled",
+   "price_protection_requested": true,
+   "has_service_contract": true,
+   "service_due": "2026-12-20",
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-01-29",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2606",
+   "customer_id": "C0054",
+   "customer": "Hollinwick Produce Packers",
+   "segment": "Food processor",
+   "list_eur": 467000.0,
+   "hours_planned": 580.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-02-05",
+   "status": "scheduled",
+   "price_protection_requested": false,
+   "has_service_contract": true,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-02-05",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2607",
+   "customer_id": "C0014",
+   "customer": "Sedgewick Reach Produce Packers",
+   "segment": "Food processor",
+   "list_eur": 476000.0,
+   "hours_planned": 750.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-02-19",
+   "status": "scheduled",
+   "price_protection_requested": false,
+   "has_service_contract": true,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-02-19",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2608",
+   "customer_id": "C0099",
+   "customer": "Hazelwick Municipal Water District",
+   "segment": "Water utility",
+   "list_eur": 674000.0,
+   "hours_planned": 810.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-02-26",
+   "status": "scheduled",
+   "price_protection_requested": false,
+   "has_service_contract": false,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-02-26",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2609",
+   "customer_id": "C0102",
+   "customer": "Mistlewick Wastewater Commission",
+   "segment": "Water utility",
+   "list_eur": 481000.0,
+   "hours_planned": 830.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-03-12",
+   "status": "scheduled",
+   "price_protection_requested": false,
+   "has_service_contract": false,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-03-12",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2610",
+   "customer_id": "C0082",
+   "customer": "Kestrelmere Beverage Company",
+   "segment": "Food processor",
+   "list_eur": 618000.0,
+   "hours_planned": 740.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-03-19",
+   "status": "scheduled",
+   "price_protection_requested": false,
+   "has_service_contract": false,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-03-19",
+   "cancelled": false
+  },
+  {
+   "order_id": "US-SEP-2611",
+   "customer_id": "C0083",
+   "customer": "Hollinwick Poultry Processing",
+   "segment": "Food processor",
+   "list_eur": 727000.0,
+   "hours_planned": 580.0,
+   "hours_left": 0.0,
+   "planned_ship": "2027-03-26",
+   "status": "scheduled",
+   "price_protection_requested": false,
+   "has_service_contract": false,
+   "service_due": null,
+   "surcharge_pct": 12.0,
+   "price_protected": false,
+   "shipped_on": "2027-03-26",
+   "cancelled": false
+  }
+ ],
+ "timeline": [
+  "=== M1: SEA spearhead as proposed | seed 1 | outside+inside",
+  "STEP 1 CHOOSE MOVE",
+  "  MOVE: spearhead €6M -> SEA €6.0M / US €0.0M",
+  "  MOVE: tariff response = 12% surcharge on US separator invoices",
+  "\n--- ROUND 1: R1 Dec26-Mar27 ---",
+  "STEP 5 NEXT ROUND / surprises: fitter_leaves",
+  "STEP 2 ACTORS REACT",
+  "STEP 3 UPDATE WORLD",
+  "  [out] bramwell           -> incumbent_lockin (0.5) :: Vireon's US service renewals sit at 84%, below its 90% tripwire, with no renewal discount and no local-service competition yet. Locking wavering accounts into multi-year supply and service deals protects incumbent share while Vireon is weakened, without triggering a price war.  {us_service_renewals_quarterly.csv:2026-Q3, us_service_contract_renewals.csv:Switched to a local service provider}",
+  "  [ins] brno_plant         -> request_temp_fitters (0.8) :: Hours fell to 368 vs 400 commitment after two departures and a third leaving; 8,120 hours owed by March. Temps take about 4 weeks, so requesting now is needed to protect the 400-hour commitment and the Nov-Dec orders.  {brno_assembly_hours_weekly.csv:2026-11-16, us_separator_orders_open.csv:assembly_hours_planned}",
+  "  [ins] cfo_finance        -> block_discounts (0.5) :: US separator margin is 24.7% at 15% duty, down from 31%. Renewal rate 84% is below the 90% tripwire, but blanket discounts would erode margin further. Hold list-price policy while we assess the retention gap with local-service competition at 0.0.  {us_separator_orders_open.csv:margin_pct_at_15pct, us_service_renewals_quarterly.csv:2026-Q3}",
+  "  [out] harbor_ridge       -> pass_price_protection_requests (0.5) :: Four open separator customers ask for price protection; backing these keeps customers and my volume, and a 23% commission on list value means a surcharge-driven volume loss hurts me more than a modest price concession. Pushing Vireon to grant it protects my commission base.  {us_separator_orders_open.csv:price_protection_requested, events_log.csv:four of the eleven open separator customers ask for price protection}",
+  "  [out] keelson            -> offer_local_service (0.5) :: Vireon's US service renewal is 84%, below its 90% tripwire, with no renewal discount and zero local-service competition. Offering local service contracts targets that gap and grows our service attach while price cuts would erode margin we already protect under the tariff umbrella.  {us_service_renewals_quarterly.csv:2026-Q3, us_service_renewals_quarterly.csv:2026-Q3}",
+  "  [out] order_customers    -> demand_price_protection (0.8) :: Four of eleven customers already requested protection and none has been granted. Insisting now, with Brindlemoor and Rushholt renewals pending, protects margin while keeping equipment on schedule and avoiding a switch to 8-week Tallgrass.  {us_separator_orders_open.csv:price_protection_requested, us_service_contract_renewals.csv:Brindlemoor Regional Water Utility}",
+  "  [ins] regional_sales     -> chase_na_accelerator (0.8) :: My commission accelerator pays 1.5x only on North American bookings, and SEA has flat quotas with no accelerator. Harbor Ridge is down YoY, so I should push NA deals hard while the accelerator is the best payoff available to me.  {incentive_plan_2027.csv:New-market accelerator, incentive_plan_2027.csv:Southeast Asia quotas}",
+  "  [ins] sales_director     -> champion_sea_plan (0.6) :: SEA market grows 10.4%/yr with no rival response and hiring on plan, while Harbor Ridge US volume is down and bonus is tied to it. Champion SEA to protect the spearhead I proposed and my credibility, while lobbying the December review for US-independent incentives later.  {dosing_pump_market_annual.csv:Southeast Asia, harbor_ridge_monthly.csv:volume_growth_yoy_pct}",
+  "  [out] sea_rival          -> sea_expand_service (0.5) :: Vireon is pushing SEA sales hard with €6M and priced at par; I should defend home-region share by expanding service beyond the HCMC centre, where service reliability wins customers without triggering a price war.  {events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City, spearhead_market_comparison.csv:At par}",
+  "  [ins] sea_team           -> push_sea_pipeline (0.5) :: SEA market growing 10.4%/yr, rival opened Ho Chi Minh City service centre, and our team is at 100% of plan. Working the pipeline hard protects commission and our share of the spearhead budget before the flat-quota plan is revised.  {incentive_plan_2027.csv:Southeast Asia quotas, incentive_plan_2027.csv:No commission in the first six months}",
+  "  [out] sea_utilities      -> accelerate_tenders (0.5) :: Market growing 10.4%/yr and a regional rival now offers Ho Chi Minh City service. Pulling tenders forward secures reliable local supply and cost before the rival locks in buyers.  {dosing_pump_market_annual.csv:Southeast Asia, events_log.csv:service centre in Ho Chi Minh City}",
+  "  [out] service_customers  -> switch_local_provider (0.5) :: Vireon's 12% surcharge pushes separator and pump prices to 113.4 and 110.0 versus par, while Tallgrass offers 8-week lead times and local competition is listed. Moving some contracts to a local provider cuts costs and keeps service reliable.  {price_position_monthly.csv:surcharge demo-env, us_service_renewals_quarterly.csv:2026-Q3}",
+  "  [out] tallgrass          -> lead_time_campaign (0.8) :: Vireon has no late US orders but a 12% surcharge and 113.4 price index; lost deals skew to price and lead time. Targeting at-risk Vireon accounts with 8-week lead times fills our new plant without price cuts or raising list prices.  {us_separator_orders_open.csv:planned_ship_date, us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct}",
+  "  [out] us_trade_policy    -> hold_tariff (0.5) :: Prediction market gives only 27% odds tariffs end within 12 months, so holding the 15% rate preserves leverage while talks remain uncertain. Moderate intensity avoids escalation costs.  {tariff_schedule.csv:Carve-out ends, us_tariffs_end_probability_daily.csv:2026-11-23}",
+  "  = revenue 134.9 €M (US 20.8, SEA 8.6); US equipment margin 22.4%; renewals 85%; rebate €88k; budget diverted €0.09M",
+  "STEP 4 COMPANY RESPONDS",
+  "  renewals: picked renewal_hold (Keep renewing at list price)  [alternatives €M: renewal_discount=87.61, renewal_hold=87.61]",
+  "\n--- ROUND 2: R2 Q2-2027 ---",
+  "STEP 5 NEXT ROUND / surprises: customer_switch",
+  "STEP 2 ACTORS REACT",
+  "STEP 3 UPDATE WORLD",
+  "  [out] bramwell           -> incumbent_lockin (0.5) :: Vireon's surcharge leaves its separators and pumps priced above par and service renewals are slipping, so locking wavering accounts into multi-year supply and service deals protects our incumbent base without eroding margin under the tariff umbrella.  {price_position_monthly.csv:surcharge demo-env, us_service_renewals_quarterly.csv:2026-Q3}",
+  "  [ins] brno_plant         -> request_temp_fitters (0.8) :: Two fitters left; 9 fitters at 416 h/wk versus 8,120 hours needed by March 2027 and only ~400 h/wk committed. Temps take 4 weeks to productive, so hiring now protects the remaining open US orders and the team's workload without pushing overtime further.  {brno_assembly_hours_weekly.csv:2026-11-23, us_separator_orders_open.csv:assembly_hours_planned}",
+  "  [ins] cfo_finance        -> ring_fence_budget (0.5) :: US margin falls to 24.7% at 15% duty and the Harbor Ridge rebate is drawn from the international growth budget, distorting the spend picture. Separating the rebate keeps the budget honest and makes true US economics visible.  {us_separator_orders_open.csv:margin_pct_at_15pct, incentive_plan_2027.csv:paid from the international growth budget}",
+  "  [out] harbor_ridge       -> pass_price_protection_requests (0.8) :: Four customers requested protection and none granted; I earn 23% of any surcharge, so back their requests to keep the US backlog on schedule and my commission intact, avoiding a switch to Tallgrass.  {us_separator_orders_open.csv:price_protection_requested, company_profile.csv:Harbor Ridge commercial model}",
+  "  [out] keelson            -> offer_local_service (0.5) :: Vireon's renewals are 85% against a 90% tripwire, with no renewal discount and local competition at 0.7. Offering local service contracts targets its weakest point without a price cut that would erode margin.  {us_service_renewals_quarterly.csv:2026-Q3, price_position_monthly.csv:surcharge demo-env}",
+  "  [out] order_customers    -> demand_price_protection (0.5) :: Four open separator orders are surcharged at 12% with no protection granted. Demanding protection secures on-time delivery and avoids the tariff cost, without cancelling orders that deliver equipment on schedule.  {us_separator_orders_open.csv:price_protection_requested, price_position_monthly.csv:surcharge demo-env}",
+  "  [ins] regional_sales     -> chase_na_accelerator (0.8) :: The 1.5x accelerator applies only to North American bookings, and the 60% US Harbor Ridge bonus and LTI both reward Americas revenue. SEA quotas are flat with no accelerator and new hires get no commission for six months, so prioritising NA maximises my commission and  {incentive_plan_2027.csv:New-market accelerator, incentive_plan_2027.csv:Southeast Asia quotas}",
+  "  [ins] sales_director     -> focus_effort_us (0.5) :: US bookings drive 60% of my 2027 bonus and an office bonus is on offer; Harbor Ridge is declining, so I must concentrate effort there while SEA plan remains funded and my spearhead proposal is already in motion.  {incentive_plan_2027.csv:Sales leadership bonus, incentive_plan_2027.csv:US entry bonus}",
+  "  [out] sea_rival          -> sea_expand_service (0.6) :: Vireon is at par on price with a €6.0M SEA push and sales teams in Singapore, Jakarta and HCMC. Defending home-region share means building our service footprint beyond the HCMC centre while the market grows 11.4%/yr.  {events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City, spearhead_market_comparison.csv:At par}",
+  "  [ins] sea_team           -> push_sea_pipeline (0.8) :: SEA market grows 11.4%/yr, hiring on plan and sales effort at 99%. Our team's commission is flat with no accelerator, so the only way to earn and build the region is to work the SEA pipeline hard before the rival's HCMC service locks buyers in.  {dosing_pump_market_annual.csv:Southeast Asia, incentive_plan_2027.csv:Southeast Asia quotas}",
+  "  [out] sea_utilities      -> accelerate_tenders (0.5) :: SEA dosing-pump market growing 11.4%/yr with a regional rival showing low response; as a buyer I should pull forward tenders to lock in pricing and capacity while Vireon's €6M push is strong, and before the rival's HCMC service centre matures.  {dosing_pump_market_annual.csv:Southeast Asia, events_log.csv:service centre in Ho Chi Minh City}",
+  "  [out] service_customers  -> request_discount_or_lapse (0.5) :: Vireon's list-price, no-discount policy and 12% surcharge keep pushing customers toward lapse and local providers. Asking for a discount with a credible lapse threat is my best lever to cut costs while keeping reliable service.  {us_service_renewals_quarterly.csv:2026-Q3, us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary}",
+  "  [out] tallgrass          -> lead_time_campaign (0.7) :: Vireon has no late US separator orders visible, yet US lost deals show lead time ~18% and price 43%. A targeted campaign on at-risk Vireon accounts, using our 8-week lead time, captures share while the tariff gap persists. Price cuts would erode our margin under  {us_separator_orders_open.csv:planned_ship_date, us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct}",
+  "  [out] us_trade_policy    -> signal_negotiations (0.5) :: Prediction market shows only 24% odds tariffs end within 12 months, and EU equipment duties sit at 15%. Last round's US service customer defections suggest tariff pain is spreading to US buyers; signalling talks offers leverage without conceding the rate.  {us_tariffs_end_probability_daily.csv:2026-11-23, tariff_schedule.csv:Carve-out ends}",
+  "  = revenue 133.8 €M (US 18.3, SEA 9.2); US equipment margin 22.2%; renewals 75%; rebate €0k; budget diverted €0.09M",
+  "STEP 4 COMPANY RESPONDS",
+  "  renewals: picked renewal_discount (Offer a 10% renewal discount to at-risk service accounts)  [alternatives €M: renewal_discount=131.26, renewal_hold=131.25]",
+  "\n--- ROUND 3: R3 Q3-2027 ---",
+  "STEP 5 NEXT ROUND / surprises: none",
+  "STEP 2 ACTORS REACT",
+  "STEP 3 UPDATE WORLD",
+  "  [out] bramwell           -> incumbent_lockin (0.6) :: Vireon's 12% surcharge and wavering US service accounts make multi-year supply and service bundles the best way to convert accounts while protecting our lead-time and relationship edge, without a price war.  {us_pipeline_deals.csv:Bramwell Fluid Controls, us_service_contract_renewals.csv:Switched to a local service provider}",
+  "  [ins] brno_plant         -> request_temp_fitters (0.8) :: Two fitters left; 9 fitters on US orders deliver 416 h/wk against a 400 h commitment with 16 h/wk overtime, but 8,120 hours are still needed by March 2027. Temps take about 4 weeks to become productive, so hiring now protects on-time delivery and the  {brno_assembly_hours_weekly.csv:2026-11-23, us_separator_orders_open.csv:assembly_hours_planned}",
+  "  [ins] cfo_finance        -> ring_fence_budget (0.7) :: Harbor Ridge rebate (€0.09M) is draining the international growth budget while US margin falls to 24.7% at 15% duty. Ring-fencing it protects the budget's honesty and stops rebate costs from hiding margin erosion.  {incentive_plan_2027.csv:paid from the international growth budget, us_separator_orders_open.csv:margin_pct_at_15pct}",
+  "  [out] harbor_ridge       -> pass_price_protection_requests (0.5) :: Four open separator customers ask for price protection; backing them protects the orders I earn 23% commission on and keeps my US channel relevant before rivals or Vireon's own office take share.  {us_separator_orders_open.csv:price_protection_requested, company_profile.csv:Harbor Ridge commercial model}",
+  "  [out] keelson            -> raise_prices_us (0.5) :: Vireon's US pumps sit at price index 110 with a 12% surcharge and 15% duty; with its price-led losses, Keelson can raise modestly under the tariff umbrella, capturing margin while Vireon stays expensive, without a price war.  {price_position_monthly.csv:surcharge demo-env, us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct}",
+  "  [out] order_customers    -> demand_price_protection (0.7) :: Four of eleven accounts already asked for protection and none was granted; surcharge is 12% on all open separator orders. Pressing protection while orders still ship on schedule keeps equipment on time and avoids the tariff cost, with Tallgrass 8-week lead time as credible alternative.  {us_separator_orders_open.csv:price_protection_requested, us_separator_orders_open.csv:planned_ship_date}",
+  "  [ins] regional_sales     -> chase_na_accelerator (0.8) :: My commission gets 1.5x only on North American bookings, and SEA flat quotas carry no accelerator. Concentrating on NA deals maximises my payout and quota attainment this quarter.  {incentive_plan_2027.csv:New-market accelerator, incentive_plan_2027.csv:Southeast Asia quotas}",
+  "  [ins] sales_director     -> focus_effort_us (0.7) :: My bonus is 60% on US Harbor Ridge bookings and a US office bonus pays out, yet Harbor Ridge volume is down YoY and last-quarter revenue is only €16.3M. I'll concentrate effort where my commission actually sits while the SEA spearhead is funded regardless.  {incentive_plan_2027.csv:Sales leadership bonus, incentive_plan_2027.csv:US entry bonus}",
+  "  [out] sea_rival          -> sea_expand_service (0.7) :: Vireon is at par on price and funding SEA sales expansion; my HCMC centre is new. Expanding service footprint builds lock-in and defends home-region share without a price war that erodes margin.  {events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City, spearhead_market_comparison.csv:At par}",
+  "  [ins] sea_team           -> push_sea_pipeline (0.8) :: SEA market grows 12.4%/yr and the €6.0M spearhead is funded, but SEA effort is at 82% of plan and rivals are moving. Working the pipeline hard protects my region's growth and my commission base despite flat quotas.  {spearhead_budget.csv:Total, dosing_pump_market_annual.csv:Southeast Asia}",
+  "  [out] sea_utilities      -> demand_local_references (0.5) :: A regional rival now offers local service from HCMC and Vireon's SEA push is still underway. Requiring local references and local service before awarding keeps our leverage and protects reliable service, while the market grows 12.4%/yr.  {events_log.csv:service centre in Ho Chi Minh City, dosing_pump_market_annual.csv:Southeast Asia}",
+  "  [out] service_customers  -> request_discount_or_lapse (0.8) :: Vireon now offers 10% renewal discounts after its tripwire fired, so my lapse-or-discount threat has real leverage. Local competition is 0.9 and I can switch. Pressing for the discount at high intensity cuts costs while keeping service options open.  {us_service_renewals_quarterly.csv:2026-Q3, decisions.csv:renew-service-contracts}",
+  "  [out] tallgrass          -> lead_time_campaign (0.5) :: Vireon has no late US separator orders yet, but lead time already wins ~18% of lost deals. Targeting at-risk Vireon accounts with 8-week delivery uses our second plant capacity without cutting price under the tariff umbrella.  {us_separator_orders_open.csv:planned_ship_date, us_lost_deals_price_share_monthly.csv:trailing_12m_price_share_pct}",
+  "  [out] us_trade_policy    -> signal_negotiations (0.5) :: Prediction market at 32% for tariffs ending and rising US customer defections suggest moderate signalling of a deal path reduces pressure on US buyers while keeping leverage intact.  {us_tariffs_end_probability_daily.csv:2026-11-23, tariff_schedule.csv:Carve-out ends}",
+  "  = revenue 135.0 €M (US 18.3, SEA 9.6); US equipment margin 22.2%; renewals 80%; rebate €23k; budget diverted €0.09M",
+  "STEP 4 COMPANY RESPONDS",
+  "\n--- ROUND 4: R4 Q4-2027 ---",
+  "STEP 5 NEXT ROUND / surprises: fitter_leaves",
+  "STEP 2 ACTORS REACT",
+  "STEP 3 UPDATE WORLD",
+  "  [out] bramwell           -> incumbent_lockin (0.6) :: Vireon's US surcharge and tripwire-driven service discounts leave its accounts wavering. Locking them into multi-year supply and service deals protects our incumbent base without starting a price war that erodes margin.  {us_pipeline_deals.csv:Bramwell Fluid Controls, us_service_contract_renewals.csv:Switched to a local service provider}",
+  "  [ins] brno_plant         -> request_temp_fitters (0.8) :: Fitter attrition cut hours to ~416/wk against 8,120 hours needed by 26 March 2027. Temps take ~4 weeks to productive, so requesting now protects the remaining US deliveries and the team's 400-hour commitment.  {brno_assembly_hours_weekly.csv:2026-11-23, us_separator_orders_open.csv:assembly_hours_planned}",
+  "  [ins] cfo_finance        -> ring_fence_budget (0.7) :: Rebate is draining the international growth budget (€0.09M diverted) while US margin falls toward 18% at 15% duty. Ring-fencing keeps the budget honest and stops silent leakage from growth spend.  {incentive_plan_2027.csv:Distributor rebate, incentive_plan_2027.csv:paid from the international growth budget}",
+  "  [out] harbor_ridge       -> pass_price_protection_requests (0.7) :: Four open separator customers requested price protection and none granted; backing them keeps my US channel alive, and my 23% commission on list value means I need these orders to ship and stay with me.  {events_log.csv:four of the eleven open separator customers ask for price protection, us_separator_orders_open.csv:price_protection_requested}",
+  "  [out] keelson            -> keelson_price_cut (0.5) :: Vireon pumps sit 9% above local competitors under a 12% surcharge and win only on price share lost to us; a moderate cut targets pump deals we already lose to Vireon's pricing while we keep margin under the 15% duty umbrella.  {price_position_monthly.csv:surcharge demo-env, us_pipeline_deals.csv:Keelson Metering}",
+  "  [out] order_customers    -> demand_price_protection (0.8) :: Four customers already requested protection and none has been granted; with 12% surcharges on all open separator orders and Tallgrass offering 8-week lead times, insisting on protection secures our delivery and avoids paying the tariff.  {us_separator_orders_open.csv:price_protection_requested, events_log.csv:offers 8-week lead times}",
+  "  [ins] regional_sales     -> chase_na_accelerator (0.8) :: My commission gets 1.5x only on North American bookings, while SEA is flat with no accelerator and new hires earn nothing for six months. Prioritising NA deals maximises my payout and quota attainment.  {incentive_plan_2027.csv:New-market accelerator, incentive_plan_2027.csv:Southeast Asia quotas}",
+  "  [ins] sales_director     -> focus_effort_us (0.5) :: My 2027 bonus is 60% tied to US bookings via Harbor Ridge, which is declining, and the US office bonus is my payout lever; shifting effort to US accounts defends my bonus while the SEA plan stays funded and proceeds without my personal push.  {incentive_plan_2027.csv:Sales leadership bonus, harbor_ridge_monthly.csv:volume_growth_yoy_pct}",
+  "  [out] sea_rival          -> sea_expand_service (0.7) :: Vireon is priced at par and its SEA sales push is only 61% of plan, so a rival with no price edge should win on local service. Expanding beyond HCMC locks in customers before Vireon's €2.5M sales build lands.  {events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City, spearhead_market_comparison.csv:At par}",
+  "  [ins] sea_team           -> push_sea_pipeline (0.5) :: SEA market grows 12.4%/yr and the spearhead budget is funded, but our effort is only 61% of plan while the rival is expanding in HCMC. Working the pipeline builds my own pipeline and region without relying on the NA-only accelerator.  {dosing_pump_market_annual.csv:Southeast Asia, decisions.csv:spearhead-southeast-asia}",
+  "  [out] sea_utilities      -> demand_local_references (0.5) :: Regional rival now offers HCMC service and Vireon's SEA effort lags at 61% of plan. Requiring local references and local service before awarding protects our reliable-service and cost needs while Vireon's application engineering ramps up.  {events_log.csv:service centre in Ho Chi Minh City, spearhead_budget.csv:Application engineering}",
+  "  [out] service_customers  -> request_discount_or_lapse (0.6) :: Renewal rate fell to 80% and surcharge keeps prices 9-13% above par. Pressing for a discount while threatening lapse leverages Vireon's wavering renewals and Tallgrass's lead-time pressure to cut costs.  {us_service_renewals_quarterly.csv:2026-Q3, price_position_monthly.csv:surcharge demo-env}",
+  "  [out] tallgrass          -> lead_time_campaign (0.7) :: Vireon has no late US separator orders yet, but lost deals on lead time are 18% and a Brno fitter just left US orders. Targeting at-risk Vireon customers with 8-week lead times fills the new plant without a price war.  {events_log.csv:Tallgrass Pump Works opens a second US plant, us_pipeline_deals.csv:Tallgrass Pump Works}",
+  "  [out] us_trade_policy    -> hold_tariff (0.5) :: Prediction market odds of tariff end rose from 27% to 40%, signalling leverage is weakening. Holding the 15% rate while signalling no near-term deal preserves bargaining position without escalating costs.  {tariff_schedule.csv:Carve-out ends, us_tariffs_end_probability_daily.csv:2026-11-23}",
+  "  = revenue 135.5 €M (US 17.8, SEA 9.8); US equipment margin 22.2%; renewals 75%; rebate €0k; budget diverted €0.09M",
+  "STEP 4 COMPANY RESPONDS",
+  "\nSTEP 6 (per run) KPIs: revenue_2027_eur_m=539.27, revenue_growth_pct=2.39, us_equipment_margin_pct=22.28, orders_slipped=0.00, orders_cancelled=0.00, renewal_rate_pct=78.75, budget_left_eur_m=5.91, sea_uplift_eur_m=2.77, sea_uplift_vs_plan_pct=47.69, us_revenue_eur_m=75.21, sea_revenue_eur_m=37.30, one_off_cost_eur_m=0.00"
+ ]
+}

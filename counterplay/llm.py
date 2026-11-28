@@ -120,8 +120,9 @@ def _cache_put(k: str, value: dict) -> None:
 
 
 # ---------------------------------------------------------------- providers
-async def _call_openrouter(client: httpx.AsyncClient, model, messages, max_tokens, temperature, seed, json_mode):
+async def _call_openrouter(client: httpx.AsyncClient, model, messages, max_tokens, temperature, seed, json_mode, reasoning=False):
     body: dict[str, Any] = {
+        "reasoning": {"enabled": bool(reasoning)},
         "model": model,
         "messages": messages,
         "max_tokens": max_tokens,
@@ -150,7 +151,7 @@ async def _call_openrouter(client: httpx.AsyncClient, model, messages, max_token
     return text, usage, float(cost)
 
 
-async def _call_anthropic(client: httpx.AsyncClient, model, messages, max_tokens, temperature, seed, json_mode):
+async def _call_anthropic(client: httpx.AsyncClient, model, messages, max_tokens, temperature, seed, json_mode, reasoning=False):
     system = "\n".join(m["content"] for m in messages if m["role"] == "system")
     msgs = [m for m in messages if m["role"] != "system"]
     r = await client.post(
@@ -170,7 +171,7 @@ async def _call_anthropic(client: httpx.AsyncClient, model, messages, max_tokens
 
 
 # ---------------------------------------------------------------- public API
-_sem = asyncio.Semaphore(int(os.getenv("LLM_CONCURRENCY", "8")))
+_sem = asyncio.Semaphore(int(os.getenv("LLM_CONCURRENCY", "16")))
 
 
 async def acomplete(
@@ -181,10 +182,11 @@ async def acomplete(
     max_tokens: int = 600,
     temperature: float = 0.7,
     json_mode: bool = False,
+    reasoning: bool = False,
     client: httpx.AsyncClient | None = None,
 ) -> str:
     model = model or MODEL_ACTOR
-    k = _key(model, messages, seed, {"t": temperature, "j": json_mode, "mt": max_tokens})
+    k = _key(model, messages, seed, {"t": temperature, "j": json_mode, "mt": max_tokens, "r": reasoning})
     hit = _cache_get(k)
     if hit is not None:
         _cache_hit()
@@ -202,7 +204,7 @@ async def acomplete(
         for attempt in range(5):
             try:
                 async with _sem:
-                    text, usage, cost = await call(client, model, messages, max_tokens, temperature, seed, json_mode)
+                    text, usage, cost = await call(client, model, messages, max_tokens, temperature, seed, json_mode, reasoning)
                 break
             except (httpx.HTTPError, RuntimeError, KeyError) as e:
                 status = getattr(getattr(e, "response", None), "status_code", None)

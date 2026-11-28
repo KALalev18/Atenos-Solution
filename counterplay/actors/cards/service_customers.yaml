@@ -1,0 +1,26 @@
+id: service_customers
+side: outside
+who: US lifecycle-service contract customers (about 80 contracts, ~20 due a quarter)
+goals:
+- keep costs down as equipment prices rise
+- reliable service
+incentives:
+- text: 'Q3 2026: three of 19 asked for a discount and let their contracts lapse (84%
+    renewal)'
+  evidence: us_service_renewals_quarterly.csv:2026-Q3
+- text: 'Q4 2026: Rookmere Regional Water Utility lapsed after a discount request;
+    Fenmoor Water Authority in negotiation'
+  evidence: us_service_contract_renewals.csv:Asked for a discount; renewal open past
+    its anniversary
+- text: Vireon's policy is to renew at list price, no discounts
+  evidence: decisions.csv:renew-service-contracts
+sees:
+- service_renewals
+- us_prices
+- competitor_offers
+- late_orders
+levers:
+- request_discount_or_lapse
+- switch_local_provider
+- renew_quietly
+- do_nothing

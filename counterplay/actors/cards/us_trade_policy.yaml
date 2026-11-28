@@ -1,0 +1,21 @@
+id: us_trade_policy
+side: outside
+who: US trade policy (the tariff on EU goods)
+goals:
+- use tariffs as leverage in US-EU talks
+incentives:
+- text: Tariff on EU process equipment rose 5% -> 15% on 1 November 2026
+  evidence: tariff_schedule.csv:Carve-out ends
+- text: 'Prediction market: 27% that US tariffs on EU goods end within 12 months (23
+    Nov 2026)'
+  evidence: us_tariffs_end_probability_daily.csv:2026-11-23
+- text: 'History: tariff rounds in May 2025, Sep 2025, Aug 2026, Nov 2026'
+  evidence: events_log.csv:US-EU framework announced
+sees:
+- us_tariff
+- tariff_market
+levers:
+- hold_tariff
+- signal_negotiations
+- escalate_tariff
+- do_nothing

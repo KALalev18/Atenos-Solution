@@ -1,0 +1,29 @@
+id: order_customers
+side: outside
+who: 'The 11 US customers with open separator orders (4 asked for price protection:
+  Juniper Reach Poultry Processing, Brindlemoor Regional Water Utility, Juniper Reach
+  Wastewater Commission, Rushholt Produce Packers)'
+goals:
+- get equipment on time
+- avoid paying the tariff
+incentives:
+- text: Four of eleven asked for price protection when the tariff rose to 15%
+  evidence: us_separator_orders_open.csv:price_protection_requested
+- text: Brindlemoor and Rushholt also have Vireon service contracts up for renewal
+    in December 2026
+  evidence: us_service_contract_renewals.csv:Brindlemoor Regional Water Utility
+- text: Tallgrass offers 8-week lead times
+  evidence: events_log.csv:offers 8-week lead times
+- text: Lead time is a top reason US deals are lost
+  evidence: us_pipeline_deals.csv:Lead time
+sees:
+- open_orders
+- us_prices
+- late_orders
+- price_protection
+- competitor_offers
+levers:
+- demand_price_protection
+- cancel_order
+- switch_next_order
+- do_nothing

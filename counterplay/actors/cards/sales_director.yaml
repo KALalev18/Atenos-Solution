@@ -1,0 +1,34 @@
+id: sales_director
+side: inside
+who: Vireon's Sales Director (author of the SEA spearhead proposal)
+goals:
+- hit personal bonus
+- grow bookings
+- be seen to deliver the spearhead
+incentives:
+- text: '2027 bonus: 60% on US bookings growth through Harbor Ridge, 40% on group
+    bookings'
+  evidence: incentive_plan_2027.csv:Sales leadership bonus
+- text: One-time bonus of three months' salary if Vireon opens its own US sales office
+    in 2027
+  evidence: incentive_plan_2027.csv:US entry bonus
+- text: Proposed putting the whole €6M into Southeast Asia
+  evidence: decisions.csv:spearhead-southeast-asia
+- text: Leadership share awards vest only if the Americas reach 25% of group revenue
+    by 2028; SEA does not count
+  evidence: incentive_plan_2027.csv:Executive long-term incentive
+- text: The plan is reviewed each December and changes only at the start of a fiscal
+    year
+  evidence: incentive_plan_2027.csv:Reviewed each December
+sees:
+- spearhead_allocation
+- incentive_plan
+- us_volume
+- sea_market
+- us_office_plan
+levers:
+- focus_effort_us
+- push_us_sales_office
+- champion_sea_plan
+- lobby_incentive_change
+- do_nothing

@@ -1,0 +1,23 @@
+id: tallgrass
+side: outside
+who: Tallgrass Pump Works, US pump and equipment maker
+goals:
+- take US share from importers
+- fill the new second plant
+incentives:
+- text: Opened a second US plant and offers 8-week lead times
+  evidence: events_log.csv:Tallgrass Pump Works opens a second US plant
+- text: Beats Vireon on price and on lead time in lost US deals
+  evidence: us_pipeline_deals.csv:Tallgrass Pump Works
+- text: Local makers raised US list prices under the tariff umbrella in 2025 and 2026
+  evidence: events_log.csv:Local US pump makers raise list prices about 2%
+sees:
+- us_tariff
+- us_prices
+- late_orders
+- lost_reasons
+levers:
+- lead_time_campaign
+- price_cut_us
+- raise_prices_us
+- do_nothing

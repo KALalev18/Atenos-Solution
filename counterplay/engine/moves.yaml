@@ -1,0 +1,24 @@
+# Strategic moves (step 1). M4 is generated from M1's weaknesses by engine/compare.py
+# and written to outputs/moves_generated.yaml.
+M1:
+  name: "SEA spearhead as proposed"
+  desc: "Put the €6M 2027 spearhead budget into Southeast Asia (spearhead_budget.csv); US unchanged."
+  alloc: {sea: 6.0, us: 0.0}
+  tariff_response: surcharge      # sub-move: hold | surcharge | us_assembly
+  surcharge_pct: 12
+  policy: as_planned              # company reads its official instruments at their cadence
+M2:
+  name: "US spearhead"
+  desc: "Put the €6M into the US: own sales office, price response (absorb tariff on open orders), bring US final assembly forward."
+  alloc: {sea: 0.0, us: 6.0}
+  tariff_response: us_assembly
+  surcharge_pct: 0
+  grant_price_protection: true
+  policy: as_planned
+M3:
+  name: "Split €3M / €3M"
+  desc: "Half to Southeast Asia, half to the US."
+  alloc: {sea: 3.0, us: 3.0}
+  tariff_response: surcharge
+  surcharge_pct: 12
+  policy: as_planned

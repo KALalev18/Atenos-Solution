@@ -1,0 +1,25 @@
+id: sea_team
+side: inside
+who: Singapore team and the planned new hires in Singapore, Jakarta and Ho Chi Minh
+  City
+goals:
+- earn commission
+- build the region
+incentives:
+- text: New hires in Southeast Asia earn no commission in their first six months
+  evidence: incentive_plan_2027.csv:No commission in the first six months
+- text: Flat quotas, standard commission, no new-market accelerator
+  evidence: incentive_plan_2027.csv:Southeast Asia quotas
+- text: Team grew 21 -> 27 in 2026
+  evidence: headcount_monthly.csv:Singapore
+- text: Regional rival opened a service centre in Ho Chi Minh City
+  evidence: events_log.csv:Ho Chi Minh City
+sees:
+- incentive_plan
+- spearhead_allocation
+- sea_market
+levers:
+- hiring_stalls
+- attrition_risk
+- push_sea_pipeline
+- do_nothing

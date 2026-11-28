@@ -1,0 +1,22 @@
+id: sea_rival
+side: outside
+who: The regional pump maker in Southeast Asia
+goals:
+- defend home-region share
+- build service footprint
+incentives:
+- text: Opened a service centre in Ho Chi Minh City in February 2026
+  evidence: events_log.csv:regional pump maker opens a service centre in Ho Chi Minh
+    City
+- text: Vireon is priced at par in SEA and pays 0-5% tariffs there
+  evidence: spearhead_market_comparison.csv:At par
+- text: Vireon plans €2.5M for sales teams in Singapore, Jakarta and Ho Chi Minh City
+  evidence: spearhead_budget.csv:Sales team expansion
+sees:
+- spearhead_allocation
+- sea_market
+levers:
+- sea_price_cut
+- sea_expand_service
+- poach_sea_staff
+- do_nothing

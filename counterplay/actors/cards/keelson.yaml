@@ -1,0 +1,23 @@
+id: keelson
+side: outside
+who: Keelson Metering, US dosing-pump maker
+goals:
+- win dosing-pump deals
+- grow service attach
+incentives:
+- text: Wins the most US deals from Vireon on price
+  evidence: us_pipeline_deals.csv:Keelson Metering
+- text: Raised US prices about 1.5% in 2025 while Vireon paid 15% duty
+  evidence: events_log.csv:Tallgrass Pump Works, Keelson Metering
+- text: Vireon's US dosing pumps carry a 12% surcharge; price index 110 vs local competitors
+  evidence: price_position_monthly.csv:surcharge demo-env
+sees:
+- us_tariff
+- us_prices
+- lost_reasons
+- service_renewals
+levers:
+- keelson_price_cut
+- raise_prices_us
+- offer_local_service
+- do_nothing

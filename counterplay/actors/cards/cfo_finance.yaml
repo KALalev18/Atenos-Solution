@@ -1,0 +1,27 @@
+id: cfo_finance
+side: inside
+who: CFO Mikko Saar and finance
+goals:
+- protect margin
+- keep the budget honest
+incentives:
+- text: Owns the assumption that the US tariff stays below 10%; it is not holding
+  evidence: assumptions.csv:us-tariff
+- text: US separator margin falls from 31% to 18% at 15% duty if list prices hold
+  evidence: us_separator_orders_open.csv:margin_pct_at_15pct
+- text: The Harbor Ridge rebate is paid from the international growth budget
+  evidence: incentive_plan_2027.csv:paid from the international growth budget
+- text: 'Renewal policy: no discounts'
+  evidence: decisions.csv:Renew US lifecycle service contracts at list price
+sees:
+- us_tariff
+- us_margin
+- spearhead_allocation
+- service_renewals
+- budget
+levers:
+- block_discounts
+- freeze_growth_spend
+- ring_fence_budget
+- release_budget
+- do_nothing

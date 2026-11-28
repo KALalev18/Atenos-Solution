@@ -1,0 +1,21 @@
+id: sea_utilities
+side: outside
+who: Southeast Asian water utilities and food processors (buyers)
+goals:
+- reliable local service
+- cost
+incentives:
+- text: Dosing-pump market growing 8-11% a year
+  evidence: dosing_pump_market_annual.csv:Southeast Asia
+- text: A regional maker now offers local service from Ho Chi Minh City
+  evidence: events_log.csv:service centre in Ho Chi Minh City
+- text: Vireon plans €0.8M of application engineering for local water utilities
+  evidence: spearhead_budget.csv:Application engineering
+sees:
+- sea_market
+- spearhead_allocation
+levers:
+- accelerate_tenders
+- demand_local_references
+- delay_capex
+- do_nothing

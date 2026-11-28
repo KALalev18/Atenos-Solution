@@ -1,0 +1,20 @@
+id: bramwell
+side: outside
+who: Bramwell Fluid Controls, US incumbent supplier
+goals:
+- defend incumbent accounts
+- convert wavering Vireon accounts
+incentives:
+- text: Often wins on incumbent relationship and lead time
+  evidence: us_pipeline_deals.csv:Bramwell Fluid Controls
+- text: Some Vireon service customers already switched to local service providers
+  evidence: us_service_contract_renewals.csv:Switched to a local service provider
+sees:
+- us_prices
+- service_renewals
+- late_orders
+levers:
+- incumbent_lockin
+- price_cut_us
+- raise_prices_us
+- do_nothing

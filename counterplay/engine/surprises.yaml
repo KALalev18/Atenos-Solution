@@ -1,0 +1,26 @@
+# Surprise deck (step 5). Probabilities are per round (R1 covers 4.25 months, others 3).
+# `prob` may reference state (tariff) or params; engine/surprises.py computes them.
+tariff_deal:
+  desc: "US-EU tariff deal: duties on EU equipment fall back to pre-2025 levels"
+  prob: "1-(1-tariff_end_prob/100)^(months/12)"
+  evidence: ["us_tariffs_end_probability_daily.csv:2026-11-23", "README.md: demo scripts a tariff deal in January 2027"]
+fitter_leaves:
+  desc: "Another Brno fitter on US orders leaves"
+  prob: "1-(1-0.0114)^(fitters_us*months)"
+  evidence: ["headcount_monthly.csv:Brno"]
+competitor_move:
+  desc: "A US competitor cuts prices or pushes lead time"
+  prob: 0.15
+  evidence: ["events_log.csv:Tallgrass Pump Works opens a second US plant"]
+fx_shock:
+  desc: "EUR/USD moves more than 1.5 sigma in a quarter"
+  prob: "two-sided 1.5 sigma of quarterly ECB moves (~13%)"
+  evidence: ["fx_usd_eur_ecb.csv:OBS_VALUE"]
+customer_switch:
+  desc: "A large US service customer switches to a local provider and others follow"
+  prob: "1-(1-2/168)^20"
+  evidence: ["us_service_contract_renewals.csv:Switched to a local service provider"]
+sea_demand_low:
+  desc: "SEA dosing-pump demand grows below the proposal's 8% floor in 2027"
+  prob: 0.10   # drawn once, in R1 (assumption)
+  evidence: ["assumptions.csv:sea-demand"]
