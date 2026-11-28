@@ -67,6 +67,8 @@ def instant(x: Variation) -> str:
     base = load_moves()[x.base_move]
     s0 = float(base.get("surcharge_pct", 0)) if base.get("tariff_response") == "surcharge" else 0.0
     s1 = x.surcharge_pct if x.surcharge_pct is not None else s0
+    if x.tariff_response in ("hold", "us_assembly") and x.surcharge_pct is None:
+        s1 = 0.0
     duty = 2.0 if x.force_tariff_deal else 15.0
     m0, m1 = margin_pct(1, c, 15, s0) * 100, margin_pct(1, c, duty, s1) * 100
     el = v("price_elasticity_per_pt")
@@ -97,7 +99,7 @@ def _run_bg(x: Variation, runs: int) -> None:
             b, n = base["kpis"][key]["median"], var["kpis"][key]["median"]
             rows.append(f"{name:24s} {b:8.2f} -> {n:8.2f}  ({n-b:+.2f})")
         top = var["cascades"][0]["chain"] if var["cascades"] else []
-        txt = (f"What if: {x.summary or x.model_dump_json()}\nvs {x.base_move} baseline (medians, {runs} runs):\n"
+        txt = (f"What if: {x.summary or json.dumps(to_overrides(x))}\nvs {x.base_move} baseline (medians, {runs} runs):\n"
                + "\n".join(rows) + (f"\nTop cascade: {' -> '.join(top)}" if top else ""))
         _job_file().write_text(json.dumps({"status": "done", "text": txt}), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
