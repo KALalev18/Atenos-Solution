@@ -82,7 +82,7 @@
 | Severe cascades per run (#) | **1.0** <small>(1.0 to 3.0)</small> | **0.5** <small>(0.0 to 2.0)</small> | **2.0** <small>(1.0 to 2.0)</small> | **1.0** <small>(0.0 to 1.0)</small> |
 | Findings 1-4 hit (runs) | 23/24 | 8/24 | 22/24 | 2/24 |
 
-*Read with care:* the absolute revenue gap between options depends on assumed uplift curves (appendix B: `sea_uplift_full_eur_m`, `us_uplift_full_eur_m`). What is robust across runs is **why** the options differ: under the 2027 plan as drafted, inside actors move effort to the US in every M1/M3 run, so the US option benefits from a sales force already paid to sell it, and the SEA option delivers about half its plan until the plan is realigned (M4).
+*Read with care:* the US option (M2) earns more 2027 revenue than SEA as proposed (M1) and than the fixed SEA plan (M4). That held in all 16 assumption settings we tested (notes/robustness.md). The reason is the finding: under the 2027 plan as drafted the organisation is built to sell the US. It is not a recommendation: M2 costs ~3 points of US margin, invests nothing in the faster-growing market, and 2027 revenue is one criterion among several.
 
 **How to strengthen each option** (fixes for weaknesses found in ≥ half the runs):
 
@@ -261,9 +261,15 @@ Outside-only median SEA uplift: 80% of plan (vs 47% with the inside simulated). 
 | service_switch_rate | 0.0119048 | us_service_contract_renewals.csv: 2 'switched to a local service provider' in 168 renewals |
 | competitor_move_rate_q | 0.15 | events_log.csv: 1 aggressive US competitor move (Tallgrass 8-week lead time) in ~6.5 quarters |
 
-### D. Reproducibility
+### D. Robustness (notes/robustness.md)
+
+- **Assumptions:** findings 1, 2, 4 hold in all 16 settings (each flagged assumption at -50% / +50%, same actor decisions); M4 beats M1 in all of them.
+- **Another vendor's model** (openai/gpt-5.4-nano): findings 1-4 in 3/3, 2/3, 3/3, 3/3 runs; SEA uplift 16% of plan (Haiku: 47%).
+- **Counterfactual:** change only the incentive plan and SEA uplift rises to 78% of plan; inside actors switch to championing SEA. The drift is caused by the plan, not by the model.
+
+### E. Reproducibility
 
 - Actor model `anthropic/claude-haiku-5.5`, synthesis model `anthropic/claude-sonnet-5.5` via OpenRouter; temperature 0.8 for actors; seeds 1..N; surprises use common random numbers across options.
 - 1344 actor decisions in the main comparison; 14 outputs rejected (wrong lever or missing evidence) and retried, then defaulted to do_nothing.
-- Every LLM call cached on disk by hash(model, messages, seed); total LLM spend so far $0.92 over 3065 calls.
+- Every LLM call cached on disk by hash(model, messages, seed); total LLM spend so far $1.09 over 3591 calls.
 - Economics are deterministic Python (`counterplay/world/economics.py`); tests reproduce 31% → 18% and the README totals.

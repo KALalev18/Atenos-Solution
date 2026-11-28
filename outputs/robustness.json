@@ -1,0 +1,473 @@
+{
+ "sensitivity": {
+  "base": {
+   "M1_hits": {
+    "F1": "6",
+    "F2": "5",
+    "F3": 6,
+    "F4": 6
+   },
+   "M4_hits": {
+    "F1": 2,
+    "F2": 0,
+    "F3": 0,
+    "F4": 0
+   },
+   "n": 6,
+   "M1_sea_uplift": 47.24304142339327,
+   "M4_sea_uplift": 79.53399999999999,
+   "M1_slipped": 1.0,
+   "M4_slipped": 0.0,
+   "M1_renewal": 79.375,
+   "M4_renewal": 82.5,
+   "M4_minus_M1_rev": 2.0810327775566293,
+   "M2_minus_M1_rev": 5.945949477135514
+  },
+  "sweep": {
+   "sea_uplift_full_eur_m x0.5": {
+    "value": 2.9,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 1.5402922534668733,
+    "M2_minus_M1_rev": 7.671239953045756
+   },
+   "sea_uplift_full_eur_m x1.5": {
+    "value": 8.7,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.328529878387236,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.593087309314683,
+    "M2_minus_M1_rev": 4.372227633493253
+   },
+   "us_uplift_full_eur_m x0.5": {
+    "value": 2.6,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 44.01002599568813,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.2928164717566233,
+    "M2_minus_M1_rev": 2.61395618768438
+   },
+   "us_uplift_full_eur_m x1.5": {
+    "value": 7.800000000000001,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.0810327775566293,
+    "M2_minus_M1_rev": 9.738352818244039
+   },
+   "done_share_final_assembly x0.6": {
+    "value": 0.44999999999999996,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 6,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 4.5,
+    "M4_slipped": 1.0,
+    "M1_renewal": 77.5,
+    "M4_renewal": 78.75,
+    "M4_minus_M1_rev": 1.6369085879484828,
+    "M2_minus_M1_rev": 6.0704658346760425
+   },
+   "done_share_final_assembly x1.25": {
+    "value": 0.9375,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 0.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 1.7913815119675291,
+    "M2_minus_M1_rev": 5.779455679680382
+   },
+   "done_share_in_assembly x0.5": {
+    "value": 0.175,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 4.5,
+    "M4_slipped": 0.0,
+    "M1_renewal": 78.125,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.09492527755674,
+    "M2_minus_M1_rev": 5.9143499136491755
+   },
+   "done_share_in_assembly x1.5": {
+    "value": 0.5249999999999999,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 0.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 1.7913815119675291,
+    "M2_minus_M1_rev": 6.212738068398721
+   },
+   "price_elasticity_per_pt x0.5": {
+    "value": 0.008,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.26563386086697,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 1.822156647467068,
+    "M2_minus_M1_rev": 2.9945602755401524
+   },
+   "price_elasticity_per_pt x1.5": {
+    "value": 0.024,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.309208673190895,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.438143929550165,
+    "M2_minus_M1_rev": 9.126412345079643
+   },
+   "lead_time_volume_penalty_per_slip x0.5": {
+    "value": 0.006,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.0810327775566293,
+    "M2_minus_M1_rev": 5.945949477135514
+   },
+   "lead_time_volume_penalty_per_slip x1.5": {
+    "value": 0.018000000000000002,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 1.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.0810327775566293,
+    "M2_minus_M1_rev": 5.945949477135514
+   },
+   "temp_fitter_lag_weeks x0.5": {
+    "value": 2.0,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 0.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 1.7913815119675291,
+    "M2_minus_M1_rev": 5.779455679680382
+   },
+   "temp_fitter_lag_weeks x1.5": {
+    "value": 6.0,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 2.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.0810327775566293,
+    "M2_minus_M1_rev": 5.945949477135514
+   },
+   "christmas_capacity_factor x0.85": {
+    "value": 0.48449999999999993,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 2.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 2.0810327775566293,
+    "M2_minus_M1_rev": 5.945949477135514
+   },
+   "christmas_capacity_factor x1.4": {
+    "value": 0.7979999999999999,
+    "M1_hits": {
+     "F1": "6",
+     "F2": "5",
+     "F3": 6,
+     "F4": 6
+    },
+    "M4_hits": {
+     "F1": 2,
+     "F2": 0,
+     "F3": 0,
+     "F4": 0
+    },
+    "n": 6,
+    "M1_sea_uplift": 47.24304142339327,
+    "M4_sea_uplift": 79.53399999999999,
+    "M1_slipped": 0.0,
+    "M4_slipped": 0.0,
+    "M1_renewal": 79.375,
+    "M4_renewal": 82.5,
+    "M4_minus_M1_rev": 1.7913815119675291,
+    "M2_minus_M1_rev": 5.779455679680382
+   }
+  }
+ },
+ "cross_model": {
+  "model": "openai/gpt-5.4-nano",
+  "n": 3,
+  "findings": {
+   "F1": "3",
+   "F2": "2",
+   "F3": 3,
+   "F4": 3,
+   "F5": 3,
+   "F6": 1
+  },
+  "sea_uplift_median": 16.021307314565675,
+  "inside_levers": {
+   "regional_sales:chase_na_accelerator": 12,
+   "sales_director:focus_effort_us": 7,
+   "sea_team:push_sea_pipeline": 7,
+   "sea_team:attrition_risk": 4,
+   "sales_director:push_us_sales_office": 3,
+   "sales_director:lobby_incentive_change": 2,
+   "sea_team:hiring_stalls": 1
+  },
+  "rejections": 44,
+  "haiku_findings": {
+   "F1": 6,
+   "F2": 5,
+   "F3": 6,
+   "F4": 6,
+   "F5": 6,
+   "F6": 1
+  },
+  "haiku_sea_uplift_median": 47.24304142339327,
+  "haiku_inside_levers": {
+   "regional_sales:chase_na_accelerator": 24,
+   "sea_team:push_sea_pipeline": 20,
+   "sales_director:focus_effort_us": 13,
+   "sales_director:lobby_incentive_change": 4,
+   "sales_director:push_us_sales_office": 4,
+   "sea_team:attrition_risk": 4,
+   "sales_director:champion_sea_plan": 3
+  }
+ },
+ "incentives_only": {
+  "n": 3,
+  "findings": {
+   "F1": 2,
+   "F2": 0,
+   "F3": 3,
+   "F4": 3,
+   "F5": 3,
+   "F6": 1
+  },
+  "sea_uplift_median": 77.995,
+  "inside_levers": {
+   "sea_team:push_sea_pipeline": 12,
+   "sales_director:champion_sea_plan": 11,
+   "regional_sales:support_sea_deals": 8,
+   "regional_sales:chase_na_accelerator": 4,
+   "sales_director:focus_effort_us": 1
+  }
+ }
+}

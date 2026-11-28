@@ -250,7 +250,7 @@ Decide at the December 2026 incentive review to align the 2027 plan with the bet
 </tr>
 </tbody>
 </table>
-<p><em>Read with care:</em> the absolute revenue gap between options depends on assumed uplift curves (appendix B: <code>sea_uplift_full_eur_m</code>, <code>us_uplift_full_eur_m</code>). What is robust across runs is <strong>why</strong> the options differ: under the 2027 plan as drafted, inside actors move effort to the US in every M1/M3 run, so the US option benefits from a sales force already paid to sell it, and the SEA option delivers about half its plan until the plan is realigned (M4).</p>
+<p><em>Read with care:</em> the US option (M2) earns more 2027 revenue than SEA as proposed (M1) and than the fixed SEA plan (M4). That held in all 16 assumption settings we tested (notes/robustness.md). The reason is the finding: under the 2027 plan as drafted the organisation is built to sell the US. It is not a recommendation: M2 costs ~3 points of US margin, invests nothing in the faster-growing market, and 2027 revenue is one criterion among several.</p>
 <p><strong>How to strengthen each option</strong> (fixes for weaknesses found in ≥ half the runs):</p>
 <ul>
 <li><strong>M1 SEA spearhead as proposed:</strong> Incentive plan pulls the sales force away from the SEA bet (6/6) → <em>At the December 2026 review: extend the 1.5x accelerator to SEA, pay SEA new hires commission from month one, count group/SEA growth in the sales director's bonus and SEA revenue in the exec LTI</em>; Harbor Ridge rebate is paid out of the spearhead's own budget (5/6) → <em>Pay the Harbor Ridge rebate from the US channel margin, not the international growth budget</em>; Brno tripwire fired weeks before leadership's instrument could see it (6/6) → <em>Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach</em>; Surcharge -&gt; price protection -&gt; service lapses are one cascade, not three issues (6/6) → <em>Grant price protection to the 4 requesting customers and pair it with service renewals at list</em></li>
@@ -589,10 +589,16 @@ Decide at the December 2026 incentive review to align the 2027 plan with the bet
 </tr>
 </tbody>
 </table>
-<h3>D. Reproducibility</h3>
+<h3>D. Robustness (notes/robustness.md)</h3>
+<ul>
+<li><strong>Assumptions:</strong> findings 1, 2, 4 hold in all 16 settings (each flagged assumption at -50% / +50%, same actor decisions); M4 beats M1 in all of them.</li>
+<li><strong>Another vendor's model</strong> (openai/gpt-5.4-nano): findings 1-4 in 3/3, 2/3, 3/3, 3/3 runs; SEA uplift 16% of plan (Haiku: 47%).</li>
+<li><strong>Counterfactual:</strong> change only the incentive plan and SEA uplift rises to 78% of plan; inside actors switch to championing SEA. The drift is caused by the plan, not by the model.</li>
+</ul>
+<h3>E. Reproducibility</h3>
 <ul>
 <li>Actor model <code>anthropic/claude-haiku-5.5</code>, synthesis model <code>anthropic/claude-sonnet-5.5</code> via OpenRouter; temperature 0.8 for actors; seeds 1..N; surprises use common random numbers across options.</li>
 <li>1344 actor decisions in the main comparison; 14 outputs rejected (wrong lever or missing evidence) and retried, then defaulted to do_nothing.</li>
-<li>Every LLM call cached on disk by hash(model, messages, seed); total LLM spend so far $0.92 over 3065 calls.</li>
+<li>Every LLM call cached on disk by hash(model, messages, seed); total LLM spend so far $1.09 over 3591 calls.</li>
 <li>Economics are deterministic Python (<code>counterplay/world/economics.py</code>); tests reproduce 31% → 18% and the README totals.</li>
 </ul></body></html>

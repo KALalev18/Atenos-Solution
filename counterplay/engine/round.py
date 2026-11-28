@@ -96,7 +96,9 @@ def apply_fix(s: WorldState, fx: str) -> None:
 
 # ───────────────────────────────────────── one run
 async def run_one(move_id: str, move: dict, seed: int, inside_on: bool = True, verbose: bool = False,
-                  forced_surprises: dict | None = None) -> dict:
+                  forced_surprises: dict | None = None, scripted: dict | None = None) -> dict:
+    """scripted: {(round, actor): decision dict} replays saved actor choices instead of calling the LLM
+    (paired, zero-cost what-ifs and sensitivity analysis: same behaviour, different world)."""
     s = initial_state(inside_on=inside_on)
     rejections: list = []
     timeline: list[str] = []
@@ -118,7 +120,13 @@ async def run_one(move_id: str, move: dict, seed: int, inside_on: bool = True, v
         say(f"STEP 5 NEXT ROUND / surprises: {', '.join(hit) if hit else 'none'}")
 
         say("STEP 2 ACTORS REACT")
-        decisions = await asyncio.gather(*[A.decide(s, a, seed, rejections) for a in actors])
+        if scripted is not None:
+            decisions = [A.Decision(**{k: v for k, v in scripted[(r, a)].items() if k in A.Decision.model_fields})
+                         if (r, a) in scripted else A.Decision(lever="do_nothing", intensity=0, rationale="(not in script)",
+                                                              evidence=["decisions.csv:spearhead-southeast-asia"], confidence=0)
+                         for a in actors]
+        else:
+            decisions = await asyncio.gather(*[A.decide(s, a, seed, rejections) for a in actors])
 
         say("STEP 3 UPDATE WORLD")
         for a, d in zip(actors, decisions):
@@ -164,3 +172,13 @@ async def run_one(move_id: str, move: dict, seed: int, inside_on: bool = True, v
         "flags": {k2: v2 for k2, v2 in s.flags.items() if k2 not in ("sea_uplift", "sea_uplift_plan")},
         "orders": [asdict(o) for o in s.orders], "timeline": timeline,
     }
+
+
+def script_of(run: dict) -> dict:
+    return {(a["round"], a["actor"]): a for a in run["actors"]}
+
+
+def replay_runs(saved: list[dict], move: dict, forced: dict | None = None) -> list[dict]:
+    """Re-run saved runs (same seeds, same actor decisions) under a changed move or changed parameters."""
+    return [asyncio.run(run_one(r["move"], move, r["seed"], inside_on=r["inside_on"], forced_surprises=forced,
+                                scripted=script_of(r))) for r in saved]

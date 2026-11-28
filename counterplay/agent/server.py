@@ -5,6 +5,7 @@ Messages:
   "daily watch ..."        (cron trigger)   -> watch digest for today (or the replay clock)
   "replay start 2026-11-01"                  -> start a replay clock; each "tick"/"daily watch" advances days
   "tick [n]"                                 -> advance the replay clock n days (default 1) and digest
+  "next"                                     -> jump the replay clock to the next day with an alert
   "what if ..."                              -> parse into a move variant, instant answer + background Monte Carlo
   "results"                                  -> result of the last what-if
   "pre-read" / "summary"                     -> the leadership pre-read headline
@@ -71,10 +72,21 @@ def handle(message: str, source: str = "") -> str:
             if _clock_file().exists():
                 _clock_file().unlink()
             return "Replay stopped; watching the real calendar."
+        if low.startswith("next"):
+            for _ in range(120):
+                d = _advance(1)
+                txt = watch.digest(d)
+                if "! " in txt:
+                    return txt
+            return f"No alerts up to {d}."
         if low.startswith("tick") or (low.startswith("daily watch") and _clock_file().exists()):
             n = int(m.split()[1]) if low.startswith("tick") and len(m.split()) > 1 and m.split()[1].isdigit() else 1
             d = _advance(n)
-            return watch.digest(d)
+            txt = watch.digest(d)
+            if "! " not in txt and source != "scheduled":
+                return (f"{d}: all instruments unchanged (Brno {watch.latest('brno-assembly-hours', d)[0]:g} h/wk, "
+                        f"tariff-end {watch.latest('tariffs-end-probability', d)[0]:g}%). Send 'next' to jump to the next alert.")
+            return txt
         if low.startswith("daily watch") or source == "scheduled":
             return watch.digest(_today())
     if low.startswith("what if") or low.startswith("what-if"):

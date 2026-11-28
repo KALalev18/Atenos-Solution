@@ -219,10 +219,10 @@ def build() -> str:
 
     # ── compare
     md += ["## 6 · Compare the options (median, P10 to P90 over runs)", "", compare_table(main), "",
-           "*Read with care:* the absolute revenue gap between options depends on assumed uplift curves "
-           "(appendix B: `sea_uplift_full_eur_m`, `us_uplift_full_eur_m`). What is robust across runs is **why** the options differ: under the 2027 plan "
-           "as drafted, inside actors move effort to the US in every M1/M3 run, so the US option benefits from a sales force already paid to sell it, "
-           "and the SEA option delivers about half its plan until the plan is realigned (M4).", ""]
+           "*Read with care:* the US option (M2) earns more 2027 revenue than SEA as proposed (M1) and than the fixed SEA plan (M4). "
+           "That held in all 16 assumption settings we tested (notes/robustness.md). The reason is the finding: under the 2027 plan as "
+           "drafted the organisation is built to sell the US. It is not a recommendation: M2 costs ~3 points of US margin, invests nothing "
+           "in the faster-growing market, and 2027 revenue is one criterion among several.", ""]
     md += ["**How to strengthen each option** (fixes for weaknesses found in ≥ half the runs):", ""]
     moves = load_moves()
     for m, lst in c["strengtheners"].items():
@@ -282,7 +282,21 @@ def build() -> str:
     ledger = json.loads((OUT / "llm_cost.json").read_text()) if (OUT / "llm_cost.json").exists() else {}
     calls = sum(s["actor_calls"] for s in main.values())
     rej = sum(s["rejections"] for s in main.values())
-    md += ["", "### D. Reproducibility", "",
+    rb = OUT / "robustness.json"
+    if rb.exists():
+        R = json.loads(rb.read_text(encoding="utf-8"))
+        cm, io = R.get("cross_model"), R.get("incentives_only")
+        md += ["", "### D. Robustness (notes/robustness.md)", "",
+               f"- **Assumptions:** findings 1, 2, 4 hold in all {len(R['sensitivity']['sweep'])} settings (each flagged assumption at -50% / +50%, "
+               "same actor decisions); M4 beats M1 in all of them."]
+        if cm:
+            md.append(f"- **Another vendor's model** ({cm['model']}): findings 1-4 in {cm['findings']['F1']}/{cm['n']}, "
+                      f"{cm['findings']['F2']}/{cm['n']}, {cm['findings']['F3']}/{cm['n']}, {cm['findings']['F4']}/{cm['n']} runs; SEA uplift "
+                      f"{cm['sea_uplift_median']:.0f}% of plan (Haiku: {cm['haiku_sea_uplift_median']:.0f}%).")
+        if io:
+            md.append(f"- **Counterfactual:** change only the incentive plan and SEA uplift rises to {io['sea_uplift_median']:.0f}% of plan; "
+                      "inside actors switch to championing SEA. The drift is caused by the plan, not by the model.")
+    md += ["", "### E. Reproducibility", "",
            f"- Actor model `{llm.MODEL_ACTOR}`, synthesis model `{llm.MODEL_SYNTH}` via OpenRouter; temperature 0.8 for actors; "
            "seeds 1..N; surprises use common random numbers across options.",
            f"- {calls} actor decisions in the main comparison; {rej} outputs rejected (wrong lever or missing evidence) and retried, "

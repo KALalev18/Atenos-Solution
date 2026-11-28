@@ -85,6 +85,10 @@ Every one of these is also asserted from the raw data in `tests/test_planted_fin
 - **Frequencies, not stories.** The report says "6/6 runs", not "this will happen". Surprises use common random numbers across moves, so options are compared on the same luck.
 - **The company only sees what its instruments see.** Leadership reads Brno every 31 days (the 19 Nov reading was missed in the data). Temporary fitters need approval, so the instrument's cadence decides when help arrives. With a weekly instrument, late orders go from [0,1,1,1,2,2] per run to [0,0,0,0,0,0].
 - **Assumptions flagged.** Anything the data doesn't pin down (uplift curves, share of work already done in Brno, the days of the scripted tariff events) is marked `assumption=True` and listed in the pre-read appendix.
+- **Robustness, tested three ways** ([notes/robustness.md](notes/robustness.md)):
+  - **Assumptions.** Every flagged assumption was moved −50% and +50% while replaying the same actor decisions. Findings 1, 2 and 4 hold in all 16 settings, and M4 beats M1 in all 16.
+  - **Another vendor's model.** openai/gpt-5.4-nano reproduces findings 1–4 in 3/3, 2/3, 3/3 and 3/3 runs. Its sales force drifts even harder: SEA reaches 16% of plan.
+  - **Counterfactual.** Change *only* the incentive plan and the inside actors switch to championing SEA; uplift rises from 47% to 78% of plan. The drift is caused by the plan's rows, not by the model.
 
 ## 5. Results on Vireon (6 runs per option, 4 rounds, 14 actors; median, P10–P90)
 
@@ -98,7 +102,7 @@ Every one of these is also asserted from the raw data in `tests/test_planted_fin
 | SEA uplift vs plan | 47% (38–59) | n/a | 33% (25–48) | **80% (77–84)** |
 | Findings 1–4 hit | 23/24 | 8/24 | 22/24 | **2/24** |
 
-- **How to read M2.** The US option shows the highest growth, mainly because the 2027 plan already pays everyone to sell the US. The absolute gap rests on assumed uplift curves (flagged). The robust insight is *why* the options differ. It costs 3 margin points (price response) and leaves the Brno risk untouched.
+- **How to read M2.** The US option earns the most 2027 revenue: more than SEA as proposed, and more than the fixed SEA plan. That held in all 16 assumption settings (+€2.6M to +€9.7M over M1). The reason *is* the finding: under the 2027 plan as drafted, the organisation is built to sell the US. We show it rather than recommend it. M2 costs about 3 points of US margin, invests nothing in the faster-growing market, leaves the Brno risk untouched, and 2027 revenue is only one criterion.
 - **M4 fixes** (generated from M1's most frequent weaknesses, then re-simulated):
   1. Realign the 2027 incentive plan at the December review.
   2. Pay the Harbor Ridge rebate from channel margin, not the growth budget.
@@ -128,7 +132,11 @@ Every one of these is also asserted from the raw data in `tests/test_planted_fin
 ## 6. How a leadership team uses it
 
 1. **Before meeting 1:** the sales director submits the proposal. Counterplay runs overnight and sends the one-page pre-read.
-2. **In the meeting:** the CFO types in the team chat: *"what if we add an 8% surcharge instead of 12%?"* Counterplay answers in about 2 seconds with the deterministic margin maths ("separator margin 24.7% → 22.6%; ~+6% US separator volume"). About a minute later the 3-run simulated delta table follows.
+2. **In the meeting:** the CFO types in Telegram (@atenos_hackathon_bot): *"what if we add an 8% surcharge instead of 12%?"* Within seconds Counterplay replies with two answers:
+   - **the margin maths:** separator margin 24.7% → 22.6%;
+   - **an exact, paired delta:** the 6 saved runs replayed with the same actor behaviour under the new surcharge give revenue +€0.14M and US margin −0.46 points, with nothing else changing.
+
+   About a minute later a fresh behavioural re-simulation follows, compared seed-by-seed. Any delta whose sign differs across runs is labelled *noise*, so a leader never acts on run-to-run noise.
 3. **Meeting 2:** pick between M1–M4 using the comparison table, and assign owners to the dated decision points.
 4. **After the decision, always on:** Counterplay watches the instruments and re-runs when a tripwire fires. That is the Maritime part.
 
@@ -140,7 +148,7 @@ Every one of these is also asserted from the raw data in `tests/test_planted_fin
 - a webhook trigger for newly pushed data;
 - a Telegram channel for the leadership team.
 
-It sleeps between events and wakes on the next message. A strategy simulation stops being a one-off workshop and becomes a standing watch over the assumptions a decision rests on.
+It sleeps between events and wakes on the next message. It is deployed and tested: a daily 07:00 Helsinki cron, a webhook, and Telegram @atenos_hackathon_bot (`replay start 2026-11-01`, then `next` jumps to each alert; `what if …`, `results`). A strategy simulation stops being a one-off workshop and becomes a standing watch over the assumptions a decision rests on.
 
 - **Contract:** `GET /health` and `POST /chat` on `$PORT` (`counterplay/agent/server.py`, standard library only), replying within Maritime's 30-second limit. Long simulations run in the background, and `results` fetches them.
 - **Daily watch** (`agent/watch.py`):
@@ -161,7 +169,7 @@ Demo video: *(link)*
 
 - **Mock data.** All Vireon data is fictional except the ECB FX series.
 - **LLM actors have biases.** We report frequencies over seeded runs, never single stories. 6 runs per option is enough to see which findings recur, not enough for tight intervals: P10–P90 bands are shown, and `--runs 8` is one flag away.
-- **Some judgment calls are assumptions** (SEA and US uplift curves, Brno work already done, scripted event days). They are listed in the appendix. M1 vs M2 revenue gaps depend on them; the findings do not.
+- **Some judgment calls are assumptions** (SEA and US uplift curves, Brno work already done, scripted event days). They are listed in the appendix and stress-tested at −50%/+50%. The findings and the ranking survive. The *size* of the gaps moves, and so does whether the weekly Brno instrument alone prevents late orders: it doesn't when only 45% of the most advanced order is built.
 - **Cost:** the whole build, including 3,228 LLM calls, cost **$0.96**. One full run (14 actors × 4 rounds) costs about $0.015.
 - **Next:**
   - calibrate actors on historical reactions in `events_log.csv` (did local makers really raise prices after the tariff? They did: +1.5% and +2%);

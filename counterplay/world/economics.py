@@ -190,10 +190,12 @@ def settle_round(s: WorldState, r: int) -> dict:
 
     # United States: service contracts
     due = v("service_contracts_due_per_quarter")
-    exposed = sum(1 for o in s.orders if o.has_service_contract and o.surcharge_pct > 0 and not o.price_protected)
+    # surcharged, unprotected customers who also hold a service contract; weight scales with the surcharge (12% = 1)
+    exposed_w = sum(o.surcharge_pct / 12.0 for o in s.orders
+                    if o.has_service_contract and o.surcharge_pct > 0 and not o.price_protected)
     slipped_svc = sum(1 for o in s.orders if o.has_service_contract and _is_slipped(s, o))
     rate = (v("base_renewal_rate") - 0.12 * s.renewal_pressure - 0.08 * s.local_service_pressure
-            - 0.01 * exposed - 0.01 * slipped_svc + (0.06 if s.renewal_discount_offered else 0.0))
+            - 0.01 * exposed_w - 0.01 * slipped_svc + (0.06 if s.renewal_discount_offered else 0.0))
     rate = min(0.99, max(0.5, rate))
     kept = round(due * rate)
     lapsed_value = (due - kept) * v("avg_contract_value")

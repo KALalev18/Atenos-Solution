@@ -24,3 +24,6 @@ agent:           ## the Maritime HTTP agent locally (PORT=8080)
 
 replay:          ## live-style replay for the demo video (2 s per simulated day)
 	python -m counterplay.agent.replay --from 2026-11-01 --to 2027-02-05 --speed 2
+
+robustness:      ## assumption sweep (free) + cross-model + counterfactual (~$0.15)
+	python -m counterplay.engine.robustness --llm

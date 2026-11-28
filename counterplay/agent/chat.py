@@ -78,6 +78,45 @@ def instant(x: Variation) -> str:
             f"{surcharge_to_restore(0.31, c, duty):.0f}%.")
 
 
+ROWS = (("revenue_2027_eur_m", "revenue 2027 €M"), ("us_equipment_margin_pct", "US equipment margin %"),
+        ("orders_slipped", "late US orders (of 11)"), ("renewal_rate_pct", "US renewal rate %"),
+        ("budget_left_eur_m", "spearhead budget left €M"), ("sea_uplift_vs_plan_pct", "SEA uplift vs plan %"))
+
+
+def _paired_table(base: list[dict], var: list[dict], noise_check: bool) -> str:
+    """Seed-by-seed differences (common random numbers). Median delta and range across seeds."""
+    import numpy as np
+    bk = {r["seed"]: r["kpis"] for r in base}
+    lines = []
+    for key, name in ROWS:
+        d = [v["kpis"][key] - bk[v["seed"]][key] for v in var if v["seed"] in bk]
+        if not d:
+            continue
+        med, lo, hi = float(np.median(d)), min(d), max(d)
+        b = float(np.median([bk[v["seed"]][key] for v in var if v["seed"] in bk]))
+        tag = ""
+        if noise_check and lo < 0 < hi:
+            tag = "  ~ noise (sign differs across runs)"
+        elif abs(med) < 1e-9 and lo == hi == 0:
+            tag = "  = no change"
+        lines.append(f"{name:26s} {b:8.2f} -> {b+med:8.2f}  ({med:+.2f}; runs {lo:+.2f}..{hi:+.2f}){tag}")
+    return "\n".join(lines)
+
+
+def paired_mechanics(x: "Variation") -> str:
+    """Instant, exact: same 6 saved runs, same actor decisions, new move. Isolates the mechanical effect."""
+    from counterplay.engine.compare import load_runs
+    from counterplay.engine.round import replay_runs
+    saved = [r for r in load_runs("main") if r["move"] == x.base_move]
+    if not saved:
+        return ""
+    mv = {**load_moves()[x.base_move], **to_overrides(x)}
+    forced = {1: ["tariff_deal"]} if x.force_tariff_deal else None
+    var = replay_runs(saved, mv, forced)
+    return (f"Same {len(saved)} runs, same actor behaviour, new move (exact, paired by seed):\n"
+            + _paired_table(saved, var, noise_check=False))
+
+
 def _job_file() -> Path:
     return STATE_DIR / "chat_job.json"
 
@@ -89,18 +128,15 @@ def _run_bg(x: Variation, runs: int) -> None:
     forced = {1: ["tariff_deal"]} if x.force_tariff_deal else None
     try:
         res = asyncio.run(run_many([x.base_move], runs, overrides=ov, forced=forced, save=False))
+        from counterplay.engine.compare import load_runs
+        base = [r for r in load_runs("main") if r["move"] == x.base_move and r["seed"] <= runs]
         var = summarize(res)[x.base_move]
-        cj = json.loads((ROOT / "outputs" / "compare.json").read_text(encoding="utf-8"))
-        base = cj["main"][x.base_move]
-        rows = []
-        for key, name in (("revenue_growth_pct", "revenue growth %"), ("us_equipment_margin_pct", "US equipment margin %"),
-                          ("orders_slipped", "late US orders"), ("renewal_rate_pct", "renewal rate %"),
-                          ("budget_left_eur_m", "budget left €M"), ("sea_uplift_vs_plan_pct", "SEA uplift vs plan %")):
-            b, n = base["kpis"][key]["median"], var["kpis"][key]["median"]
-            rows.append(f"{name:24s} {b:8.2f} -> {n:8.2f}  ({n-b:+.2f})")
         top = var["cascades"][0]["chain"] if var["cascades"] else []
-        txt = (f"What if: {x.summary or json.dumps(to_overrides(x))}\nvs {x.base_move} baseline (medians, {runs} runs):\n"
-               + "\n".join(rows) + (f"\nTop cascade: {' -> '.join(top)}" if top else ""))
+        txt = (f"What if: {x.summary or json.dumps(to_overrides(x))}\n"
+               f"Behaviour re-simulated ({runs} new runs, actors free to react), paired with baseline seeds 1-{runs}:\n"
+               + _paired_table(base, res, noise_check=True)
+               + (f"\nTop cascade: {' -> '.join(top)}" if top else "")
+               + "\n'~ noise' = runs disagree on the sign; trust the exact mechanical answer.")
         _job_file().write_text(json.dumps({"status": "done", "text": txt}), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         _job_file().write_text(json.dumps({"status": "error", "text": f"Simulation failed: {e}"}), encoding="utf-8")
@@ -110,10 +146,14 @@ def ask(question: str, runs: int = 3) -> str:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     x = asyncio.run(parse(question))
     _job_file().write_text(json.dumps({"status": "running", "question": question}), encoding="utf-8")
+    try:
+        mech = paired_mechanics(x)
+    except Exception as e:  # noqa: BLE001
+        mech = f"(paired replay unavailable: {e})"
     threading.Thread(target=_run_bg, args=(x, runs), daemon=True).start()
     return (f"Parsed as {x.base_move} with {json.dumps(to_overrides(x))}"
-            f"{' + forced tariff deal' if x.force_tariff_deal else ''}.\n{instant(x)}\n"
-            f"Full simulation ({runs} runs x 4 rounds x 14 actors) started; send 'results' in about a minute.")
+            f"{' + forced tariff deal' if x.force_tariff_deal else ''}.\n{instant(x)}\n\n{mech}\n\n"
+            f"Now re-simulating behaviour ({runs} runs x 4 rounds x 14 actors); send 'results' in about a minute.")
 
 
 def results() -> str:

@@ -1,19 +1,25 @@
 {
-  "total_usd": 0.962253,
-  "calls": 3228,
-  "cache_hits": 5359,
+  "total_usd": 1.091335,
+  "calls": 3591,
+  "cache_hits": 5369,
   "by_model": {
     "anthropic/claude-haiku-5.5": {
-      "usd": 0.928161,
-      "calls": 3225,
-      "in": 4910571,
-      "out": 874263
+      "usd": 0.974099,
+      "calls": 3387,
+      "in": 5151943,
+      "out": 917870
     },
     "anthropic/claude-sonnet-5.5": {
       "usd": 0.034088,
       "calls": 3,
       "in": 2519,
       "out": 2905
+    },
+    "openai/gpt-5.4-nano": {
+      "usd": 0.083151,
+      "calls": 201,
+      "in": 198825,
+      "out": 34703
     }
   }
 }
