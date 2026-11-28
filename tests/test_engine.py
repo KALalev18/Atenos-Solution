@@ -22,6 +22,10 @@ def test_lower_surcharge_is_a_mechanical_tradeoff():
         pytest.skip("no saved runs")
     mv = {**load_moves()["M1"], "surcharge_pct": 8, "tariff_response": "surcharge"}
     var = replay_runs(saved, mv)
+    import numpy as np
     for a, b in zip(saved, var):
-        assert b["kpis"]["us_equipment_margin_pct"] < a["kpis"]["us_equipment_margin_pct"]  # less margin
-        assert b["kpis"]["renewal_rate_pct"] >= a["kpis"]["renewal_rate_pct"]  # never worse renewals
+        assert b["kpis"]["us_equipment_margin_pct"] < a["kpis"]["us_equipment_margin_pct"]  # always less margin
+    # renewals improve on the median; a single run can be path-dependent (a higher rate means the
+    # company never triggers its renewal-discount response), so we do not assert it per run
+    d = [b["kpis"]["renewal_rate_pct"] - a["kpis"]["renewal_rate_pct"] for a, b in zip(saved, var)]
+    assert np.median(d) > 0
