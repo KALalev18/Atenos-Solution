@@ -108,9 +108,6 @@ async def run_one(move_id: str, move: dict, seed: int, inside_on: bool = True, v
     apply_move(s, move)
     for d in s.trace[n0:]:
         say(f"  {d.reason}")
-    if s.weekly_brno_instrument:
-        for x in company.respond(s, move.get("policy", "fix"), early=True):
-            say(f"  (weekly instrument playbook) COMPANY -> {x['picked']}: {x['desc']}")
 
     actors = A.actor_ids(inside_on)
     for r in range(1, 5):

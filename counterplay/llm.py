@@ -35,6 +35,9 @@ _FALLBACK_PRICE = {
     "anthropic/claude-sonnet-5.5": (2.00, 10.00),
 }
 
+# Models where reasoning can be switched off (Sonnet 5.5 refuses: "Reasoning is mandatory").
+NO_REASONING_MODELS = {"anthropic/claude-haiku-5.5", MODEL_ACTOR}
+
 T = TypeVar("T", bound=BaseModel)
 _lock = threading.Lock()
 
@@ -122,7 +125,6 @@ def _cache_put(k: str, value: dict) -> None:
 # ---------------------------------------------------------------- providers
 async def _call_openrouter(client: httpx.AsyncClient, model, messages, max_tokens, temperature, seed, json_mode, reasoning=False):
     body: dict[str, Any] = {
-        "reasoning": {"enabled": bool(reasoning)},
         "model": model,
         "messages": messages,
         "max_tokens": max_tokens,
@@ -132,6 +134,8 @@ async def _call_openrouter(client: httpx.AsyncClient, model, messages, max_token
     }
     if json_mode:
         body["response_format"] = {"type": "json_object"}
+    if not reasoning and model in NO_REASONING_MODELS:
+        body["reasoning"] = {"enabled": False}  # otherwise hidden reasoning eats max_tokens
     r = await client.post(
         "https://openrouter.ai/api/v1/chat/completions",
         headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},

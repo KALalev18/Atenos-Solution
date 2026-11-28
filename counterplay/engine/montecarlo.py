@@ -36,7 +36,7 @@ def estimate_calls(moves: list[str], runs: int, inside_on: bool) -> int:
 
 async def run_many(moves: list[str], runs: int, inside_on: bool = True, tariff: str | None = None,
                    tag: str | None = None, overrides: dict | None = None, seed0: int = 1,
-                   save: bool = True) -> list[dict]:
+                   save: bool = True, forced: dict | None = None) -> list[dict]:
     allm = load_moves()
     jobs = []
     for mid in moves:
@@ -46,7 +46,7 @@ async def run_many(moves: list[str], runs: int, inside_on: bool = True, tariff: 
         if overrides:
             mv.update(overrides)
         for seed in range(seed0, seed0 + runs):
-            jobs.append(run_one(mid, mv, seed, inside_on=inside_on))
+            jobs.append(run_one(mid, mv, seed, inside_on=inside_on, forced_surprises=forced))
     results = await asyncio.gather(*jobs)
     if save:
         d = RUNS_DIR / variant_name(inside_on, tariff, tag)
@@ -63,6 +63,7 @@ def main(argv=None):
     ap.add_argument("--outside-only", action="store_true")
     ap.add_argument("--tariff", choices=["hold", "surcharge", "us_assembly"])
     ap.add_argument("--yes", action="store_true", help="allow > 2000 calls")
+    ap.add_argument("--force-deal", action="store_true", help="force the scripted Jan-2027 tariff deal in R1")
     a = ap.parse_args(argv)
     inside = not a.outside_only
     n = estimate_calls(a.moves, a.runs, inside)
@@ -71,7 +72,8 @@ def main(argv=None):
     if n > MAX_CALLS_WITHOUT_OK and not a.yes:
         sys.exit("More than 2000 calls: rerun with --yes after the user approves.")
     llm.guard_batch(llm.MODEL_ACTOR, n, tokens_in=1300, tokens_out=130)
-    res = asyncio.run(run_many(a.moves, a.runs, inside, a.tariff))
+    forced = {1: ["tariff_deal"]} if a.force_deal else None
+    res = asyncio.run(run_many(a.moves, a.runs, inside, a.tariff, tag="forced-deal" if a.force_deal else None, forced=forced))
     rej = sum(len(r["rejections"]) for r in res)
     print(f"Done: {len(res)} runs, {rej} rejected actor outputs; spent ${llm.spent():.3f}")
 

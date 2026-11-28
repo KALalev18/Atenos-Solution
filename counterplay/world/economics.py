@@ -10,6 +10,9 @@ from counterplay.world.params import SEA_RAMP, US_RAMP, v
 from counterplay.world.state import ROUNDS, WorldState
 
 CHRISTMAS_WEEKS = {"2026-12-21", "2026-12-28"}
+# The 31-day instrument: last read 2026-10-19; the 2026-11-19 reading was never taken
+# (decisions.csv still says "last reading 410"), so the next ones fall on these dates.
+OFFICIAL_READINGS = ["2026-12-20", "2027-01-20", "2027-02-20", "2027-03-23"]
 
 
 # ───────────────────────────────────────────────────────── pure margin maths
@@ -65,6 +68,7 @@ def run_brno(s: WorldState, start: str, end: str) -> None:
     """Earliest-due-date scheduling of open US orders on Brno hours, week by week."""
     first_breach_logged = any(d.var == "brno_breach" for d in s.trace)
     for wk in weeks(start, end):
+        _instrument(s, wk)
         cap = brno_week_hours(s, wk)
         s.brno_weekly_log.append((wk, round(cap)))
         if cap < 400 and not first_breach_logged and wk not in CHRISTMAS_WEEKS:
@@ -129,7 +133,14 @@ def settle_round(s: WorldState, r: int) -> dict:
               * s.sea_effort * (0.4 + 0.6 * s.sea_hire_fill) * (1 - 0.3 * s.sea_competition))
     out["Southeast Asia"] = sea_base + sea_up
     s.flags.setdefault("sea_uplift", {})[r] = sea_up
-    s.flags.setdefault("sea_uplift_plan", {})[r] = v("sea_uplift_full_eur_m") * 1e6 * SEA_RAMP[r - 1] * (s.alloc.get("sea", 0) / 6.0)
+    plan = v("sea_uplift_full_eur_m") * 1e6 * SEA_RAMP[r - 1] * (s.alloc.get("sea", 0) / 6.0)
+    s.flags.setdefault("sea_uplift_plan", {})[r] = plan
+    if plan > 0 and sea_up < 0.85 * plan:
+        cause = _main_sea_cause(s)
+        s.note("sea_shortfall", f"SEA spearhead delivers {sea_up/plan*100:.0f}% of planned uplift in {label} "
+               f"(effort {s.sea_effort*100:.0f}%, hiring {s.sea_hire_fill*100:.0f}%)", "mechanic",
+               evidence=["spearhead_budget.csv:Total"], parents=[cause] if cause is not None else [],
+               eur_impact=sea_up - plan)
 
     # United States: equipment
     fx_gap = (s.fx_usd_per_eur / 1.1165 - 1) * 100  # stronger EUR -> pricier in USD
@@ -210,6 +221,51 @@ def settle_round(s: WorldState, r: int) -> dict:
               evidence=["incentive_plan_2027.csv:Distributor rebate", "harbor_ridge_monthly.csv:quarterly_growth_rebate_eur"],
               eur_impact=-rb)
     return out
+
+
+def _instrument(s: WorldState, wk: str) -> None:
+    """Leadership reads Brno hours (weekly if the move adds that instrument, else on the 31-day dates)
+    and, on a breach, approves the plant's pending request (or its pre-agreed playbook)."""
+    if not s.inside_on or s.flags.get("brno_approved"):
+        return
+    wk_end = (pd.Timestamp(wk) + pd.Timedelta(days=6)).strftime("%Y-%m-%d")
+    due = s.weekly_brno_instrument or any(wk <= d <= wk_end for d in OFFICIAL_READINGS)
+    if not due:
+        return
+    last = s.brno_weekly_log[-1][1] if s.brno_weekly_log else 376
+    s.official_brno_reading = float(last)
+    if last >= 400:
+        return
+    lag = 0 if s.weekly_brno_instrument else 1  # a meeting to decide
+    req = s.flags.get("brno_request") or ({"kind": "temp_fitters", "n": 2} if s.weekly_brno_instrument else None)
+    rid = s.note("brno_reading", f"Leadership instrument reads Brno {last:.0f} h < 400 in week {wk}"
+                 f"{' (weekly instrument)' if s.weekly_brno_instrument else ' (31-day instrument)'}", "company",
+                 actor="company", evidence=["instruments.csv:brno-assembly-hours"],
+                 parents=[p for p in [s.last_delta("brno_breach")] if p is not None])
+    s.flags["brno_seen_week"] = wk
+    if not req:
+        s.flags["brno_seen_no_request"] = wk
+        return
+    start = (pd.Timestamp(wk) + pd.Timedelta(weeks=lag + v("temp_fitter_lag_weeks"))).strftime("%Y-%m-%d")
+    if req["kind"] == "temp_fitters":
+        s.temp_fitters_pending.append((start, req["n"]))
+    else:
+        s.extra_capacity_h += v("tampere_hours_week") * min(1, req["n"] / 4)
+    s.flags["brno_approved"] = wk
+    s.note("brno_approval", f"COMPANY: approves {req['kind']} ({req['n']}) for Brno, productive from {start}", "company",
+           actor="company", parents=[rid])
+
+
+def _main_sea_cause(s: WorldState) -> int | None:
+    """The single change that cost the SEA uplift most (effort > hiring > competition, by their weight in the uplift)."""
+    w = {"sea_effort": 1.0, "sea_hire_fill": 0.6, "sea_competition": -0.3}
+    best, score = None, 0.0
+    for d in s.trace:
+        if d.var in w and isinstance(d.before, (int, float)) and isinstance(d.after, (int, float)):
+            loss = (d.before - d.after) * w[d.var]
+            if loss > score:
+                best, score = d.id, loss
+    return best
 
 
 def _is_slipped(s: WorldState, o) -> bool:

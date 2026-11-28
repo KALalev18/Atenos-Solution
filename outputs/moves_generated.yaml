@@ -1,0 +1,30 @@
+M4:
+  name: SEA spearhead + simulator fixes
+  desc: 'M1 strengthened with the fixes for M1''s most frequent weaknesses: At the
+    December 2026 review: extend the 1.5x accelerator to SEA, pay SEA new hires commission
+    from month one, count group/SEA growth in the sales director''s bonus and SEA
+    revenue in the exec LTI; Pay the Harbor Ridge rebate from the US channel margin,
+    not the international growth budget; Read Brno US hours weekly (not every 31 days)
+    with a pre-agreed playbook: overtime + 2 temp fitters on first breach; Grant price
+    protection to the 4 requesting customers and pair it with service renewals at
+    list; Pre-agree: if a US-EU tariff deal lands, drop surcharges and move €2M of
+    unspent spearhead to the US'
+  alloc:
+    sea: 6.0
+    us: 0.0
+  tariff_response: surcharge
+  surcharge_pct: 12
+  policy: as_planned
+  fixes:
+  - realign_incentives
+  - rebate_out_of_growth_budget
+  - weekly_brno_instrument
+  - price_protect_overlap
+  - tariff_contingency
+  derived_from:
+    F1: 6/6 runs
+    F2: 5/6 runs
+    F3: 6/6 runs
+    F4: 6/6 runs
+    F5: 6/6 runs
+    F6: 1/6 runs

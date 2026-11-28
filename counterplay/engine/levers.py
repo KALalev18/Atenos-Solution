@@ -205,15 +205,17 @@ def run_overtime(s, c):
 
 
 def request_temp_fitters(s, c):
+    """Brno can ask, but temporary fitters need leadership approval (company sees Brno only via its instrument)."""
     n = round(2 * c.i)
-    if n:
-        wk = (pd.Timestamp(ROUNDS[s.round - 1][1]) + pd.Timedelta(weeks=v("temp_fitter_lag_weeks"))).strftime("%Y-%m-%d")
-        s.temp_fitters_pending.append((wk, n))
-        s.note("temp_fitters", f"{c.actor}: {n} temporary fitters from {wk}: {c.rationale}", **c.kw())
+    if n and not s.flags.get("brno_request"):
+        s.flags["brno_request"] = {"kind": "temp_fitters", "n": n, "round": s.round}
+        s.note("brno_request", f"{c.actor}: requests {n} temporary fitters (needs leadership approval): {c.rationale}", **c.kw())
 
 
 def ask_tampere_help(s, c):
-    _add(s, "extra_capacity_h", v("tampere_hours_week") * c.i, c, lo=0, hi=400)
+    if not s.flags.get("brno_request"):
+        s.flags["brno_request"] = {"kind": "tampere", "n": round(4 * c.i), "round": s.round}
+        s.note("brno_request", f"{c.actor}: asks leadership to move US assembly hours to Tampere: {c.rationale}", **c.kw())
 
 
 def block_discounts(s, c):
@@ -281,9 +283,9 @@ LEVERS: dict[str, Lever] = {L.id: L for L in [
     Lever("attrition_risk", "Experienced SEA sellers leave (flat quota, no accelerator).", attrition_risk),
     Lever("push_sea_pipeline", "Work the SEA pipeline hard.", push_sea_pipeline),
     # inside: Brno
-    Lever("run_overtime", "Run overtime on US separator assembly.", run_overtime, ("brno_breach",)),
-    Lever("request_temp_fitters", "Hire temporary fitters (about 4 weeks to productive).", request_temp_fitters, ("brno_breach",)),
-    Lever("ask_tampere_help", "Ask Tampere to lend fitters to US orders.", ask_tampere_help, ("brno_breach",)),
+    Lever("run_overtime", "Run overtime on US separator assembly (your own authority, max 60 h/wk).", run_overtime, ("brno_breach",)),
+    Lever("request_temp_fitters", "Request temporary fitters from leadership (needs approval; ~4 weeks to productive after approval).", request_temp_fitters, ("brno_breach",)),
+    Lever("ask_tampere_help", "Ask leadership to let Tampere lend fitters to US orders (needs approval).", ask_tampere_help, ("brno_breach",)),
     Lever("accept_slippage", "Accept that late US orders ship late.", _nothing),
     # inside: finance
     Lever("block_discounts", "Block renewal discounts to protect margin.", block_discounts, ("renewal_discount_offered",)),

@@ -1,0 +1,5651 @@
+{
+ "main": {
+  "M1": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.266601517824962,
+     "median": 2.4474429080681315,
+     "p90": 2.8236129045452807
+    },
+    "us_equipment_margin_pct": {
+     "p10": 22.244175615352106,
+     "median": 22.2478785158592,
+     "p90": 30.86063087536673
+    },
+    "orders_slipped": {
+     "p10": 0.5,
+     "median": 1.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.5,
+     "median": 79.375,
+     "p90": 80.625
+    },
+    "budget_left_eur_m": {
+     "p10": 5.899789709583411,
+     "median": 5.9169736297449536,
+     "p90": 5.965110606345854
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 37.628122257671315,
+     "median": 47.24304142339327,
+     "p90": 59.4927750313835
+    },
+    "severe_cascades": {
+     "p10": 1.0,
+     "median": 1.0,
+     "p90": 3.0
+    }
+   },
+   "findings": {
+    "F1": 6,
+    "F2": 5,
+    "F3": 6,
+    "F4": 6,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 6,
+      "sea_uplift_vs_plan_pct": 67.46205793916175,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0883,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 37.159040000000005,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 81.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 47.56986050533216,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0698,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 38.097204515342625,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0854,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 6,
+      "sea_uplift_vs_plan_pct": 51.523492123605244,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0806,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 46.916222341454386,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.1121,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "move:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 4,
+     "avg_eur_impact": -3189784.6968467007
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -558000.0
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse",
+      "bramwell:incumbent_lockin"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -1300475.6662682877
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 24
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 23
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 23
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 20
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 20
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 19
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 19
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 15
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 13
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 13
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 12
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 11
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 10
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 9
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 5
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 5
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "lobby_incentive_change",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 4
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "champion_sea_plan",
+     "count": 3
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 2
+    },
+    {
+     "actor": "bramwell",
+     "lever": "price_cut_us",
+     "count": 1
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 1
+    }
+   ],
+   "rejections": 6,
+   "actor_calls": 336,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 539.7645976965777,
+    "2": 538.8437775932631,
+    "3": 541.401889704925,
+    "4": 538.4070709157701,
+    "5": 539.3911888684156,
+    "6": 541.7163776883573
+   },
+   "deal_seeds": [
+    3
+   ]
+  },
+  "M2": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 3.3072945167051615,
+     "median": 3.5763759632890912,
+     "p90": 3.871113901551504
+    },
+    "us_equipment_margin_pct": {
+     "p10": 19.036813666697885,
+     "median": 19.048783837356027,
+     "p90": 27.303255283027546
+    },
+    "orders_slipped": {
+     "p10": 0.5,
+     "median": 1.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 82.5,
+     "median": 82.5,
+     "p90": 86.25
+    },
+    "budget_left_eur_m": {
+     "p10": 5.419605098085176,
+     "median": 6.0,
+     "p90": 6.0
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 0.0,
+     "median": 0.0,
+     "p90": 0.0
+    },
+    "severe_cascades": {
+     "p10": 0.0,
+     "median": 0.5,
+     "p90": 2.0
+    }
+   },
+   "findings": {
+    "F1": 0,
+    "F2": 2,
+    "F3": 6,
+    "F4": 0,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 82.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.2109,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 82.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.1999,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 85.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 87.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 10,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Reviewed each December",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 82.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 82.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -255416.0
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -434000.0
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 24
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 23
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 22
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 21
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 21
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 21
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 19
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 18
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 16
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 15
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 10
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 9
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 8
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 7
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 5
+    },
+    {
+     "actor": "order_customers",
+     "lever": "do_nothing",
+     "count": 3
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 3
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 3
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "freeze_growth_spend",
+     "count": 3
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 3
+    },
+    {
+     "actor": "sea_team",
+     "lever": "hiring_stalls",
+     "count": 3
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "ask_tampere_help",
+     "count": 2
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 2
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 2
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 1
+    }
+   ],
+   "rejections": 4,
+   "actor_calls": 336,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 544.7746496503513,
+    "2": 543.4385990894718,
+    "3": 545.9018667122249,
+    "4": 545.1458188070395,
+    "5": 546.3438813770819,
+    "6": 547.808499999565
+   },
+   "deal_seeds": [
+    3
+   ]
+  },
+  "M3": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.440926523876752,
+     "median": 2.5229983984742077,
+     "p90": 3.0935085669639317
+    },
+    "us_equipment_margin_pct": {
+     "p10": 22.24666823625786,
+     "median": 22.25319007598139,
+     "p90": 30.867216714391773
+    },
+    "orders_slipped": {
+     "p10": 0.5,
+     "median": 1.0,
+     "p90": 1.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.5,
+     "median": 78.75,
+     "p90": 80.625
+    },
+    "budget_left_eur_m": {
+     "p10": 5.536655257029104,
+     "median": 5.669549656093141,
+     "p90": 6.0
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 24.837463038188247,
+     "median": 32.542199608300976,
+     "p90": 48.20624793043105
+    },
+    "severe_cascades": {
+     "p10": 1.0,
+     "median": 2.0,
+     "p90": 2.0
+    }
+   },
+   "findings": {
+    "F1": 6,
+    "F2": 4,
+    "F3": 6,
+    "F4": 6,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 32.56875486022794,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0883,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 10,
+      "sea_uplift_vs_plan_pct": 32.51564435637401,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0837,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 45.33739692982457,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Reviewed each December",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 81.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 23.219411076376495,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0883,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 51.07509893103752,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0772,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 26.455514999999995,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "move:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 5,
+     "avg_eur_impact": -1831356.6577612814
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 3,
+     "avg_eur_impact": -578666.6666666666
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse",
+      "bramwell:incumbent_lockin"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -579676.3358333332
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 24
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 24
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 22
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 19
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 19
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 19
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 17
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 16
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 15
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 13
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 13
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 11
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 9
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 8
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 8
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 6
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "freeze_growth_spend",
+     "count": 5
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 5
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 4
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 3
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 2
+    },
+    {
+     "actor": "sea_team",
+     "lever": "hiring_stalls",
+     "count": 1
+    },
+    {
+     "actor": "sales_director",
+     "lever": "lobby_incentive_change",
+     "count": 1
+    }
+   ],
+   "rejections": 2,
+   "actor_calls": 336,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 540.2412912945472,
+    "2": 539.5677729190082,
+    "3": 541.7957493976617,
+    "4": 539.5193716817935,
+    "5": 539.7103779431999,
+    "6": 544.1655315213876
+   },
+   "deal_seeds": [
+    3
+   ]
+  },
+  "M4": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.7470551732388437,
+     "median": 2.8425600715449084,
+     "p90": 3.1816679213579224
+    },
+    "us_equipment_margin_pct": {
+     "p10": 22.122310301066193,
+     "median": 22.125827566507986,
+     "p90": 30.72375726295834
+    },
+    "orders_slipped": {
+     "p10": 0.0,
+     "median": 0.0,
+     "p90": 0.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.5,
+     "median": 82.5,
+     "p90": 85.0
+    },
+    "budget_left_eur_m": {
+     "p10": 6.0,
+     "median": 6.0,
+     "p90": 6.0
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 76.58875,
+     "median": 79.53399999999999,
+     "p90": 83.78617366412215
+    },
+    "severe_cascades": {
+     "p10": 0.0,
+     "median": 1.0,
+     "p90": 1.0
+    }
+   },
+   "findings": {
+    "F1": 2,
+    "F2": 0,
+    "F3": 0,
+    "F4": 0,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 76.897,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": 2,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 83.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 84.4525,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": 2,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 85.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 3,
+      "sea_uplift_vs_plan_pct": 83.11984732824428,
+      "actors": [
+       "regional_sales"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Review"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": 2,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 79.381,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": 2,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 85.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 79.687,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": 2,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 1,
+      "sea_uplift_vs_plan_pct": 76.28049999999999,
+      "actors": [
+       "regional_sales"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Review"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": 2,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 81.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 4,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 24
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 24
+    },
+    {
+     "actor": "sales_director",
+     "lever": "champion_sea_plan",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 23
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 23
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 21
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "support_sea_deals",
+     "count": 20
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 16
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 15
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 15
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 11
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 9
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 9
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 8
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 7
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 4
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 4
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 3
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "accept_slippage",
+     "count": 2
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "release_budget",
+     "count": 1
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 1
+    }
+   ],
+   "rejections": 2,
+   "actor_calls": 336,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 541.6008073651572,
+    "2": 541.2094620057502,
+    "3": 542.055908373368,
+    "4": 541.7170447549495,
+    "5": 541.1023653593533,
+    "6": 544.834021175003
+   },
+   "deal_seeds": [
+    3
+   ]
+  }
+ },
+ "strengtheners": {
+  "M1": [
+   {
+    "finding": "F1",
+    "title": "Incentive plan pulls the sales force away from the SEA bet",
+    "fix": "realign_incentives",
+    "fix_text": "At the December 2026 review: extend the 1.5x accelerator to SEA, pay SEA new hires commission from month one, count group/SEA growth in the sales director's bonus and SEA revenue in the exec LTI",
+    "runs": "6/6"
+   },
+   {
+    "finding": "F2",
+    "title": "Harbor Ridge rebate is paid out of the spearhead's own budget",
+    "fix": "rebate_out_of_growth_budget",
+    "fix_text": "Pay the Harbor Ridge rebate from the US channel margin, not the international growth budget",
+    "runs": "5/6"
+   },
+   {
+    "finding": "F3",
+    "title": "Brno tripwire fired weeks before leadership's instrument could see it",
+    "fix": "weekly_brno_instrument",
+    "fix_text": "Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach",
+    "runs": "6/6"
+   },
+   {
+    "finding": "F4",
+    "title": "Surcharge -> price protection -> service lapses are one cascade, not three issues",
+    "fix": "price_protect_overlap",
+    "fix_text": "Grant price protection to the 4 requesting customers and pair it with service renewals at list",
+    "runs": "6/6"
+   }
+  ],
+  "M2": [
+   {
+    "finding": "F3",
+    "title": "Brno tripwire fired weeks before leadership's instrument could see it",
+    "fix": "weekly_brno_instrument",
+    "fix_text": "Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach",
+    "runs": "6/6"
+   }
+  ],
+  "M3": [
+   {
+    "finding": "F1",
+    "title": "Incentive plan pulls the sales force away from the SEA bet",
+    "fix": "realign_incentives",
+    "fix_text": "At the December 2026 review: extend the 1.5x accelerator to SEA, pay SEA new hires commission from month one, count group/SEA growth in the sales director's bonus and SEA revenue in the exec LTI",
+    "runs": "6/6"
+   },
+   {
+    "finding": "F2",
+    "title": "Harbor Ridge rebate is paid out of the spearhead's own budget",
+    "fix": "rebate_out_of_growth_budget",
+    "fix_text": "Pay the Harbor Ridge rebate from the US channel margin, not the international growth budget",
+    "runs": "4/6"
+   },
+   {
+    "finding": "F3",
+    "title": "Brno tripwire fired weeks before leadership's instrument could see it",
+    "fix": "weekly_brno_instrument",
+    "fix_text": "Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach",
+    "runs": "6/6"
+   },
+   {
+    "finding": "F4",
+    "title": "Surcharge -> price protection -> service lapses are one cascade, not three issues",
+    "fix": "price_protect_overlap",
+    "fix_text": "Grant price protection to the 4 requesting customers and pair it with service renewals at list",
+    "runs": "6/6"
+   }
+  ],
+  "M4": []
+ },
+ "economics": {
+  "margin_5": 31.0,
+  "margin_15": 18.012987012987015,
+  "margin_15_sur12": 24.710111317254178,
+  "surcharge_to_restore_31": 26.226068712300044
+ },
+ "ablation": {
+  "outside_only": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.701760186630653,
+     "median": 2.8474912699609445,
+     "p90": 3.200187288235079
+    },
+    "us_equipment_margin_pct": {
+     "p10": 22.27329686850708,
+     "median": 22.27483532990081,
+     "p90": 30.872437956220487
+    },
+    "orders_slipped": {
+     "p10": 0.0,
+     "median": 0.0,
+     "p90": 0.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.5,
+     "median": 79.375,
+     "p90": 80.625
+    },
+    "budget_left_eur_m": {
+     "p10": 6.0,
+     "median": 6.0,
+     "p90": 6.0
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 78.58,
+     "median": 80.27402671755726,
+     "p90": 82.60749999999999
+    },
+    "severe_cascades": {
+     "p10": 0.0,
+     "median": 0.5,
+     "p90": 1.0
+    }
+   },
+   "findings": {
+    "F1": 0,
+    "F2": 0,
+    "F3": 0,
+    "F4": 6,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 77.2705,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 80.245,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 81.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 80.3030534351145,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 79.8895,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 84.16,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 0,
+      "sea_uplift_vs_plan_pct": 81.05499999999999,
+      "actors": [],
+      "evidence": []
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": false,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": false,
+      "blind_weeks": null,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -620000.0
+    },
+    {
+     "chain": [
+      "keelson:offer_local_service",
+      "service_customers:switch_local_provider",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -620000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 24
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 23
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 17
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 16
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 14
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 11
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 10
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 9
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 8
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 7
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 3
+    },
+    {
+     "actor": "keelson",
+     "lever": "do_nothing",
+     "count": 1
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 1
+    }
+   ],
+   "rejections": 3,
+   "actor_calls": 216,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 540.8100484967425,
+    "2": 542.5091713042111,
+    "3": 541.5742626189227,
+    "4": 541.7955335141754,
+    "5": 541.0246527877766,
+    "6": 544.5758366312988
+   },
+   "deal_seeds": [
+    3
+   ]
+  },
+  "outside_inside": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.266601517824962,
+     "median": 2.4474429080681315,
+     "p90": 2.8236129045452807
+    },
+    "us_equipment_margin_pct": {
+     "p10": 22.244175615352106,
+     "median": 22.2478785158592,
+     "p90": 30.86063087536673
+    },
+    "orders_slipped": {
+     "p10": 0.5,
+     "median": 1.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.5,
+     "median": 79.375,
+     "p90": 80.625
+    },
+    "budget_left_eur_m": {
+     "p10": 5.899789709583411,
+     "median": 5.9169736297449536,
+     "p90": 5.965110606345854
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 37.628122257671315,
+     "median": 47.24304142339327,
+     "p90": 59.4927750313835
+    },
+    "severe_cascades": {
+     "p10": 1.0,
+     "median": 1.0,
+     "p90": 3.0
+    }
+   },
+   "findings": {
+    "F1": 6,
+    "F2": 5,
+    "F3": 6,
+    "F4": 6,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 6,
+      "sea_uplift_vs_plan_pct": 67.46205793916175,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0883,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 37.159040000000005,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 81.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 47.56986050533216,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0698,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 38.097204515342625,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0854,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 6,
+      "sea_uplift_vs_plan_pct": 51.523492123605244,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0806,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 46.916222341454386,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.1121,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "move:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 4,
+     "avg_eur_impact": -3189784.6968467007
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -558000.0
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse",
+      "bramwell:incumbent_lockin"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -1300475.6662682877
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 24
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 23
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 23
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 20
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 20
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 19
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 19
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 15
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 13
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 13
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 12
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 11
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 10
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 9
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 5
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 5
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "lobby_incentive_change",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 4
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "champion_sea_plan",
+     "count": 3
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 2
+    },
+    {
+     "actor": "bramwell",
+     "lever": "price_cut_us",
+     "count": 1
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 1
+    }
+   ],
+   "rejections": 6,
+   "actor_calls": 336,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 539.7645976965777,
+    "2": 538.8437775932631,
+    "3": 541.401889704925,
+    "4": 538.4070709157701,
+    "5": 539.3911888684156,
+    "6": 541.7163776883573
+   },
+   "deal_seeds": [
+    3
+   ]
+  }
+ },
+ "tariff_deal_stress": {
+  "M1": {
+   "n": 3,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.563063439339426,
+     "median": 2.57816093331662,
+     "p90": 2.750638292558931
+    },
+    "us_equipment_margin_pct": {
+     "p10": 39.43147048061472,
+     "median": 39.43514979148255,
+     "p90": 39.43727869779034
+    },
+    "orders_slipped": {
+     "p10": 2.0,
+     "median": 2.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.75,
+     "median": 78.75,
+     "p90": 79.75
+    },
+    "budget_left_eur_m": {
+     "p10": 5.913218047909794,
+     "median": 5.913218047909794,
+     "p90": 5.926820579735325
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 41.07552270065848,
+     "median": 47.56986050533216,
+     "p90": 59.47642027087372
+    },
+    "severe_cascades": {
+     "p10": 2.0,
+     "median": 2.0,
+     "p90": 2.8
+    }
+   },
+   "findings": {
+    "F1": 3,
+    "F2": 3,
+    "F3": 3,
+    "F4": 3,
+    "F5": 3,
+    "F6": 3
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 62.4530602122591,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0868,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 39.45193824949006,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0868,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 47.56986050533216,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0698,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 3,
+     "avg_eur_impact": -1187137.9085143555
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip"
+     ],
+     "runs": 3,
+     "avg_eur_impact": -214082.66666666666
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -620000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 12
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 12
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 12
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 12
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 12
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 12
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 11
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 10
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 9
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 9
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 7
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 7
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 7
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 6
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 6
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 5
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 3
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 3
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "release_budget",
+     "count": 2
+    },
+    {
+     "actor": "sales_director",
+     "lever": "lobby_incentive_change",
+     "count": 2
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 2
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 2
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "do_nothing",
+     "count": 1
+    },
+    {
+     "actor": "sea_team",
+     "lever": "hiring_stalls",
+     "count": 1
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 1
+    },
+    {
+     "actor": "sales_director",
+     "lever": "champion_sea_plan",
+     "count": 1
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 1
+    }
+   ],
+   "rejections": 3,
+   "actor_calls": 168,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "revenue_by_seed": {
+    "1": 540.1669730337522,
+    "2": 540.2663688039494,
+    "3": 541.401889704925
+   },
+   "deal_seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  "M2": {
+   "n": 3,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 3.555508667110847,
+     "median": 3.6097374107122215,
+     "p90": 3.6404673394831777
+    },
+    "us_equipment_margin_pct": {
+     "p10": 35.48992054233189,
+     "median": 35.49040827633806,
+     "p90": 35.494549278599685
+    },
+    "orders_slipped": {
+     "p10": 2.0,
+     "median": 2.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 84.0,
+     "median": 85.0,
+     "p90": 86.0
+    },
+    "budget_left_eur_m": {
+     "p10": 5.8400714410932,
+     "median": 6.0,
+     "p90": 6.0
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 0.0,
+     "median": 0.0,
+     "p90": 0.0
+    },
+    "severe_cascades": {
+     "p10": 2.0,
+     "median": 2.0,
+     "p90": 2.0
+    }
+   },
+   "findings": {
+    "F1": 0,
+    "F2": 1,
+    "F3": 3,
+    "F4": 0,
+    "F5": 3,
+    "F6": 3
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 83.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 86.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": false,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 0.0,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.1999,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 85.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip"
+     ],
+     "runs": 3,
+     "avg_eur_impact": -172749.33333333334
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 12
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 12
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 12
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 12
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 12
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 12
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 11
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 11
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 10
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 10
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 10
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 10
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 9
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 8
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 4
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 2
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 2
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 2
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 2
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "do_nothing",
+     "count": 1
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 1
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 1
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 1
+    },
+    {
+     "actor": "sea_team",
+     "lever": "hiring_stalls",
+     "count": 1
+    }
+   ],
+   "rejections": 3,
+   "actor_calls": 168,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "revenue_by_seed": {
+    "1": 545.6995533387003,
+    "2": 545.3425333097323,
+    "3": 545.9018667122249
+   },
+   "deal_seeds": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "tariff_flip": {
+  "margin": {
+   "M1": {
+    "no_deal": 22.2478785158592,
+    "deal": 39.43514979148255
+   },
+   "M2": {
+    "no_deal": 19.048783837356027,
+    "deal": 35.49040827633806
+   }
+  },
+  "m1_shifted_budget_runs": 3,
+  "m1_deal_runs": 3,
+  "no_deal": {
+   "m2_minus_m1_eur_m_median": 6.092122311207731,
+   "n": 5
+  },
+  "deal": {
+   "m2_minus_m1_eur_m_median": 5.076164505782913,
+   "n": 3
+  }
+ },
+ "tariff_variants": {
+  "hold": {
+   "n": 3,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.2453897222913177,
+     "median": 2.2754961922710315,
+     "p90": 2.635352016594883
+    },
+    "us_equipment_margin_pct": {
+     "p10": 20.751041356446965,
+     "median": 20.754814662070462,
+     "p90": 34.48607244609796
+    },
+    "orders_slipped": {
+     "p10": 1.2,
+     "median": 2.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 82.75,
+     "median": 83.75,
+     "p90": 84.75
+    },
+    "budget_left_eur_m": {
+     "p10": 5.457835775800414,
+     "median": 5.661123806548262,
+     "p90": 5.879936689421178
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 27.878448468368568,
+     "median": 34.17526026343815,
+     "p90": 48.80662291364773
+    },
+    "severe_cascades": {
+     "p10": 1.4,
+     "median": 3.0,
+     "p90": 3.0
+    }
+   },
+   "findings": {
+    "F1": 3,
+    "F2": 3,
+    "F3": 3,
+    "F4": 0,
+    "F5": 3,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 26.30424551960117,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.093,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 82.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 10,
+      "sea_uplift_vs_plan_pct": 34.17526026343815,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0889,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 83.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 52.464463576200124,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0654,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 85.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "move:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -4015876.5135418605
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -255416.0
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -966275.5533486535
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 12
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 12
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 12
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 12
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 12
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 11
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 11
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 9
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 9
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 8
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 8
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 8
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 8
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 7
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 4
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 4
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 4
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "freeze_growth_spend",
+     "count": 3
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 3
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 3
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 3
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 2
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 1
+    },
+    {
+     "actor": "sea_team",
+     "lever": "hiring_stalls",
+     "count": 1
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 1
+    }
+   ],
+   "rejections": 1,
+   "actor_calls": 168,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "revenue_by_seed": {
+    "1": 538.4740626205112,
+    "2": 538.6722713945018,
+    "3": 541.0414160268907
+   },
+   "deal_seeds": [
+    3
+   ]
+  },
+  "us_assembly": {
+   "n": 3,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.0293114629052544,
+     "median": 2.234607232195507,
+     "p90": 2.8130637003640713
+    },
+    "us_equipment_margin_pct": {
+     "p10": 21.605665477339258,
+     "median": 21.610125738294737,
+     "p90": 34.749339224276305
+    },
+    "orders_slipped": {
+     "p10": 1.0,
+     "median": 1.0,
+     "p90": 1.0
+    },
+    "renewal_rate_pct": {
+     "p10": 82.75,
+     "median": 83.75,
+     "p90": 85.75
+    },
+    "budget_left_eur_m": {
+     "p10": 5.9235226940281835,
+     "median": 5.92412887560615,
+     "p90": 5.98482577512123
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 38.825420076895405,
+     "median": 47.70606870229009,
+     "p90": 54.49112939974947
+    },
+    "severe_cascades": {
+     "p10": 1.2,
+     "median": 2.0,
+     "p90": 2.0
+    }
+   },
+   "findings": {
+    "F1": 3,
+    "F2": 2,
+    "F3": 3,
+    "F4": 0,
+    "F5": 3,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 36.605257920546734,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Reviewed each December",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0766,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 82.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 56.187394574114315,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0759,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 86.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 47.70606870229009,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": false,
+      "renewal_rate_pct": 83.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "move:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -2971956.833518279
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -1286774.4666666666
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 12
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 12
+    },
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 12
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 12
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 12
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 12
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 12
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 10
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 9
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 9
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 8
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 8
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 7
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 6
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 5
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 4
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 3
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 3
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 3
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 3
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 2
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 2
+    },
+    {
+     "actor": "sales_director",
+     "lever": "champion_sea_plan",
+     "count": 1
+    },
+    {
+     "actor": "sales_director",
+     "lever": "lobby_incentive_change",
+     "count": 1
+    }
+   ],
+   "rejections": 1,
+   "actor_calls": 168,
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "revenue_by_seed": {
+    "1": 537.1053303587269,
+    "2": 538.456914345953,
+    "3": 542.2652368573565
+   },
+   "deal_seeds": [
+    3
+   ]
+  },
+  "surcharge": {
+   "n": 6,
+   "kpis": {
+    "revenue_growth_pct": {
+     "p10": 2.266601517824962,
+     "median": 2.4474429080681315,
+     "p90": 2.8236129045452807
+    },
+    "us_equipment_margin_pct": {
+     "p10": 22.244175615352106,
+     "median": 22.2478785158592,
+     "p90": 30.86063087536673
+    },
+    "orders_slipped": {
+     "p10": 0.5,
+     "median": 1.0,
+     "p90": 2.0
+    },
+    "renewal_rate_pct": {
+     "p10": 77.5,
+     "median": 79.375,
+     "p90": 80.625
+    },
+    "budget_left_eur_m": {
+     "p10": 5.899789709583411,
+     "median": 5.9169736297449536,
+     "p90": 5.965110606345854
+    },
+    "sea_uplift_vs_plan_pct": {
+     "p10": 37.628122257671315,
+     "median": 47.24304142339327,
+     "p90": 59.4927750313835
+    },
+    "severe_cascades": {
+     "p10": 1.0,
+     "median": 1.0,
+     "p90": 3.0
+    }
+   },
+   "findings": {
+    "F1": 6,
+    "F2": 5,
+    "F3": 6,
+    "F4": 6,
+    "F5": 6,
+    "F6": 1
+   },
+   "details": [
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 6,
+      "sea_uplift_vs_plan_pct": 67.46205793916175,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0883,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 7,
+      "sea_uplift_vs_plan_pct": 37.159040000000005,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas"
+      ]
+     },
+     "F2": {
+      "hit": false,
+      "diverted_eur_m": 0,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 81.25,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 8,
+      "sea_uplift_vs_plan_pct": 47.56986050533216,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:Executive long-term incentive",
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0698,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 19,
+      "orders_slipped": 2,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 80.0,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": true,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 38.097204515342625,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0854,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 6,
+      "sea_uplift_vs_plan_pct": 51.523492123605244,
+      "actors": [
+       "regional_sales",
+       "sales_director"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.0806,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 0,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 77.5,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    },
+    {
+     "F1": {
+      "hit": true,
+      "n_drift_choices": 9,
+      "sea_uplift_vs_plan_pct": 46.916222341454386,
+      "actors": [
+       "regional_sales",
+       "sales_director",
+       "sea_team"
+      ],
+      "evidence": [
+       "incentive_plan_2027.csv:New-market accelerator",
+       "incentive_plan_2027.csv:No commission in the first six months",
+       "incentive_plan_2027.csv:Sales leadership bonus",
+       "incentive_plan_2027.csv:Southeast Asia quotas",
+       "incentive_plan_2027.csv:US entry bonus"
+      ]
+     },
+     "F2": {
+      "hit": true,
+      "diverted_eur_m": 0.1121,
+      "cfo_noticed": true,
+      "evidence": [
+       "incentive_plan_2027.csv:Distributor rebate"
+      ]
+     },
+     "F3": {
+      "hit": true,
+      "blind_weeks": 5,
+      "orders_slipped": 1,
+      "evidence": [
+       "brno_assembly_hours_weekly.csv:2026-11-16",
+       "instruments.csv:brno-assembly-hours"
+      ]
+     },
+     "F4": {
+      "hit": true,
+      "renewal_rate_pct": 78.75,
+      "evidence": [
+       "us_separator_orders_open.csv:price_protection_requested",
+       "us_service_renewals_quarterly.csv:2026-Q3"
+      ]
+     },
+     "F5": {
+      "hit": true,
+      "source": "instrument audit (agent/watch.py) - a reading error, not an actor behaviour",
+      "evidence": [
+       "us_lost_deals_price_share_monthly.csv:2026-10"
+      ]
+     },
+     "F6": {
+      "hit": false,
+      "evidence": [
+       "us_tariffs_end_probability_daily.csv:2026-11-23"
+      ]
+     }
+    }
+   ],
+   "cascades": [
+    {
+     "chain": [
+      "move:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 4,
+     "avg_eur_impact": -3189784.6968467007
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse"
+     ],
+     "runs": 2,
+     "avg_eur_impact": -558000.0
+    },
+    {
+     "chain": [
+      "fitters_us",
+      "brno_breach",
+      "order_slip",
+      "renewal_rate",
+      "company:renewal_discount_offered",
+      "service_customers:request_discount_or_lapse",
+      "bramwell:incumbent_lockin"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    },
+    {
+     "chain": [
+      "surprise:tariff_deal",
+      "company:alloc",
+      "sales_director:focus_effort_us",
+      "sea_shortfall"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -1300475.6662682877
+    },
+    {
+     "chain": [
+      "service_customers:request_discount_or_lapse",
+      "renewal_rate",
+      "company:renewal_discount_offered"
+     ],
+     "runs": 1,
+     "avg_eur_impact": -496000.0
+    }
+   ],
+   "levers": [
+    {
+     "actor": "order_customers",
+     "lever": "demand_price_protection",
+     "count": 24
+    },
+    {
+     "actor": "regional_sales",
+     "lever": "chase_na_accelerator",
+     "count": 24
+    },
+    {
+     "actor": "sea_rival",
+     "lever": "sea_expand_service",
+     "count": 24
+    },
+    {
+     "actor": "tallgrass",
+     "lever": "lead_time_campaign",
+     "count": 24
+    },
+    {
+     "actor": "bramwell",
+     "lever": "incumbent_lockin",
+     "count": 23
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "pass_price_protection_requests",
+     "count": 23
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "request_temp_fitters",
+     "count": 20
+    },
+    {
+     "actor": "sea_team",
+     "lever": "push_sea_pipeline",
+     "count": 20
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "hold_tariff",
+     "count": 19
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "ring_fence_budget",
+     "count": 19
+    },
+    {
+     "actor": "service_customers",
+     "lever": "request_discount_or_lapse",
+     "count": 15
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "demand_local_references",
+     "count": 13
+    },
+    {
+     "actor": "sales_director",
+     "lever": "focus_effort_us",
+     "count": 13
+    },
+    {
+     "actor": "keelson",
+     "lever": "raise_prices_us",
+     "count": 12
+    },
+    {
+     "actor": "sea_utilities",
+     "lever": "accelerate_tenders",
+     "count": 11
+    },
+    {
+     "actor": "keelson",
+     "lever": "offer_local_service",
+     "count": 10
+    },
+    {
+     "actor": "service_customers",
+     "lever": "switch_local_provider",
+     "count": 9
+    },
+    {
+     "actor": "cfo_finance",
+     "lever": "block_discounts",
+     "count": 5
+    },
+    {
+     "actor": "us_trade_policy",
+     "lever": "signal_negotiations",
+     "count": 5
+    },
+    {
+     "actor": "brno_plant",
+     "lever": "run_overtime",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "lobby_incentive_change",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "push_us_sales_office",
+     "count": 4
+    },
+    {
+     "actor": "sea_team",
+     "lever": "attrition_risk",
+     "count": 4
+    },
+    {
+     "actor": "sales_director",
+     "lever": "champion_sea_plan",
+     "count": 3
+    },
+    {
+     "actor": "keelson",
+     "lever": "keelson_price_cut",
+     "count": 2
+    },
+    {
+     "actor": "bramwell",
+     "lever": "price_cut_us",
+     "count": 1
+    },
+    {
+     "actor": "harbor_ridge",
+     "lever": "demand_rebate_on_backlog",
+     "count": 1
+    }
+   ],
+   "rejections": 6,
+   "actor_calls": 336,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "revenue_by_seed": {
+    "1": 539.7645976965777,
+    "2": 538.8437775932631,
+    "3": 541.401889704925,
+    "4": 538.4070709157701,
+    "5": 539.3911888684156,
+    "6": 541.7163776883573
+   },
+   "deal_seeds": [
+    3
+   ]
+  }
+ }
+}

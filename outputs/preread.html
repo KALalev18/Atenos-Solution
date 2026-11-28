@@ -1,0 +1,598 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counterplay pre-read: Vireon spearhead</title>
+<style>
+body{font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{border-bottom:2px solid #e5e5e5;padding-bottom:.2rem;margin-top:2rem}
+blockquote{border-left:4px solid #b4232c;margin:0;padding:.2rem 1rem;background:#fbf3f3;font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:.5rem 0}td,th{border:1px solid #ddd;padding:5px 7px;vertical-align:top}
+th{background:#f5f5f5;text-align:left}code{background:#f2f2f2;padding:1px 4px;border-radius:3px;font-size:12px}
+small{color:#666}.mermaid{margin:1rem 0}
+@media (prefers-color-scheme: dark){body{background:#151515;color:#e8e8e8}th{background:#262626}td,th{border-color:#333}
+code{background:#262626}blockquote{background:#2a1818}}
+</style>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true});</script>
+</head><body><h1>Counterplay pre-read: the €6M spearhead</h1>
+<p><em>Vireon leadership team · prepared 2026-11-23 · simulated with Atenos' war-game loop (move → actors react → world updates → company responds → next round) · 6 runs per option × 4 rounds × 14 actors</em></p>
+<h2>1 · The move and the verdict</h2>
+<blockquote>
+<p>The move is putting the €6M 2027 spearhead budget into Southeast Asia (M1); this simulation does not predict outcomes, it exposes where the plan is weak.
+The incentive plan pulls the sales force away from the Southeast Asia bet, and it did so in 6 of 6 runs.
+Decide at the December 2026 incentive review to align the 2027 plan with the bet; after that review it is locked for the whole year.</p>
+</blockquote>
+<h2>2 · Top 5 blind spots</h2>
+<p><strong>1. Your 2027 incentive plan works against the SEA bet: 6/6 runs.</strong> Inside actors choose US-leaning levers 45 times across 6 runs; SEA delivers a median <strong>47%</strong> of its planned uplift. The sales director who wrote the SEA proposal is paid 60% on US growth; the 1.5× accelerator covers only North America; SEA hires earn nothing for six months; the exec LTI ignores SEA revenue.
+  - <em>Trace (run 2, round 2):</em> <strong>sales_director → focus_effort_us</strong> (0.6): “My 60% bonus depends on US bookings via Harbor Ridge, and the US service renewal rate is below tripwire. Concentrating effort on retaining and growing US accounts protects my payout and the exec vesting case, though Harbor Ridge volume is falling.” · evidence <code>incentive_plan_2027.csv:Sales leadership bonus, harbor_ridge_monthly.csv:volume_growth_yoy_pct, decisions.csv:spearhead-southeast-asia</code>
+  - <em>Trace (run 1, round 1):</em> <strong>regional_sales → chase_na_accelerator</strong> (0.8): “My commission accelerator pays 1.5x only on North American bookings, and SEA has flat quotas with no accelerator. Harbor Ridge is down YoY, so I should push NA deals hard while the accelerator is the best payoff available to me.” · evidence <code>incentive_plan_2027.csv:New-market accelerator, incentive_plan_2027.csv:Southeast Asia quotas, harbor_ridge_monthly.csv:volume_growth_yoy_pct, spearhead_budget.csv:Total</code>
+  - <em>Evidence:</em> <code>incentive_plan_2027.csv</code> rows <em>Sales leadership bonus, US entry bonus, New-market accelerator, Southeast Asia quotas, Southeast Asia new hires, Executive long-term incentive, Review</em></p>
+<p><strong>2. The Brno tripwire already fired, and leadership's instrument sees it ~5 weeks late (up to 19): 6/6 runs.</strong> Weekly data: 372 (9 Nov), 368 (16 Nov), 376 planned (23 Nov) against the 400 tripwire; the decision record still says “armed, last reading 410”. Leadership's 31-day instrument reads Brno again around 20 Dec, so temporary fitters arrive mid-January, while 11 orders (€6.2M) ship from 30 Nov to 26 Mar. When plant overtime briefly lifts hours above 400 on a reading day, a later fitter loss stays invisible until the March reading. Late or cancelled orders per run (M1): [0, 1, 1, 1, 2, 2]. Tallgrass sells 8-week lead times.
+  - <em>Trace (run 1, round 1):</em> <strong>brno_plant → request_temp_fitters</strong> (1.0): “Hours fell to 368 vs 400 commitment and one more fitter left; 8,120 hours are due by March. Overtime alone (max 60h/wk) cannot close the gap, so temps need approval now given ~4-week lead time.” · evidence <code>brno_assembly_hours_weekly.csv:2026-11-16, us_separator_orders_open.csv:assembly_hours_planned, assumptions.csv:brno-hours, instruments.csv:brno-assembly-hours</code>
+  - <em>Evidence:</em> <code>brno_assembly_hours_weekly.csv:2026-11-09/16/23</code>, <code>instruments.csv:brno-assembly-hours (every 31 days)</code>, <code>decisions.csv:brno-assembly</code>, <code>events_log.csv:2026-05-14</code></p>
+<p><strong>3. Surcharge → price protection → service lapses is one cascade: 6/6 runs.</strong> Median 2027 US renewal rate <strong>79%</strong> (tripwire 90%). Two of the four price-protection customers (Brindlemoor, Rushholt) have service contracts up on 4 and 20 December. And the surcharge is taxed: Harbor Ridge's 23% commission and the 15% duty are charged on it too, so a 12% surcharge only lifts the separator margin from 18% to 24.7%; getting back to 31% needs <strong>26%</strong>.
+  - <em>Trace (run 1, round 1):</em> <strong>order_customers → demand_price_protection</strong> (0.8): “Four of eleven customers already requested protection and none has been granted. Insisting now, with Brindlemoor and Rushholt renewals pending, protects margin while keeping equipment on schedule and avoiding a switch to 8-week Tallgrass.” · evidence <code>us_separator_orders_open.csv:price_protection_requested, us_service_contract_renewals.csv:Brindlemoor Regional Water Utility, events_log.csv:offers 8-week lead times, us_pipeline_deals.csv:Lead time</code>
+  - <em>Trace (run 1, round 2):</em> <strong>service_customers → request_discount_or_lapse</strong> (0.5): “Vireon's 12% surcharge and 113.4 separator price index against local competitors make list-price renewals costly. Requesting a discount with lapse threat, as peers did, is the main lever to cut costs while I keep service reliability in view.” · evidence <code>price_position_monthly.csv:surcharge demo-env, us_service_renewals_quarterly.csv:2026-Q3, us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary, events_log.csv:offers 8-week lead times</code>
+  - <em>Evidence:</em> <code>us_separator_orders_open.csv:price_protection_requested</code>, <code>us_service_contract_renewals.csv:2026-Q4</code>, <code>company_profile.csv:Harbor Ridge commercial model</code></p>
+<p><strong>4. The Harbor Ridge rebate is paid from the spearhead's own budget: 5/6 runs.</strong> Shipping the backlog triggers the 3% growth rebate; median budget left <strong>€5.92M</strong> of €6M. Small in M1, larger in every scenario where the US recovers (the US spearhead and a tariff deal). The CFO actor flagged and ring-fenced it in 6/6 runs, but only after the first rebate had been drawn; the plan as written still routes it through the growth budget.
+  - <em>Trace (run 1, round 2):</em> <strong>cfo_finance → ring_fence_budget</strong> (0.5): “Harbor Ridge rebate (€88k) is funded from the international growth budget, distorting the honest budget and masking margin erosion. Ring-fencing it separately restores transparency while the US margin falls toward 18% at 15% duty.” · evidence <code>incentive_plan_2027.csv:paid from the international growth budget, incentive_plan_2027.csv:Distributor rebate, us_separator_orders_open.csv:margin_pct_at_15pct, assumptions.csv:us-tariff</code>
+  - <em>Evidence:</em> <code>incentive_plan_2027.csv:Distributor rebate</code>, <code>harbor_ridge_monthly.csv:quarterly_growth_rebate_eur</code></p>
+<p><strong>5. A 27% tariff-end chance is not a 0% chance, and the deal removes the proposal's main reason for skipping the US.</strong> The deal surfaced in 1/6 normal runs. Forced into every run (the demo environment scripts a deal for January 2027), M1's US equipment margin goes from <strong>22% to 39%</strong>: the premise that the 15% tariff makes the US uncompetitive disappears and the proposal's own revisit rule (duty &lt; 5%) fires. Without a pre-agreed contingency, leadership moved €2M to the US in 3/3 runs, but only at the next quarterly review, a quarter after the deal. (In this model the US option out-earns SEA with or without the deal: +6.1 €M vs +5.1 €M, mainly because the 2027 incentive plan pays people to sell the US; see section 6.)
+  - <em>Evidence:</em> <code>us_tariffs_end_probability_daily.csv:2026-11-23</code> (27%), <code>instruments.csv:tariffs-end-probability</code> (revisit at 70%), README (scripted Jan/Feb 2027)</p>
+<h2>3 · Decision points with dates</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Decide</th>
+<th>Owner</th>
+<th>If you don't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>This week</strong> (first order ships 30 Nov)</td>
+<td>Approve 2 temporary fitters + overtime for Brno; switch the Brno instrument to weekly</td>
+<td>Aino Niemi (COO)</td>
+<td>Leadership sees the breach ~20 Dec; fitters productive mid-Jan</td>
+</tr>
+<tr>
+<td><strong>Before 4 Dec</strong> (Brindlemoor renewal)</td>
+<td>Price protection for the 4 requesting customers, paired with renewals at list</td>
+<td>Jonas Lehto (CCO) + Oskari Laine</td>
+<td>Price-protection customers are also service customers; renewals slide further below 90%</td>
+</tr>
+<tr>
+<td><strong>December 2026 incentive review</strong></td>
+<td>Realign the 2027 plan: accelerator to SEA, SEA hires commissioned from month one, director bonus on group growth, SEA in the LTI</td>
+<td>Elina Kallio (CEO) + Sales Director</td>
+<td>Plan is locked for all of 2027; the SEA bet runs against its own sales force</td>
+</tr>
+<tr>
+<td><strong>Before the 2027 budget release</strong></td>
+<td>Pay the Harbor Ridge rebate from US channel margin, not the growth budget</td>
+<td>Mikko Saar (CFO)</td>
+<td>Every US recovery quietly shrinks the spearhead</td>
+</tr>
+<tr>
+<td><strong>Now, triggered later</strong></td>
+<td>Pre-agree the tariff-deal contingency: drop surcharges, move €2M of unspent spearhead to the US</td>
+<td>Leadership team</td>
+<td>A January deal forces a rushed re-decision</td>
+</tr>
+</tbody>
+</table>
+<h2>4 · Signals to watch (Vireon's own instruments, read from the raw data on 2026-11-23)</h2>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Threshold (revisit)</th>
+<th>Data says</th>
+<th>Official reading</th>
+<th>Gap?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tariff-rate</td>
+<td>Tariff reaches 10%</td>
+<td>15 percent (not holding)</td>
+<td>15 (not holding, 2026-10-21)</td>
+<td></td>
+</tr>
+<tr>
+<td>brno-assembly-hours</td>
+<td>Below 400 hours a week</td>
+<td>376 hours per week (weakened) · weekly (plan); fitters on US orders 10</td>
+<td>410 (holding, 2026-10-19)</td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td>renewals</td>
+<td>Fewer than 90% renew</td>
+<td>84.2 percent (weakened) · current quarter so far: 9 of 11 renewed at list</td>
+<td>84 (weakened, 2026-10-16)</td>
+<td></td>
+</tr>
+<tr>
+<td>us-duty-rate</td>
+<td>Below 5% (proposal)</td>
+<td>15 percent of customs value (holding)</td>
+<td>15.1 (holding, 2026-11-04)</td>
+<td></td>
+</tr>
+<tr>
+<td>tariffs-end-probability</td>
+<td>Above 70% (proposal)</td>
+<td>27 percent probability (holding)</td>
+<td>31 (holding, 2026-11-15)</td>
+<td></td>
+</tr>
+<tr>
+<td>lost-on-price</td>
+<td>Below 20% (proposal)</td>
+<td>42.9 percent of lost deals (holding) · trailing 12 months 42.7%</td>
+<td>30 (weakened, 2026-11-04)</td>
+<td><strong>YES</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>New instruments the simulation says are missing:</strong></p>
+<ul>
+<li><strong>Brno US hours, weekly</strong> (not every 31 days); trip at &lt; 400 for one week → pre-agreed playbook (overtime + 2 temps).</li>
+<li><strong>Lost-on-price, trailing 12 months</strong> (43%) instead of the latest month (30% in October was a one-month dip; November MTD is 42.9%).</li>
+<li><strong>Effort mix tracker:</strong> share of sales hours and pipeline adds in SEA vs North America, monthly. It is the earliest sign of incentive drift.</li>
+<li><strong>Growth-budget leakage:</strong> € drawn from the international growth budget by anything other than the spearhead (the Harbor Ridge rebate today).</li>
+<li><strong>Price-protection × service overlap list:</strong> customers who asked for price protection and whose service contract is due within 90 days.</li>
+</ul>
+<h2>5 · Contingencies (already simulated)</h2>
+<table>
+<thead>
+<tr>
+<th>If signal</th>
+<th>crosses</th>
+<th>Play</th>
+<th>Simulated result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brno US hours (weekly)</td>
+<td>&lt; 400</td>
+<td>Overtime + 2 temp fitters at once</td>
+<td>Late/cancelled orders per run: M1 [0, 1, 1, 1, 2, 2] → M4 [0, 0, 0, 0, 0, 0]</td>
+</tr>
+<tr>
+<td>Tariff-end probability / duty</td>
+<td>&gt; 70% / &lt; 5%</td>
+<td>Drop surcharges; move €2M unspent to the US (pre-agreed, no quarter's lag)</td>
+<td>M1 US equipment margin 22% → 39% with the deal; without a contingency the shift happened in 3/3 runs</td>
+</tr>
+<tr>
+<td>US service renewals</td>
+<td>&lt; 90%</td>
+<td>Targeted renewal offer to the price-protection overlap accounts</td>
+<td>Renewal median M1 79% → M4 82%</td>
+</tr>
+<tr>
+<td>The open tariff response (sub-move inside M1)</td>
+<td>now</td>
+<td>hold / 12% surcharge / US final assembly</td>
+<td>hold: margin 20.8%, renewals 84%, growth 2.28% · surcharge: margin 22.2%, renewals 79%, growth 2.45% · us_assembly: margin 21.6%, renewals 84%, growth 2.23%</td>
+</tr>
+</tbody>
+</table>
+<h2>6 · Compare the options (median, P10 to P90 over runs)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>M1</strong> SEA spearhead as proposed</th>
+<th><strong>M2</strong> US spearhead</th>
+<th><strong>M3</strong> Split €3M / €3M</th>
+<th><strong>M4</strong> SEA spearhead + simulator fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue growth 2027 vs last 12 m (%)</td>
+<td><strong>2.4%</strong> <small>(2.3% to 2.8%)</small></td>
+<td><strong>3.6%</strong> <small>(3.3% to 3.9%)</small></td>
+<td><strong>2.5%</strong> <small>(2.4% to 3.1%)</small></td>
+<td><strong>2.8%</strong> <small>(2.7% to 3.2%)</small></td>
+</tr>
+<tr>
+<td>US equipment margin (%)</td>
+<td><strong>22.2%</strong> <small>(22.2% to 30.9%)</small></td>
+<td><strong>19.0%</strong> <small>(19.0% to 27.3%)</small></td>
+<td><strong>22.3%</strong> <small>(22.2% to 30.9%)</small></td>
+<td><strong>22.1%</strong> <small>(22.1% to 30.7%)</small></td>
+</tr>
+<tr>
+<td>Open US orders late/cancelled (of 11) (#)</td>
+<td><strong>1.0</strong> <small>(0.5 to 2.0)</small></td>
+<td><strong>1.0</strong> <small>(0.5 to 2.0)</small></td>
+<td><strong>1.0</strong> <small>(0.5 to 1.0)</small></td>
+<td><strong>0.0</strong> <small>(0.0 to 0.0)</small></td>
+</tr>
+<tr>
+<td>US service renewal rate 2027 (%)</td>
+<td><strong>79.4%</strong> <small>(77.5% to 80.6%)</small></td>
+<td><strong>82.5%</strong> <small>(82.5% to 86.2%)</small></td>
+<td><strong>78.8%</strong> <small>(77.5% to 80.6%)</small></td>
+<td><strong>82.5%</strong> <small>(77.5% to 85.0%)</small></td>
+</tr>
+<tr>
+<td>Spearhead budget left (after diversions) (€M)</td>
+<td><strong>5.92</strong> <small>(5.90 to 5.97)</small></td>
+<td><strong>6.00</strong> <small>(5.42 to 6.00)</small></td>
+<td><strong>5.67</strong> <small>(5.54 to 6.00)</small></td>
+<td><strong>6.00</strong> <small>(6.00 to 6.00)</small></td>
+</tr>
+<tr>
+<td>SEA uplift delivered vs plan (%)</td>
+<td><strong>47.2%</strong> <small>(37.6% to 59.5%)</small></td>
+<td><strong>0.0%</strong> <small>(0.0% to 0.0%)</small></td>
+<td><strong>32.5%</strong> <small>(24.8% to 48.2%)</small></td>
+<td><strong>79.5%</strong> <small>(76.6% to 83.8%)</small></td>
+</tr>
+<tr>
+<td>Severe cascades per run (#)</td>
+<td><strong>1.0</strong> <small>(1.0 to 3.0)</small></td>
+<td><strong>0.5</strong> <small>(0.0 to 2.0)</small></td>
+<td><strong>2.0</strong> <small>(1.0 to 2.0)</small></td>
+<td><strong>1.0</strong> <small>(0.0 to 1.0)</small></td>
+</tr>
+<tr>
+<td>Findings 1-4 hit (runs)</td>
+<td>23/24</td>
+<td>8/24</td>
+<td>22/24</td>
+<td>2/24</td>
+</tr>
+</tbody>
+</table>
+<p><em>Read with care:</em> the absolute revenue gap between options depends on assumed uplift curves (appendix B: <code>sea_uplift_full_eur_m</code>, <code>us_uplift_full_eur_m</code>). What is robust across runs is <strong>why</strong> the options differ: under the 2027 plan as drafted, inside actors move effort to the US in every M1/M3 run, so the US option benefits from a sales force already paid to sell it, and the SEA option delivers about half its plan until the plan is realigned (M4).</p>
+<p><strong>How to strengthen each option</strong> (fixes for weaknesses found in ≥ half the runs):</p>
+<ul>
+<li><strong>M1 SEA spearhead as proposed:</strong> Incentive plan pulls the sales force away from the SEA bet (6/6) → <em>At the December 2026 review: extend the 1.5x accelerator to SEA, pay SEA new hires commission from month one, count group/SEA growth in the sales director's bonus and SEA revenue in the exec LTI</em>; Harbor Ridge rebate is paid out of the spearhead's own budget (5/6) → <em>Pay the Harbor Ridge rebate from the US channel margin, not the international growth budget</em>; Brno tripwire fired weeks before leadership's instrument could see it (6/6) → <em>Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach</em>; Surcharge -&gt; price protection -&gt; service lapses are one cascade, not three issues (6/6) → <em>Grant price protection to the 4 requesting customers and pair it with service renewals at list</em></li>
+<li><strong>M2 US spearhead:</strong> Brno tripwire fired weeks before leadership's instrument could see it (6/6) → <em>Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach</em></li>
+<li><strong>M3 Split €3M / €3M:</strong> Incentive plan pulls the sales force away from the SEA bet (6/6) → <em>At the December 2026 review: extend the 1.5x accelerator to SEA, pay SEA new hires commission from month one, count group/SEA growth in the sales director's bonus and SEA revenue in the exec LTI</em>; Harbor Ridge rebate is paid out of the spearhead's own budget (4/6) → <em>Pay the Harbor Ridge rebate from the US channel margin, not the international growth budget</em>; Brno tripwire fired weeks before leadership's instrument could see it (6/6) → <em>Read Brno US hours weekly (not every 31 days) with a pre-agreed playbook: overtime + 2 temp fitters on first breach</em>; Surcharge -&gt; price protection -&gt; service lapses are one cascade, not three issues (6/6) → <em>Grant price protection to the 4 requesting customers and pair it with service renewals at list</em></li>
+</ul>
+<p><strong>M4 = M1 + the simulator's fixes, re-simulated:</strong> realign_incentives, rebate_out_of_growth_budget, weekly_brno_instrument, price_protect_overlap, tariff_contingency. SEA uplift vs plan 47% → 80%, growth 2.45% → 2.84%, budget left €5.92M → €6.00M.</p>
+<h2>7 · The three most frequent severe cascades (M1)</h2>
+<p><strong>1. MOVE: spearhead allocation → sales director: focus effort us → SEA uplift below plan</strong>: 4/6 runs</p>
+<pre class="mermaid">flowchart LR
+  n0[&quot;MOVE: spearhead allocation&quot;]
+  n1[&quot;sales director: focus effort us&quot;]
+  n2[&quot;SEA uplift below plan&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+</pre>
+<p><strong>2. Fitters leave → Brno US hours &lt; 400 → US order ships late → US service renewals fall → COMPANY: renewal discount offered → service customers: request discount or lapse</strong>: 2/6 runs</p>
+<pre class="mermaid">flowchart LR
+  n0[&quot;Fitters leave&quot;]
+  n1[&quot;Brno US hours &lt; 400&quot;]
+  n2[&quot;US order ships late&quot;]
+  n3[&quot;US service renewals fall&quot;]
+  n4[&quot;COMPANY: renewal discount offered&quot;]
+  n5[&quot;service customers: request discount or lapse&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3
+  n3 --&gt; n4
+  n4 --&gt; n5
+</pre>
+<p><strong>3. SURPRISE tariff deal → COMPANY: spearhead allocation → sales director: focus effort us → SEA uplift below plan</strong>: 1/6 runs</p>
+<pre class="mermaid">flowchart LR
+  n0[&quot;SURPRISE tariff deal&quot;]
+  n1[&quot;COMPANY: spearhead allocation&quot;]
+  n2[&quot;sales director: focus effort us&quot;]
+  n3[&quot;SEA uplift below plan&quot;]
+  n0 --&gt; n1
+  n1 --&gt; n2
+  n2 --&gt; n3
+</pre>
+<h2>8 · Ablation: what you see if you only war-game the outside</h2>
+<p>Outside-only = the 9 outside actors, with the company's own side taken from its official dashboard (Brno at the 410 reading, the growth budget as a clean €6M, no incentive plan in play).</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Outside only</th>
+<th>Outside + inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incentive plan pulls the sales force away from the SEA bet</td>
+<td>0/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Harbor Ridge rebate is paid out of the spearhead's own budget</td>
+<td>0/6</td>
+<td>5/6</td>
+</tr>
+<tr>
+<td>Brno tripwire fired weeks before leadership's instrument could see it</td>
+<td>0/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>Surcharge -&gt; price protection -&gt; service lapses are one cascade, not three issues</td>
+<td>6/6</td>
+<td>6/6</td>
+</tr>
+<tr>
+<td>A low-probability tariff deal flips the SEA-vs-US logic</td>
+<td>1/6</td>
+<td>1/6</td>
+</tr>
+</tbody>
+</table>
+<p>Outside-only median SEA uplift: 80% of plan (vs 47% with the inside simulated). The outside-only view tells the leadership team the plan works as written. Findings 1-3 only exist because the inside is simulated.</p>
+<hr />
+<h2>Appendix</h2>
+<h3>A. Actor cards (every incentive cites a data row)</h3>
+<p><strong>bramwell</strong> (outside): Bramwell Fluid Controls, US incumbent supplier. Levers: <code>incumbent_lockin, price_cut_us, raise_prices_us, do_nothing</code>
+  - Often wins on incumbent relationship and lead time · <code>us_pipeline_deals.csv:Bramwell Fluid Controls</code>
+  - Some Vireon service customers already switched to local service providers · <code>us_service_contract_renewals.csv:Switched to a local service provider</code>
+<strong>brno_plant</strong> (inside): Brno plant management and separator fitters. Levers: <code>run_overtime, request_temp_fitters, ask_tampere_help, accept_slippage, do_nothing</code>
+  - Committed to at least 400 assembly hours a week on US orders · <code>assumptions.csv:brno-hours</code>
+  - Two fitters left in November; US hours 372 and 368, 376 planned · <code>brno_assembly_hours_weekly.csv:2026-11-16</code>
+  - 11 open US orders need 8,120 assembly hours by 26 March 2027 · <code>us_separator_orders_open.csv:assembly_hours_planned</code>
+  - The leadership instrument still reads 410 hours (31-day cadence) · <code>instrument_readings.csv:Two fitters leave Brno in November</code>
+<strong>cfo_finance</strong> (inside): CFO Mikko Saar and finance. Levers: <code>block_discounts, freeze_growth_spend, ring_fence_budget, release_budget, do_nothing</code>
+  - Owns the assumption that the US tariff stays below 10%; it is not holding · <code>assumptions.csv:us-tariff</code>
+  - US separator margin falls from 31% to 18% at 15% duty if list prices hold · <code>us_separator_orders_open.csv:margin_pct_at_15pct</code>
+  - The Harbor Ridge rebate is paid from the international growth budget · <code>incentive_plan_2027.csv:paid from the international growth budget</code>
+  - Renewal policy: no discounts · <code>decisions.csv:Renew US lifecycle service contracts at list price</code>
+<strong>harbor_ridge</strong> (outside): Harbor Ridge, Vireon's exclusive US distributor. Levers: <code>push_competitor_lines, pass_price_protection_requests, demand_rebate_on_backlog, support_vireon_push, do_nothing</code>
+  - Earns a 23% commission on list value, so it also earns 23% of any surcharge · <code>company_profile.csv:Harbor Ridge commercial model</code>
+  - Gets a 3% rebate on year-on-year US volume growth; mostly zero since the tariffs · <code>harbor_ridge_monthly.csv:quarterly_growth_rebate_eur</code>
+  - The rebate is paid from Vireon's international growth budget · <code>incentive_plan_2027.csv:Distributor rebate</code>
+  - Four of the eleven open separator customers asked it for price protection · <code>events_log.csv:four of the eleven open separator customers ask for price protection</code>
+  - Vireon's sales director gets a bonus for opening Vireon's own US sales office in 2027, a rival channel · <code>incentive_plan_2027.csv:US entry bonus</code>
+<strong>keelson</strong> (outside): Keelson Metering, US dosing-pump maker. Levers: <code>keelson_price_cut, raise_prices_us, offer_local_service, do_nothing</code>
+  - Wins the most US deals from Vireon on price · <code>us_pipeline_deals.csv:Keelson Metering</code>
+  - Raised US prices about 1.5% in 2025 while Vireon paid 15% duty · <code>events_log.csv:Tallgrass Pump Works, Keelson Metering</code>
+  - Vireon's US dosing pumps carry a 12% surcharge; price index 110 vs local competitors · <code>price_position_monthly.csv:surcharge demo-env</code>
+<strong>order_customers</strong> (outside): The 11 US customers with open separator orders (4 asked for price protection: Juniper Reach Poultry Processing, Brindlemoor Regional Water Utility, Juniper Reach Wastewater Commission, Rushholt Produce Packers). Levers: <code>demand_price_protection, cancel_order, switch_next_order, do_nothing</code>
+  - Four of eleven asked for price protection when the tariff rose to 15% · <code>us_separator_orders_open.csv:price_protection_requested</code>
+  - Brindlemoor and Rushholt also have Vireon service contracts up for renewal in December 2026 · <code>us_service_contract_renewals.csv:Brindlemoor Regional Water Utility</code>
+  - Tallgrass offers 8-week lead times · <code>events_log.csv:offers 8-week lead times</code>
+  - Lead time is a top reason US deals are lost · <code>us_pipeline_deals.csv:Lead time</code>
+<strong>regional_sales</strong> (inside): Vireon's regional sales teams (account managers who can sell into several regions). Levers: <code>chase_na_accelerator, support_sea_deals, do_nothing</code>
+  - 1.5x commission accelerator applies only to bookings in North America · <code>incentive_plan_2027.csv:New-market accelerator</code>
+  - Southeast Asia teams have flat quotas with standard commission and no accelerator · <code>incentive_plan_2027.csv:Southeast Asia quotas</code>
+<strong>sales_director</strong> (inside): Vireon's Sales Director (author of the SEA spearhead proposal). Levers: <code>focus_effort_us, push_us_sales_office, champion_sea_plan, lobby_incentive_change, do_nothing</code>
+  - 2027 bonus: 60% on US bookings growth through Harbor Ridge, 40% on group bookings · <code>incentive_plan_2027.csv:Sales leadership bonus</code>
+  - One-time bonus of three months' salary if Vireon opens its own US sales office in 2027 · <code>incentive_plan_2027.csv:US entry bonus</code>
+  - Proposed putting the whole €6M into Southeast Asia · <code>decisions.csv:spearhead-southeast-asia</code>
+  - Leadership share awards vest only if the Americas reach 25% of group revenue by 2028; SEA does not count · <code>incentive_plan_2027.csv:Executive long-term incentive</code>
+  - The plan is reviewed each December and changes only at the start of a fiscal year · <code>incentive_plan_2027.csv:Reviewed each December</code>
+<strong>sea_rival</strong> (outside): The regional pump maker in Southeast Asia. Levers: <code>sea_price_cut, sea_expand_service, poach_sea_staff, do_nothing</code>
+  - Opened a service centre in Ho Chi Minh City in February 2026 · <code>events_log.csv:regional pump maker opens a service centre in Ho Chi Minh City</code>
+  - Vireon is priced at par in SEA and pays 0-5% tariffs there · <code>spearhead_market_comparison.csv:At par</code>
+  - Vireon plans €2.5M for sales teams in Singapore, Jakarta and Ho Chi Minh City · <code>spearhead_budget.csv:Sales team expansion</code>
+<strong>sea_team</strong> (inside): Singapore team and the planned new hires in Singapore, Jakarta and Ho Chi Minh City. Levers: <code>hiring_stalls, attrition_risk, push_sea_pipeline, do_nothing</code>
+  - New hires in Southeast Asia earn no commission in their first six months · <code>incentive_plan_2027.csv:No commission in the first six months</code>
+  - Flat quotas, standard commission, no new-market accelerator · <code>incentive_plan_2027.csv:Southeast Asia quotas</code>
+  - Team grew 21 -&gt; 27 in 2026 · <code>headcount_monthly.csv:Singapore</code>
+  - Regional rival opened a service centre in Ho Chi Minh City · <code>events_log.csv:Ho Chi Minh City</code>
+<strong>sea_utilities</strong> (outside): Southeast Asian water utilities and food processors (buyers). Levers: <code>accelerate_tenders, demand_local_references, delay_capex, do_nothing</code>
+  - Dosing-pump market growing 8-11% a year · <code>dosing_pump_market_annual.csv:Southeast Asia</code>
+  - A regional maker now offers local service from Ho Chi Minh City · <code>events_log.csv:service centre in Ho Chi Minh City</code>
+  - Vireon plans €0.8M of application engineering for local water utilities · <code>spearhead_budget.csv:Application engineering</code>
+<strong>service_customers</strong> (outside): US lifecycle-service contract customers (about 80 contracts, ~20 due a quarter). Levers: <code>request_discount_or_lapse, switch_local_provider, renew_quietly, do_nothing</code>
+  - Q3 2026: three of 19 asked for a discount and let their contracts lapse (84% renewal) · <code>us_service_renewals_quarterly.csv:2026-Q3</code>
+  - Q4 2026: Rookmere Regional Water Utility lapsed after a discount request; Fenmoor Water Authority in negotiation · <code>us_service_contract_renewals.csv:Asked for a discount; renewal open past its anniversary</code>
+  - Vireon's policy is to renew at list price, no discounts · <code>decisions.csv:renew-service-contracts</code>
+<strong>tallgrass</strong> (outside): Tallgrass Pump Works, US pump and equipment maker. Levers: <code>lead_time_campaign, price_cut_us, raise_prices_us, do_nothing</code>
+  - Opened a second US plant and offers 8-week lead times · <code>events_log.csv:Tallgrass Pump Works opens a second US plant</code>
+  - Beats Vireon on price and on lead time in lost US deals · <code>us_pipeline_deals.csv:Tallgrass Pump Works</code>
+  - Local makers raised US list prices under the tariff umbrella in 2025 and 2026 · <code>events_log.csv:Local US pump makers raise list prices about 2%</code>
+<strong>us_trade_policy</strong> (outside): US trade policy (the tariff on EU goods). Levers: <code>hold_tariff, signal_negotiations, escalate_tariff, do_nothing</code>
+  - Tariff on EU process equipment rose 5% -&gt; 15% on 1 November 2026 · <code>tariff_schedule.csv:Carve-out ends</code>
+  - Prediction market: 27% that US tariffs on EU goods end within 12 months (23 Nov 2026) · <code>us_tariffs_end_probability_daily.csv:2026-11-23</code>
+  - History: tariff rounds in May 2025, Sep 2025, Aug 2026, Nov 2026 · <code>events_log.csv:US-EU framework announced</code></p>
+<h3>B. Assumptions the data does not pin down (flagged)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>done_share_final_assembly</td>
+<td>0.75</td>
+<td>status 'in final assembly' -&gt; 75% of planned hours already worked</td>
+</tr>
+<tr>
+<td>done_share_in_assembly</td>
+<td>0.35</td>
+<td>status 'in assembly' -&gt; 35% of planned hours already worked</td>
+</tr>
+<tr>
+<td>overtime_max_hours_week</td>
+<td>60</td>
+<td>max sustainable US overtime (Brno peak in data: 16 h/wk)</td>
+</tr>
+<tr>
+<td>tampere_hours_week</td>
+<td>160</td>
+<td>Tampere can lend 4 fitters (160 h/wk) to US orders at the cost of EU orders</td>
+</tr>
+<tr>
+<td>temp_fitter_lag_weeks</td>
+<td>4</td>
+<td>time to hire + train a temporary fitter</td>
+</tr>
+<tr>
+<td>lead_time_volume_penalty_per_slip</td>
+<td>0.012</td>
+<td>each slipped order costs 1.2% of next-quarter US separator volume (lead time = 18% of US losses, us_pipeline_deals.csv)</td>
+</tr>
+<tr>
+<td>sea_low_growth</td>
+<td>0.06</td>
+<td>surprise: SEA demand below the proposal's 8% floor</td>
+</tr>
+<tr>
+<td>renewal_discount_pct</td>
+<td>10</td>
+<td>size of a renewal discount if offered</td>
+</tr>
+<tr>
+<td>sea_uplift_full_eur_m</td>
+<td>5.8</td>
+<td>full €6M SEA plan executed as written adds ~€5.8M revenue in 2027 (15 hires x €0.8M/yr after 6-month ramp + partners/marketing; SEA revenue/head = €32.1M/27)</td>
+</tr>
+<tr>
+<td>sea_uplift_ramp</td>
+<td>0</td>
+<td>quarterly ramp 7/17/31/45% of the 2027 uplift</td>
+</tr>
+<tr>
+<td>us_uplift_full_eur_m</td>
+<td>5.2</td>
+<td>€6M US plan (own office + price response + early assembly) adds ~€5.2M in 2027 before channel conflict; US is 3.7x the SEA market but grows half as fast</td>
+</tr>
+<tr>
+<td>us_assembly_duty_base</td>
+<td>0.55</td>
+<td>US final assembly: duty only on imported modules (~55% of list)</td>
+</tr>
+<tr>
+<td>us_assembly_cost_eur</td>
+<td>1.5e+06</td>
+<td>one-off cost to bring US final assembly forward</td>
+</tr>
+<tr>
+<td>sea_low_demand_prob</td>
+<td>0.1</td>
+<td>chance SEA growth falls below 8% in 2027</td>
+</tr>
+<tr>
+<td>scripted tariff events</td>
+<td>2027-01-15 deal, 2027-02-01 end</td>
+<td>README says Jan/Feb 2027; days assumed</td>
+</tr>
+</tbody>
+</table>
+<h3>C. Data-derived parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>commission_pct</td>
+<td>23</td>
+<td>company_profile.csv: Harbor Ridge commercial model (23% on list value)</td>
+</tr>
+<tr>
+<td>cogs_ratio_separators</td>
+<td>0.4813</td>
+<td>us_separator_orders_open.csv: COGS / list (reproduces 31%-&gt;18%)</td>
+</tr>
+<tr>
+<td>cogs_ratio_dosing</td>
+<td>0.5</td>
+<td>us_equipment_margin_monthly.csv 2026-10: COGS / pre-surcharge list</td>
+</tr>
+<tr>
+<td>cogs_ratio_process</td>
+<td>0.523</td>
+<td>us_equipment_margin_monthly.csv 2026-10: COGS / pre-surcharge list</td>
+</tr>
+<tr>
+<td>hours_per_fitter_week</td>
+<td>40</td>
+<td>brno_assembly_hours_weekly.csv: hours = fitters*40 + overtime - absence (exact on all 104 rows)</td>
+</tr>
+<tr>
+<td>christmas_capacity_factor</td>
+<td>0.57</td>
+<td>brno_assembly_hours_weekly.csv: weeks of 12-22/12-29 run at ~57% of normal (2024, 2025)</td>
+</tr>
+<tr>
+<td>fitter_monthly_leave_rate</td>
+<td>0.0114</td>
+<td>headcount_monthly.csv Brno: 4.25 leavers / month / 373 headcount</td>
+</tr>
+<tr>
+<td>price_elasticity_per_pt</td>
+<td>0.016</td>
+<td>US dosing-pump share 2.0%-&gt;1.7% (-15%) while price gap went 101-&gt;110 (dosing_pump_market_annual, price_position_monthly)</td>
+</tr>
+<tr>
+<td>slip_cancel_share</td>
+<td>0</td>
+<td>orders only cancel through the customer actor's lever</td>
+</tr>
+<tr>
+<td>us_market_growth</td>
+<td>0.055</td>
+<td>dosing_pump_market_annual.csv: US 5-6%/yr</td>
+</tr>
+<tr>
+<td>europe_growth</td>
+<td>0.031</td>
+<td>dosing_pump_market_annual.csv: Europe 2026E 3.1%</td>
+</tr>
+<tr>
+<td>sea_market_growth</td>
+<td>0.104</td>
+<td>dosing_pump_market_annual.csv: SEA 2026E 10.4%</td>
+</tr>
+<tr>
+<td>base_renewal_rate</td>
+<td>0.945</td>
+<td>us_service_renewals_quarterly.csv: 2024Q4-2026Q2 average ~94.5%</td>
+</tr>
+<tr>
+<td>service_contracts_due_per_quarter</td>
+<td>20</td>
+<td>us_service_renewals_quarterly.csv: 16-21 due per quarter</td>
+</tr>
+<tr>
+<td>avg_contract_value</td>
+<td>124000</td>
+<td>us_service_contract_renewals.csv: mean annual value</td>
+</tr>
+<tr>
+<td>tariff_end_annual_prob</td>
+<td>0.27</td>
+<td>us_tariffs_end_probability_daily.csv 2026-11-23</td>
+</tr>
+<tr>
+<td>fx_sigma_month</td>
+<td>0.0202</td>
+<td>fx_usd_eur_ecb.csv: st.dev of monthly log changes (real ECB data)</td>
+</tr>
+<tr>
+<td>service_switch_rate</td>
+<td>0.0119048</td>
+<td>us_service_contract_renewals.csv: 2 'switched to a local service provider' in 168 renewals</td>
+</tr>
+<tr>
+<td>competitor_move_rate_q</td>
+<td>0.15</td>
+<td>events_log.csv: 1 aggressive US competitor move (Tallgrass 8-week lead time) in ~6.5 quarters</td>
+</tr>
+</tbody>
+</table>
+<h3>D. Reproducibility</h3>
+<ul>
+<li>Actor model <code>anthropic/claude-haiku-5.5</code>, synthesis model <code>anthropic/claude-sonnet-5.5</code> via OpenRouter; temperature 0.8 for actors; seeds 1..N; surprises use common random numbers across options.</li>
+<li>1344 actor decisions in the main comparison; 14 outputs rejected (wrong lever or missing evidence) and retried, then defaulted to do_nothing.</li>
+<li>Every LLM call cached on disk by hash(model, messages, seed); total LLM spend so far $0.92 over 3065 calls.</li>
+<li>Economics are deterministic Python (<code>counterplay/world/economics.py</code>); tests reproduce 31% → 18% and the README totals.</li>
+</ul></body></html>

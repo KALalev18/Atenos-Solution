@@ -38,7 +38,7 @@ def _grant_pp(s: WorldState):
 
 def candidates(s: WorldState, policy: str, early: bool = False) -> list[Option]:
     opts: list[Option] = []
-    sees_brno = s.inside_on and (s.weekly_brno_instrument or not early)
+    sees_brno = s.inside_on and not early and not s.flags.get("brno_approved")
     brno_bad = s.inside_on and any(h < 400 for _, h in s.brno_weekly_log[-6:])
     open_orders = [o for o in s.orders if o.shipped_on is None and not o.cancelled]
     if sees_brno and brno_bad and open_orders:
